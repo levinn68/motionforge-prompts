@@ -53,7 +53,7 @@ function parseJson(relativePath) {
 console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
 
 // Required files and skill metadata
-for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json"]) {
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json"]) {
   if (exists(file)) pass(`Required file exists: ${file}`);
   else fail(`Missing required file: ${file}`);
 }
@@ -129,6 +129,35 @@ if (triggers) {
     } else {
       fail(`Trigger group ${group} contains invalid ids, queries, or should_trigger values`);
     }
+  }
+}
+
+// Golden output library: validate index integrity and substantive case structure.
+const golden = parseJson("golden/golden-cases.json");
+if (golden) {
+  if (golden.skill_name === "motionforge-prompts" && Array.isArray(golden.cases) && golden.cases.length >= 3) {
+    pass(`Golden library index contains ${golden.cases.length} cases`);
+  } else {
+    fail("Golden library index must target motionforge-prompts and contain at least three cases");
+  }
+  const goldenIds = new Set();
+  for (const [index, item] of (golden.cases ?? []).entries()) {
+    if (!item?.id || goldenIds.has(item.id)) fail(`Golden case #${index + 1} has a missing or duplicate id`);
+    else goldenIds.add(item.id);
+    if (!item?.revision || !item?.focus) fail(`Golden case ${item?.id ?? index + 1} is missing revision or focus metadata`);
+    if (typeof item?.path !== "string" || !exists(item.path)) {
+      fail(`Golden case ${item?.id ?? index + 1} points to a missing artifact`);
+      continue;
+    }
+    const body = read(item.path);
+    const requiredSections = ["User brief", "Copy-ready", "Acceptance assertions", "Human-review rubric", "Common weak responses", "Golden rationale"];
+    const missingSections = requiredSections.filter(section => !body.toLowerCase().includes(section.toLowerCase()));
+    if (missingSections.length) fail(`Golden case ${item.id} is missing sections: ${missingSections.join(", ")}`);
+    else pass(`Golden case ${item.id} contains required review sections`);
+    if (body.split("\\n").length < 100) fail(`Golden case ${item.id} is too short to serve as a worked reference`);
+  }
+  if (Array.isArray(golden.cases) && golden.cases.length && golden.cases.every(item => item?.id && item?.revision && item?.focus && item?.path && exists(item.path))) {
+    pass("Every golden index entry resolves to a local artifact");
   }
 }
 
