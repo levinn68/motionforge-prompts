@@ -25,3 +25,10 @@ Examples are reference patterns, not universal presets. Do not reuse a prompt ve
 ## Additional worked examples
 
 The character performance example demonstrates how to preserve a supplied identity while directing a small, readable action. The environment and particle example demonstrates how to keep a physical location primary while introducing a temporary procedural overlay. Both examples include complete copy-ready prompts, temporal plans, invariants, targeted failure repair, acceptance checks, and production fallbacks. Use them as decision references, not as universal presets.
+
+
+## Additional domain worked examples
+
+- [Robotic automation cell](robotic-automation-cell.md): complete pick-and-place cycle with approach, grasp, lift-clear, transfer, release, retract, safety, and acceptance criteria.
+- [Automotive commercial sequence](automotive-commercial-sequence.md): three-shot studio reveal, parallel tracking, and static pass-by with vehicle identity and screen-direction continuity.
+- [Holographic interface sequence](holographic-interface-sequence.md): fixed projection layout, reveal hierarchy, exact copy, state activation, accessibility, and deterministic UI fallback.
