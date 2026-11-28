@@ -41,45 +41,30 @@ motionforge-prompts/
 ├── CONTRIBUTING.md
 ├── package.json
 ├── .github/
-│   └── workflows/
-│       └── validate.yml
+│   └── workflows/validate.yml
 ├── scripts/
-│   └── validate-skill.mjs
-├── references/
-│   ├── prompt-architecture.md
-│   ├── camera-motion.md
-│   ├── visual-design.md
-│   ├── motion-physics-timing.md
-│   ├── sound-design.md
-│   ├── model-adaptation.md
-│   ├── agent-runtime-portability.md
-│   ├── image-to-video-continuity.md
-│   ├── abstract-motion-systems.md
-│   ├── prompt-debugging-casebook.md
-│   ├── prompt-library-schema.md
-│   └── quality-control.md
-├── library/
-│   ├── 2d-motion.md
-│   ├── 3d-motion.md
-│   ├── cinematic.md
-│   ├── infographic.md
-│   ├── kinetic-typography.md
-│   ├── logo-animation.md
-│   ├── product-motion.md
-│   ├── transitions-vfx.md
-│   └── README.md
-├── templates/
-│   ├── creative-brief.md
-│   └── prompt-delivery.md
-├── examples/
+│   ├── validate-skill.mjs
+│   ├── evaluate-trigger-results.mjs
+│   └── validate-runtime-result.mjs
+├── tests/
+│   └── runtime-harness.test.mjs
+├── references/ and library/ and templates/ and examples/
+├── golden/
 │   ├── README.md
-│   ├── premium-product-reveal.md
-│   ├── kinetic-title-sequence.md
+│   ├── golden-cases.json
+│   ├── product-reveal-premium.md
 │   ├── image-to-video-preservation.md
-│   └── factual-infographic.md
+│   └── kinetic-type-exact-copy.md
 └── evals/
     ├── evals.json
     ├── trigger-evals.json
+    ├── trigger-observation.schema.json
+    ├── trigger-report.schema.json
+    ├── trigger-observations.example.jsonl
+    ├── runtime-result.schema.json
+    ├── runtime-compatibility-matrix.md
+    ├── runtime-harness.md
+    ├── blind-benchmark-protocol.md
     ├── evaluation-protocol.md
     └── validation.md
 ```
@@ -157,14 +142,19 @@ File count is not a quality metric. A new file is justified only when it owns a 
 
 The 13-case behavioral evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, multi-shot continuity, implementation boundaries, missing data, prompt compression, and logo fidelity. A 8-6-10 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. The runtime compatibility protocol and blind benchmark procedure define how to gather host-specific and comparative evidence. These are test procedures and datasets, not proof of runtime compatibility or guaranteed generation quality.
 
-## Golden output library\n\nThe `golden/` directory contains complete reference deliverables for premium product reveals, constrained image-to-video animation, and exact-copy kinetic typography. Each case includes the original brief, interpretation, full copy-ready output, temporal or motion specification, continuity constraints, production caveats, acceptance assertions, a human-review rubric, common failure patterns, and a rationale. The machine-readable `golden-cases.json` index is checked by the repository validator. These exemplars calibrate review; they are not claims of model reproducibility.\n\n## Automated repository validation
+## Golden output library
 
-A dependency-free Node.js validator checks skill metadata, evaluation JSON, trigger-matrix coverage, local Markdown links, placeholder-only lines, the README file tree, and golden-library index integrity plus required case sections.
+The `golden/` directory contains complete reference deliverables for premium product reveals, constrained image-to-video animation, and exact-copy kinetic typography. Each case includes the original brief, interpretation, full copy-ready output, temporal or motion specification, continuity constraints, production caveats, acceptance assertions, a human-review rubric, common failure patterns, and a rationale. The machine-readable `golden-cases.json` index is checked by the repository validator. These exemplars calibrate review; they are not claims of model reproducibility.
+
+## Automated repository validation
+
+A dependency-free Node.js toolchain checks skill metadata, evaluation JSON, trigger-matrix coverage, golden-library integrity, local Markdown links, runtime observation formats, and runtime-result consistency. Unit tests exercise the evaluation engine and its edge cases.
 
 Run it locally with:
 
 ```bash
+npm test
 npm run validate
 ```
 
-The same validation runs in GitHub Actions for pushes, pull requests, and manual dispatches. See [validation documentation](evals/validation.md), [runtime compatibility protocol](evals/runtime-compatibility-matrix.md), and [blind benchmark protocol](evals/blind-benchmark-protocol.md) for test scope and evidence rules. A passing structural check is not a substitute for agent-runtime testing or human evaluation.
+GitHub Actions runs the unit suite and structural validation on pushes, pull requests, and manual dispatches. See [runtime harness](evals/runtime-harness.md) for recording real host observations and generating reports. See [validation documentation](evals/validation.md), [runtime compatibility protocol](evals/runtime-compatibility-matrix.md), and [blind benchmark protocol](evals/blind-benchmark-protocol.md) for test scope and evidence rules. A passing structural check is not a substitute for agent-runtime testing or human evaluation.
