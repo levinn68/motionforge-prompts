@@ -163,7 +163,7 @@ if (exists("README.md")) {
   for (const block of treeBlocks) {
     for (const line of block[1].split("\n")) {
       const candidate = line.trim().replace(/^[├└│─\s]+/, "").replace(/\/$/, "");
-      if (candidate && /\.[a-z0-9]+$/i.test(candidate)) advertised.add(candidate);
+      if (candidate && !candidate.startsWith(".") && /\\.[a-z0-9]+$/i.test(candidate)) advertised.add(candidate);
     }
   }
   const repositoryFiles = new Set(walk(ROOT));
