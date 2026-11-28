@@ -163,9 +163,10 @@ if (exists("README.md")) {
   for (const block of treeBlocks) {
     for (const line of block[1].split("\n")) {
       const candidate = line.trim().replace(/^[├└│─\s]+/, "").replace(/\/$/, "");
-      if (candidate && !candidate.startsWith(".") && /\\.[a-z0-9]+$/i.test(candidate)) advertised.add(candidate);
+      if (candidate && !candidate.startsWith(".") && /\.[a-z0-9]+$/i.test(candidate)) advertised.add(candidate);
     }
   }
+  if (advertised.size === 0) fail("README repository tree is missing or contains no file entries");
   const repositoryFiles = new Set(walk(ROOT));
   const missing = [...advertised].filter(file => !repositoryFiles.has(file) && ![...repositoryFiles].some(actual => actual.endsWith(`/${file}`)));
   if (missing.length === 0) pass(`README repository tree has no missing advertised files (${advertised.size} file paths checked)`);
