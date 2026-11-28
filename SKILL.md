@@ -69,7 +69,9 @@ Avoid contradictory combinations such as "static locked camera" and "continuous 
 
 Before drafting a substantial sequence, consult `references/creative-decision-matrix.md` to select mechanisms based on communication intent. Use `library/storyboard-patterns.md` when a proven narrative structure helps. For multi-shot work, use `templates/storyboard-and-shot-plan.md`; for a cross-asset brand system, use `templates/motion-design-system-brief.md`.
 
-For character-led work, consult `library/character-performance.md` for identity locks, acting intention, gaze, body mechanics, contact, and secondary motion. For location design, consult `library/environment-worldbuilding.md` to establish spatial hierarchy, functional details, material history, weather, and environment continuity. For architecture, use `library/architecture-spatial.md` to protect massing, facade grids, perspective, and camera paths. For particles, swarms, trails, and fluid-like effects, use `library/particles-dynamics.md` to define population, source, fields, interactions, and resolution.\n\nFor advanced procedural movement, morphing, fluid-like motion, or layered systems, consult `references/advanced-motion-systems.md`. For text-led work, consult `references/kinetic-typography-systems.md` to protect reading order and exact copy. For art direction, translate style labels into observable properties using `references/motion-style-taxonomy.md`. Select reusable structures from `patterns/catalog.json` using the selection rules in `references/prompt-pattern-system.md`; do not treat a pattern as a guaranteed model capability.
+For character-led work, consult `library/character-performance.md` for identity locks, acting intention, gaze, body mechanics, contact, and secondary motion. For location design, consult `library/environment-worldbuilding.md` to establish spatial hierarchy, functional details, material history, weather, and environment continuity. For architecture, use `library/architecture-spatial.md` to protect massing, facade grids, perspective, and camera paths. For particles, swarms, trails, and fluid-like effects, use `library/particles-dynamics.md` to define population, source, fields, interactions, and resolution.
+
+For advanced procedural movement, morphing, fluid-like motion, or layered systems, consult `references/advanced-motion-systems.md`. For text-led work, consult `references/kinetic-typography-systems.md` to protect reading order and exact copy. For art direction, translate style labels into observable properties using `references/motion-style-taxonomy.md`. Select reusable structures from `patterns/catalog.json` using the selection rules in `references/prompt-pattern-system.md`; do not treat a pattern as a guaranteed model capability.
 
 ### 3. Build the temporal plan
 
@@ -164,7 +166,11 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Lighting and material response: `references/lighting-and-material-response.md`
 - Compositing and VFX language: `references/compositing-and-vfx-language.md`
 - End-to-end production workflow: `references/prompt-production-workflow.md`
-- Motion brand systems: `library/motion-brand-systems.md`\n- Character performance and body mechanics: `library/character-performance.md`\n- Environment design and worldbuilding: `library/environment-worldbuilding.md`\n- Architecture and spatial motion: `library/architecture-spatial.md`\n- Particles and procedural dynamics: `library/particles-dynamics.md`
+- Motion brand systems: `library/motion-brand-systems.md`
+- Character performance and body mechanics: `library/character-performance.md`
+- Environment design and worldbuilding: `library/environment-worldbuilding.md`
+- Architecture and spatial motion: `library/architecture-spatial.md`
+- Particles and procedural dynamics: `library/particles-dynamics.md`
 - Scientific and data explainers: `library/scientific-and-data-explainer.md`
 - 2D motion systems: `library/2d-motion.md`
 - 3D motion systems: `library/3d-motion.md`
