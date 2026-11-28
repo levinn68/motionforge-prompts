@@ -155,7 +155,7 @@ File count is not a quality metric. A new file is justified only when it owns a 
 
 ## Evaluation coverage
 
-The evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, and multi-shot continuity. A 8-6-10 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. The runtime compatibility protocol and blind benchmark procedure define how to gather host-specific and comparative evidence. These are test procedures and datasets, not proof of runtime compatibility or guaranteed generation quality.
+The 13-case behavioral evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, multi-shot continuity, implementation boundaries, missing data, prompt compression, and logo fidelity. A 8-6-10 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. The runtime compatibility protocol and blind benchmark procedure define how to gather host-specific and comparative evidence. These are test procedures and datasets, not proof of runtime compatibility or guaranteed generation quality.
 
 ## Automated repository validation
 
