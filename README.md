@@ -14,6 +14,11 @@ It covers:
 - Logo reveals, transitions, and visual effects
 - Text-to-video, image-to-video, and reference-guided prompting
 - Prompt adaptation and quality control across video generators
+- Character, environment, architectural, and procedural motion
+- Mechanical systems, industrial automation, and vehicle cinematography
+- Nature, wildlife, water, and weather behavior
+- Interface animation, holographic HUDs, and state transitions
+- Handcrafted animation, miniatures, clay, paper, and stop-motion
 
 It does **not** replace a code-based motion engine. For executable animation code, use a separate code-oriented companion skill, **MotionForge Engine**, when that project is available.
 
@@ -136,6 +141,12 @@ Four new domain handbooks extend the prompt bank with complete decision systems 
 - **Particles and dynamics:** population hierarchy, sources and sinks, motion fields, swarms, trails, fluid-like behavior, loop continuity, and eight complete procedural prompts.
 
 The reusable pattern catalog has also grown from 10 to 18 structured patterns, adding character discovery, grounded walking, weather arrival, facade parallax, particle convergence, layered orbital fields, liquid ribbon flow, and spatial threshold reveals. Every new pattern includes required inputs, invariants, temporal phases, a prompt skeleton, a filled example, adaptation guidance, failure diagnosis, review checks, and a fallback.
+
+## Expanded domain handbooks
+
+Five additional deep handbooks broaden the library into mechanical and industrial motion, automotive cinematography, nature and wildlife, UI and holographic interface animation, and handcrafted stop-motion. Each handbook includes domain-specific decision rules, copy-ready prompt recipes, continuity requirements, failure diagnosis, review criteria, and deterministic production fallbacks. The new material adds 28 structured prompt patterns in total, including linear actuation, robotic pick-and-place, vehicle tracking and pass-by, layered wind, wildlife action, UI state transitions, tracked HUD overlays, stop-motion poses, and miniature camera reveals.
+
+Three worked examples show how to turn those principles into complete production briefs: a robotic automation cell, a three-shot automotive commercial, and a holographic interface activation sequence.
 
 ## Deep reference handbooks
 
