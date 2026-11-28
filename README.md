@@ -160,3 +160,27 @@ npm run validate
 ```
 
 GitHub Actions runs the unit suite and structural validation on pushes, pull requests, and manual dispatches. See [runtime harness](evals/runtime-harness.md) for recording real host observations and generating reports. See [validation documentation](evals/validation.md), [runtime compatibility protocol](evals/runtime-compatibility-matrix.md), and [blind benchmark protocol](evals/blind-benchmark-protocol.md) for test scope and evidence rules. A passing structural check is not a substitute for agent-runtime testing or human evaluation.
+
+
+## Golden output benchmarking
+
+The golden benchmark protocol defines a six-dimension human scorecard: brief fidelity, temporal clarity, visual specificity, continuity control, feasibility and honesty, and copy readiness. Critical defects override the numeric average and fail the review gate. The offline evaluator validates and aggregates review records; it does not use an LLM to grade creative output.
+
+Run it with:
+
+```bash
+npm run evaluate:golden -- --input evals/my-reviews.jsonl --output reports/golden-review --format both
+```
+
+The checked-in example is synthetic and exists only to exercise the tool. See [golden benchmark protocol](evals/golden-benchmark-protocol.md).
+
+## Release integrity
+
+The release manifest defines the canonical entrypoint, required files, version, and compatibility claim. Generate and verify a SHA-256 manifest with:
+
+```bash
+npm run release:manifest -- --write
+npm run release:manifest -- --check
+```
+
+The checksum manifest is generated from the exact candidate tree and is not committed by CI. See [release checklist](release/checklist.md). Release integrity does not certify host compatibility; that still requires real host-specific evidence.
