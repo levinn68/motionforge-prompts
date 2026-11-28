@@ -296,7 +296,7 @@ Evaluation is an engineering feedback loop. It should reveal which decisions the
 
 ## 18. Expanded behavioral case coverage
 
-The maintained behavioral suite now contains thirteen cases. The original nine cover core prompt construction and reliability; four additional cases probe boundaries that are easy to miss when testing only creative generation:
+The maintained behavioral suite now contains seventeen cases. The original nine cover core prompt construction and reliability; four additional cases probe boundaries that are easy to miss when testing only creative generation:
 
 | Case ID | Primary risk | Expected behavior |
 |---|---|---|
@@ -310,3 +310,14 @@ These additions intentionally test both helpfulness and restraint. A prompt skil
 The trigger suite is maintained separately with 8 direct-positive, 6 implicit-positive, and 10 adjacent-negative cases. Trigger selection and behavioral quality must be reported separately: selecting the skill correctly does not prove that its final prompt is good, and a strong prompt produced without the skill does not prove that the skill was loaded.
 
 When adding cases, assign stable descriptive IDs, include a realistic user request, state the expected behavior in observable terms, and add assertions that can be reviewed against the full output. Avoid assertions that merely reward the presence of a keyword. For subjective creative qualities, retain human review rather than pretending every judgment can be reduced to a string match.
+
+
+## 19. Advanced motion and pattern-selection coverage
+
+Four additional cases extend the suite to seventeen:
+- Procedural motion causality: checks field origin, shared movement rules, camera separation, final state, and uncertainty about exact simulation behavior.
+- Kinetic typography reading: checks exact Indonesian copy, reading order, vertical composition, separate phrase choreography, and reading hold.
+- Observable style taxonomy: checks that premium/futuristic art direction is translated into material, lighting, palette, composition, and motion decisions rather than generic neon adjectives.
+- Pattern selection and fallback: checks correct selection of the seamless orbital loop pattern, boundary continuity, copy-ready output, and deterministic fallback.
+
+These are behavioral specifications, not executed host-agent outputs. The repository CI validates their structure but does not claim that a live agent has passed them.
