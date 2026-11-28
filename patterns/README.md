@@ -17,7 +17,25 @@ The canonical machine-readable catalog is [catalog.json](catalog.json), validate
 | loop.seamless-orbit | Seamless Orbital Loop | Periodic orbital motion |
 | assembly.modular-lockup | Modular Assembly Lockup | Component assembly and alignment |
 | comparison.matched-before-after | Matched Before and After | Fair state comparison |
-| atmosphere.layered-depth | Layered Atmospheric Depth | Depth and mood without loss of legibility |\n| character.discovery | Character Discovery Performance | Gaze-led character reaction and identity continuity |\n| character.grounded-walk | Grounded Character Walk | Weight transfer, foot contact, and tracking camera |\n| environment.weather-arrival | Weather Arrival Reveal | Coherent weather-driven environment reveal |\n| architecture.facade-parallax | Architectural Facade Parallax | Facade rhythm, depth, and lateral camera movement |\n| particles.field-convergence | Particle Field Convergence | Attractor-driven particle organization |\n| particles.orbital-field | Layered Orbital Field | Multi-plane orbital particle motion |\n| liquid.ribbon-flow | Continuous Liquid Ribbon Flow | Connected fluid-like ribbon deformation |\n| world.threshold-reveal | Spatial Threshold Reveal | Motivated movement between connected spaces |
+| atmosphere.layered-depth | Layered Atmospheric Depth | Depth and mood without loss of legibility |
+| character.discovery | Character Discovery Performance | Gaze-led character reaction and identity continuity |
+| character.grounded-walk | Grounded Character Walk | Weight transfer, foot contact, and tracking camera |
+| environment.weather-arrival | Weather Arrival Reveal | Coherent weather-driven environment reveal |
+| architecture.facade-parallax | Architectural Facade Parallax | Facade rhythm, depth, and lateral camera movement |
+| particles.field-convergence | Particle Field Convergence | Attractor-driven particle organization |
+| particles.orbital-field | Layered Orbital Field | Multi-plane orbital particle motion |
+| liquid.ribbon-flow | Continuous Liquid Ribbon Flow | Connected fluid-like ribbon deformation |
+| world.threshold-reveal | Spatial Threshold Reveal | Motivated movement between connected spaces |
+| mechanical.linear-actuation | Guided Linear Actuation | Constrained linear stroke and supported load |
+| mechanical.robotic-pick-place | Robotic Pick-and-Place Cycle | Approach, grasp, transfer, release, and retract |
+| vehicle.parallel-tracking | Parallel Vehicle Tracking | Vehicle identity, matched camera speed, and tire contact |
+| vehicle.controlled-passby | Controlled Vehicle Pass-By | Fixed-camera silhouette and speed reveal |
+| nature.wind-response | Layered Wind Response | Shared wind direction with differentiated natural motion |
+| nature.wildlife-action | Wildlife Action Sequence | Species-aware preparation, action, and recovery |
+| ui.state-transition | Interface State Transition | Stable layout and explicit UI state change |
+| ui.hud-overlay | Tracked HUD Overlay | Screen/subject tracking and restrained callouts |
+| stopmotion.pose-sequence | Handcrafted Pose Sequence | Tactile frame-by-frame character movement |
+| miniature.dolly-reveal | Miniature Set Dolly Reveal | Scale-aware camera reveal of a practical set |
 
 ## How to use an entry
 
