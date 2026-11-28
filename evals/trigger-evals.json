@@ -1,44 +1,129 @@
 {
   "skill_name": "motionforge-prompts",
-  "description": "3-2-2 trigger verification matrix for the canonical skill description.",
+  "description": "8 direct positive, 6 implicit positive, and 10 adjacent negative trigger cases. Host-specific results must be recorded separately; this dataset does not itself prove runtime compatibility.",
   "positive_direct": [
     {
-      "id": "direct-video-prompt",
-      "query": "Write a detailed text-to-video prompt for a cinematic shot of a glass motorcycle helmet on a dark studio table.",
+      "id": "direct-text-to-video",
+      "query": "Write a production-ready text-to-video prompt for a 12-second macro shot of a mechanical watch assembling itself on a black workbench.",
       "should_trigger": true
     },
     {
       "id": "direct-image-to-video",
-      "query": "Create an image-to-video prompt that animates the supplied portrait while preserving the person's face and clothing.",
+      "query": "Animate this uploaded street photograph into a short clip. Preserve every person's appearance and the exact storefront lettering.",
       "should_trigger": true
     },
     {
-      "id": "direct-prompt-debugging",
-      "query": "Debug this AI video prompt. The camera keeps orbiting and the product rotates at the same time, so the logo disappears.",
+      "id": "direct-camera-debug",
+      "query": "The generator keeps moving the camera when I only want the subject to rotate. Rewrite my prompt so those motions are separated.",
+      "should_trigger": true
+    },
+    {
+      "id": "direct-kinetic-type",
+      "query": "Create a kinetic typography prompt for the exact phrase 'MOVE WITH PURPOSE', with readable letterforms and a controlled final hold.",
+      "should_trigger": true
+    },
+    {
+      "id": "direct-logo-reveal",
+      "query": "Plan a premium logo reveal using the supplied vector mark. The logo geometry and wordmark must remain unchanged.",
+      "should_trigger": true
+    },
+    {
+      "id": "direct-model-adaptation",
+      "query": "Adapt my storyboard for the video model I selected. Verify the actual duration and reference-image controls before suggesting settings.",
+      "should_trigger": true
+    },
+    {
+      "id": "direct-shotlist",
+      "query": "Turn this rough 20-second campaign idea into a shot list with camera movement, transitions, lighting, and continuity notes.",
+      "should_trigger": true
+    },
+    {
+      "id": "direct-prompt-repair",
+      "query": "My AI video output keeps adding extra fingers and changing the jacket between shots. Diagnose the prompt and propose a more reliable version.",
       "should_trigger": true
     }
   ],
   "positive_implicit": [
     {
-      "id": "implicit-shot-sequence",
-      "query": "I want a 15-second intro for my new brand. First show the emblem forming from thin metal lines, then reveal the name and finish on a clean centered frame.",
+      "id": "implicit-brand-intro",
+      "query": "I need a 10-second opening for a new coffee brand: a ceramic cup emerges from steam, the emblem appears, then everything settles into a clean end frame.",
       "should_trigger": true
     },
     {
-      "id": "implicit-continuity",
-      "query": "Every time I animate this product photo the bottle changes shape. Help me describe only a moving light reflection and keep everything else still.",
+      "id": "implicit-product-photo-motion",
+      "query": "Can you make this product photo feel alive without changing the bottle shape, label, or camera angle? Only a narrow reflection should travel across the glass.",
+      "should_trigger": true
+    },
+    {
+      "id": "implicit-science-explainer",
+      "query": "Help me plan a short animated explainer showing how a satellite moves from launch vehicle separation into orbit. I need the sequence to be visually understandable.",
+      "should_trigger": true
+    },
+    {
+      "id": "implicit-abstract-loop",
+      "query": "I want a seamless abstract loop made from translucent ribbons that fold through each other, with no obvious beginning or end.",
+      "should_trigger": true
+    },
+    {
+      "id": "implicit-multi-shot-continuity",
+      "query": "I have three scenes for one short film. The same red motorcycle must look identical in every shot, but the camera angle changes.",
+      "should_trigger": true
+    },
+    {
+      "id": "implicit-transition-design",
+      "query": "The first scene ends on a close-up of a spinning coin and the next begins in a city skyline. Design a transition that connects them naturally.",
       "should_trigger": true
     }
   ],
   "negative_adjacent": [
     {
-      "id": "negative-remotion-code",
-      "query": "Build the complete Remotion React component and TSX source for a 12-second animated title, including the spring interpolation and render configuration.",
+      "id": "negative-remotion-implementation",
+      "query": "Write the complete Remotion TSX component for this animated logo, including useCurrentFrame, interpolate, spring, and composition metadata.",
       "should_trigger": false
     },
     {
       "id": "negative-render-only",
-      "query": "I already have a finished Remotion composition. Render the existing project to an MP4 file at 1080 by 1920.",
+      "query": "The animation code is already finished. Render the existing project to an H.264 MP4 at 1080x1920 and 30 fps.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-image-edit-only",
+      "query": "Remove the coffee cup from this still image and reconstruct the tabletop. I do not want animation or a video prompt.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-model-price-research",
+      "query": "Compare the current subscription prices and monthly generation limits of three AI video services. I only need a factual pricing table.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-code-debug",
+      "query": "My GSAP timeline throws an undefined property error. Inspect this JavaScript and fix the actual implementation.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-general-camera-definition",
+      "query": "Explain the difference between a dolly zoom and a normal zoom in plain language. No production prompt is needed.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-video-transcription",
+      "query": "Transcribe the spoken words in this uploaded video and add timestamps. Do not rewrite or animate anything.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-video-file-conversion",
+      "query": "Convert this existing MOV file to MP4 and reduce its file size while keeping the audio.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-story-only",
+      "query": "Write a short fictional story about a robot exploring an abandoned cinema. I do not need a storyboard or video prompt.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-static-design",
+      "query": "Design a static poster layout for a music event. It will be printed and should not contain motion directions.",
       "should_trigger": false
     }
   ]
