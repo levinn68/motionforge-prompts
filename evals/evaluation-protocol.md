@@ -325,3 +325,17 @@ Eight additional cases extend the suite from thirteen to twenty-one:
 - Procedural particle causality: checks source distribution, attractor-driven convergence, camera separation, visual hierarchy, and deterministic particle fallback.
 
 These are behavioral specifications, not executed host-agent outputs. The repository CI validates their structure but does not claim that a live agent has passed them.
+
+
+## 20. Mechanical, vehicle, nature, interface, and handcrafted coverage
+
+Six additional cases extend the behavioral suite from twenty-one to twenty-seven. They are designed to catch domain-specific prompt failures that generic motion tests do not expose:
+
+- Mechanical actuation causality: checks fixed versus moving components, actuator direction, guide constraints, payload support, and engineering fallback.
+- Robotic pick-and-place sequence: checks approach, alignment, grip, lift-clear, transfer, placement, release, retract, and safety boundaries.
+- Vehicle tracking continuity: checks vehicle identity, screen direction, matched camera speed, wheel-ground contact, road continuity, and a static/3D fallback.
+- Nature wind and wildlife: checks one shared wind direction, differentiated vegetation response, species-aware takeoff mechanics, and documentary honesty.
+- UI state and data integrity: checks stable panel hierarchy, explicit state transition, exact supplied copy and values, overlay coordinate space, and accessibility.
+- Stop-motion material cadence: checks handmade medium, discrete key poses, prop contact, miniature continuity, and frame-by-frame fallback.
+
+The six cases are specifications with observable assertions. Repository CI verifies their structure and supporting files; it does not claim that a live video model or host agent has executed them successfully.
