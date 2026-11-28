@@ -110,7 +110,16 @@ if (runtimeSchema) {
   else fail("Runtime result schema is missing required evidence fields");
 }
 
-// Runtime harness artifacts and package commands\nfor (const file of ["scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json"]) {\n  if (exists(file)) pass(`Runtime harness artifact exists: ${file}`);\n  else fail(`Missing runtime harness artifact: ${file}`);\n}\nconst packageJson = parseJson("package.json");\nif (packageJson?.scripts?.test === "node --test tests/*.test.mjs" && packageJson?.scripts?.["evaluate:triggers"] && packageJson?.scripts?.["validate:runtime"]) pass("Package exposes runtime harness, tests, and validation commands");\nelse fail("package.json is missing one or more runtime harness commands");\n\n// Trigger evaluation matrix
+// Runtime harness artifacts and package commands
+for (const file of ["scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json"]) {
+  if (exists(file)) pass(`Runtime harness artifact exists: ${file}`);
+  else fail(`Missing runtime harness artifact: ${file}`);
+}
+const packageJson = parseJson("package.json");
+if (packageJson?.scripts?.test === "node --test tests/*.test.mjs" && packageJson?.scripts?.["evaluate:triggers"] && packageJson?.scripts?.["validate:runtime"]) pass("Package exposes runtime harness, tests, and validation commands");
+else fail("package.json is missing one or more runtime harness commands");
+
+// Trigger evaluation matrix
 const triggers = parseJson("evals/trigger-evals.json");
 if (triggers) {
   if (triggers.skill_name === "motionforge-prompts") pass("Trigger eval suite targets motionforge-prompts");
