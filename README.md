@@ -189,3 +189,8 @@ The checksum manifest is generated from the exact candidate tree and is not comm
 ## Expanded creative production handbooks
 
 The creative reference layer now includes dedicated handbooks for story structure and visual narrative, shot grammar and screen direction, lighting and material response, compositing and VFX language, and the full prompt production workflow from brief intake to handoff. The domain library also includes motion brand systems and scientific/data explainers. These documents deepen the actual decision process used to build a visual plan, not simply add more prompt snippets.
+
+
+## Reusable production resources
+
+The repository includes a storyboard and shot-plan template, a motion design system brief, a pattern library for common narrative structures, and a creative decision matrix for selecting mechanisms based on audience intent. They help turn the creative handbooks into repeatable working documents and structured deliverables.
