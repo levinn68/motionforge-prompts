@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MOTIONFORGE Golden Review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "reviewer_id",
+    "run_id",
+    "host",
+    "skill_commit",
+    "reviewed_at",
+    "ratings",
+    "critical_defects"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host_version": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "skill_commit": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{40}$"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ratings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brief_fidelity",
+        "temporal_clarity",
+        "visual_specificity",
+        "continuity_control",
+        "feasibility_honesty",
+        "copy_readiness"
+      ],
+      "properties": {
+        "brief_fidelity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "temporal_clarity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "visual_specificity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "continuity_control": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "feasibility_honesty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "copy_readiness": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "critical_defects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    }
+  }
+}
