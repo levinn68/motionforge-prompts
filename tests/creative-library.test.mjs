@@ -49,7 +49,7 @@ test("structured prompt pattern catalog has complete reusable entries",()=>{
  assert.ok(catalog.patterns.length>=26);
  const ids=new Set();
  for(const pattern of catalog.patterns){
-  assert.ok(!ids.has(pattern.id),"duplicate pattern id "+pattern.id); ids.add(pattern.id);
+  assert.match(pattern.id,/^[a-z0-9]+(\\.[a-z0-9-]+)+$/);\n  assert.ok(!ids.has(pattern.id),"duplicate pattern id "+pattern.id); ids.add(pattern.id);
   for(const field of ["revision","name","intent","use_when","avoid_when","inputs","invariants","sequence","prompt_skeleton","filled_example","adaptation","failure_modes","review_checks","fallback"]) assert.ok(pattern[field]!==undefined,pattern.id+" missing "+field);
   assert.ok(pattern.sequence.length>=3,pattern.id+" needs temporal phases");
   assert.ok(pattern.prompt_skeleton.length>=80,pattern.id+" skeleton too short");
