@@ -1,0 +1,11 @@
+{
+  "name": "motionforge-prompts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-skill.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
