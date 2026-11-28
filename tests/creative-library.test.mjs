@@ -61,3 +61,30 @@ test("advanced motion handbooks are discoverable from the skill entrypoint",()=>
  const skill=fs.readFileSync("SKILL.md","utf8");
  for(const file of ["references/advanced-motion-systems.md","references/kinetic-typography-systems.md","references/motion-style-taxonomy.md","references/prompt-pattern-system.md","patterns/catalog.json"]) assert.ok(skill.includes(file),file+" not linked");
 });
+
+test("new domain worked examples are complete and discoverable",()=>{
+ const examples=[
+  "examples/robotic-automation-cell.md",
+  "examples/automotive-commercial-sequence.md",
+  "examples/holographic-interface-sequence.md"
+ ];
+ const index=fs.readFileSync("examples/README.md","utf8");
+ for(const file of examples){
+  assert.ok(fs.existsSync(file),file+" missing");
+  const body=fs.readFileSync(file,"utf8");
+  assert.ok(body.split("\\n").length>=70,file+" is too short for a worked example");
+  assert.ok((body.match(/^## /gm)||[]).length>=7,file+" needs substantial sections");
+  assert.ok(index.includes(file.split("/").at(-1)),file+" is not indexed");
+ }
+});
+test("domain pattern catalog covers mechanical, vehicle, nature, interface, and handcrafted motion",()=>{
+ const catalog=JSON.parse(fs.readFileSync("patterns/catalog.json","utf8"));
+ const ids=new Set(catalog.patterns.map(item=>item.id));
+ for(const id of [
+  "mechanical.linear-actuation","mechanical.robotic-pick-place",
+  "vehicle.parallel-tracking","vehicle.controlled-passby",
+  "nature.wind-response","nature.wildlife-action",
+  "ui.state-transition","ui.hud-overlay",
+  "stopmotion.pose-sequence","miniature.dolly-reveal"
+ ]) assert.ok(ids.has(id),id+" missing from catalog");
+});
