@@ -69,6 +69,8 @@ Avoid contradictory combinations such as "static locked camera" and "continuous 
 
 Before drafting a substantial sequence, consult `references/creative-decision-matrix.md` to select mechanisms based on communication intent. Use `library/storyboard-patterns.md` when a proven narrative structure helps. For multi-shot work, use `templates/storyboard-and-shot-plan.md`; for a cross-asset brand system, use `templates/motion-design-system-brief.md`.
 
+For advanced procedural movement, morphing, fluid-like motion, or layered systems, consult `references/advanced-motion-systems.md`. For text-led work, consult `references/kinetic-typography-systems.md` to protect reading order and exact copy. For art direction, translate style labels into observable properties using `references/motion-style-taxonomy.md`. Select reusable structures from `patterns/catalog.json` using the selection rules in `references/prompt-pattern-system.md`; do not treat a pattern as a guaranteed model capability.
+
 ### 3. Build the temporal plan
 
 For a single continuous shot, describe the progression in ordered beats. For multi-shot work, define each shot separately.
@@ -146,6 +148,11 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Golden output exemplars and review criteria: `golden/README.md` and `golden/golden-cases.json`
 - Image-to-video identity and continuity: `references/image-to-video-continuity.md`
 - Abstract and procedural visual systems: `references/abstract-motion-systems.md`
+- Advanced procedural, fluid, morph, and layered motion: `references/advanced-motion-systems.md`
+- Advanced kinetic typography and reading choreography: `references/kinetic-typography-systems.md`
+- Motion style taxonomy and reference art direction: `references/motion-style-taxonomy.md`
+- Prompt pattern authoring and reuse: `references/prompt-pattern-system.md`
+- Structured prompt pattern catalog: `patterns/README.md` and `patterns/catalog.json`
 - Sound and audio direction: `references/sound-design.md`
 - Prompt library structure and editorial standards: `references/prompt-library-schema.md`
 - Story structure and visual narrative: `references/story-structure-and-visual-narrative.md`
