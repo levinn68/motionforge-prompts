@@ -1,41 +1,81 @@
-# Prompt Library Index
+# Prompt Library Index and Usage Guide
 
-The library is organized by creative discipline. Each pattern is a starting point that should be adapted to the user's subject, format, and generator.
+The library is organized by creative discipline. Each handbook is intended to teach a domain, not merely provide a short prompt to copy. Select the closest handbook, read the relevant sections in full, and adapt its decision process to the user's actual brief.
 
-| Category | File | Best for |
+## Domain index
+
+| Category | File | Use it when |
 |---|---|---|
-| 2D motion | [2d-motion.md](2d-motion.md) | Shape choreography, line reveals, parallax, infographics |
-| 3D motion | [3d-motion.md](3d-motion.md) | Product reveals, procedural geometry, 3D type, particles |
-| Cinematic | [cinematic.md](cinematic.md) | Establishing shots, character reveals, action, atmosphere |
-| Infographic | [infographic.md](infographic.md) | Process explainers, maps, data and system visualization |
-| Kinetic typography | [kinetic-typography.md](kinetic-typography.md) | Titles, text reveals, editorial motion |
-| Logo animation | [logo-animation.md](logo-animation.md) | Brand marks, logo reveals, wordmark lockups |
-| Transitions and VFX | [transitions-vfx.md](transitions-vfx.md) | Match transitions, particles, liquid wipes, light and energy effects |
+| 2D motion | [2d-motion.md](2d-motion.md) | Flat graphics, vector-like motion, masks, shape choreography, parallax, editorial layouts |
+| 3D motion | [3d-motion.md](3d-motion.md) | Spatial objects, materials, product visualization, procedural geometry, 3D type |
+| Cinematic | [cinematic.md](cinematic.md) | Shot construction, scene continuity, character staging, atmosphere, cinematic storytelling |
+| Infographic | [infographic.md](infographic.md) | Charts, maps, process diagrams, timelines, system explainers, educational motion |
+| Kinetic typography | [kinetic-typography.md](kinetic-typography.md) | Titles, exact copy, text reveals, editorial type, dimensional typography |
+| Logo animation | [logo-animation.md](logo-animation.md) | Brand marks, logo reveals, wordmark lockups, identity preservation |
+| Product motion | [product-motion.md](product-motion.md) | Feature-led product films, material studies, exploded views, packaging, product-in-use |
+| Transitions and VFX | [transitions-vfx.md](transitions-vfx.md) | Match cuts, masks, particle systems, liquid wipes, glitch, energy and atmosphere |
 
-## How to use a recipe
+## Reference index
 
-1. Select the closest creative pattern.
-2. Replace every bracketed placeholder with concrete brief information.
-3. Remove any direction that does not serve the concept.
-4. Add temporal beats and continuity requirements.
-5. Adapt to the selected generator only after the master prompt is clear.
-6. Review the result using [quality control](../references/quality-control.md).
+| Reference | Primary responsibility |
+|---|---|
+| [Prompt architecture](../references/prompt-architecture.md) | Transform a brief into a structured temporal prompt |
+| [Camera motion](../references/camera-motion.md) | Shot size, camera path, lens, focus, screen direction |
+| [Visual design](../references/visual-design.md) | Composition, palette, lighting, material, depth, style |
+| [Motion physics and timing](../references/motion-physics-timing.md) | Acceleration, easing, mass, contact, secondary motion, loops |
+| [Sound design](../references/sound-design.md) | Narration, music, ambience, foley, effects, synchronization |
+| [Model adaptation](../references/model-adaptation.md) | Map master creative intent to verified generator capabilities |
+| [Image-to-video continuity](../references/image-to-video-continuity.md) | Preserve reference identity, framing, and allowed movement |
+| [Abstract motion systems](../references/abstract-motion-systems.md) | Procedural visual grammar, fields, patterns, and generative behavior |
+| [Prompt debugging](../references/prompt-debugging-casebook.md) | Diagnose visible failures and make targeted revisions |
+| [Quality control](../references/quality-control.md) | Score prompt quality and evaluate generated output |
+| [Prompt library schema](../references/prompt-library-schema.md) | Author and maintain reusable library entries |
+| [Runtime portability](../references/agent-runtime-portability.md) | Package, install, and verify skills across agent hosts |
+
+## How to select a handbook
+
+1. Identify the dominant problem, not just the visual style.
+2. Load the matching domain handbook.
+3. Load supporting references only where they solve a separate problem.
+4. Read the relevant handbook in full for complex or production work.
+5. Apply its decision process before selecting a prompt pattern.
+6. Adapt the pattern to subject, format, duration, references, audience, and model.
+7. Run the quality-control review before delivery.
+
+Examples:
+- A product reveal with exact logo fidelity needs product motion, logo animation, camera motion, and image-to-video continuity.
+- A vertical title sequence needs kinetic typography, motion physics and timing, and quality control.
+- A map explainer needs infographic, visual design, camera motion, and verified geographic source material.
+- A transition between two AI-generated clips needs transitions and VFX, camera motion, and continuity planning.
+- An image animation that must preserve a person's face needs image-to-video continuity and a conservative motion plan.
+
+## How to use a prompt recipe
+
+A prompt pattern is a reusable starting point, not a finished answer.
+
+1. Read the use case and visual logic.
+2. Check required inputs and placeholders.
+3. Replace placeholders with concrete information.
+4. Remove any direction that does not serve the brief.
+5. Add temporal beats and continuity requirements.
+6. Adapt to the selected generator only after the master prompt is clear.
+7. Review the result using the quality-control reference.
 
 ## Library quality rule
 
-Do not add a prompt just because it sounds stylish. Each entry should solve a recognizable creative problem, explain its use case, and provide enough detail to be reusable.
+Do not add a prompt just because it sounds stylish. Each entry should solve a recognizable creative problem, explain why its visual mechanism works, define the inputs it needs, include a complete prompt, document likely failures, and provide acceptance criteria.
 
+Do not split one idea into many tiny files to inflate file count. Expand a handbook when it needs more domain knowledge; create a new handbook only when the topic has a distinct decision process and can be loaded independently.
 
-## How to use the handbooks
+## Contribution checklist
 
-These files are designed as substantial domain references. Read the handbook that matches the task rather than loading every file for every request. For complex work, read the full relevant file and apply its decision process, not only its example prompts.
-
-- **2D motion**: use for vector-like design, flat graphics, masks, layout systems, editorial sequences, and explainers.
-- **3D motion**: use for dimensional geometry, product visualization, materials, lighting, camera choreography, and procedural systems.
-- **Cinematic**: use for shot scale, camera movement, lens behavior, spatial continuity, and environmental storytelling.
-- **Kinetic typography**: use for exact text, title sequences, typographic hierarchy, and motion timing.
-- **Logo animation**: use when brand geometry must remain faithful.
-- **Product motion**: use for feature-led product cinematography, materials, exploded views, and product-in-use sequences.\n- **Infographic**: use for data, charts, timelines, maps, systems, and educational content.
-- **Transitions and VFX**: use for visual state changes, compositing ideas, particles, and effects.
-
-Do not treat a prompt pattern as a finished answer without adapting it to the user's subject, model, aspect ratio, duration, reference assets, and fidelity requirements.
+- Is this knowledge new, or does it belong in an existing handbook?
+- Is the visual mechanism explained?
+- Are all placeholders defined?
+- Does the prompt describe observable movement?
+- Are camera instructions coherent?
+- Are continuity requirements explicit?
+- Are model claims verified or marked unknown?
+- Is there a filled example?
+- Are failure modes and corrections included?
+- Are related references linked?
