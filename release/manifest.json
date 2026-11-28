@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "motionforge-prompts",
+  "release_version": "1.0.0",
+  "entrypoint": "SKILL.md",
+  "required_files": [
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "golden/golden-cases.json",
+    "evals/evals.json",
+    "evals/trigger-evals.json",
+    "evals/runtime-result.schema.json",
+    "evals/golden-observation.schema.json"
+  ],
+  "excluded_paths": [
+    ".git",
+    "node_modules",
+    "reports",
+    "release/checksums.json"
+  ],
+  "compatibility_claim": "Agent Skills convention; host-specific compatibility requires separate evidence.",
+  "release_notes": "Initial reproducible release manifest. Update version and notes only after review."
+}
