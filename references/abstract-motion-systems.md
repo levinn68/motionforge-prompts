@@ -190,3 +190,22 @@ If the goal is conceptual, label the behavior as inspired by the phenomenon rath
 Evaluate a procedural prompt by checking whether the governing rule is explicit, the shape family is consistent, parameter variation is bounded, density supports hierarchy, the camera supports the spatial mode, phases create progression, and the final state resolves.
 
 If a generated output looks random, do not immediately add more style detail. Clarify the rule and reduce the number of independent behaviors.
+
+
+## 22. Color as a state variable
+
+Color can encode phase, group, energy, or depth. Decide whether color is static or changes according to a rule. For example, a pulse may brighten each node as it passes, or a branching system may gradually shift hue with each generation.
+
+Do not change color arbitrarily between frames. If color is data-driven, define the mapping and preserve it. If it is purely expressive, use a restrained progression that supports the sequence's rhythm.
+
+## 23. Procedural camera rules
+
+The camera may remain fixed to reveal the system's internal behavior, or it may move to expose depth. Choose one camera role. A camera orbit can make a 3D network more understandable, but it may obscure a graphic pattern if the system depends on alignment.
+
+When the camera moves, define its path, speed, and final orientation. Keep the procedural system's own movement distinct from the camera movement.
+
+## 24. Production handoff
+
+A procedural motion brief should state the governing rule, parameters that remain fixed, parameters allowed to vary, spatial mode, camera behavior, density progression, final state, and any requirement for a deterministic simulation.
+
+If the visual is intended to be generated in code, hand off the rule and parameters as implementation requirements rather than asking the video model to simulate exact repeatability.
