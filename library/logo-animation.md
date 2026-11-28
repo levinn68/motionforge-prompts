@@ -1,41 +1,156 @@
-# Logo Animation Prompt Library
+# Logo Animation: Brand Fidelity and Motion Direction Handbook
 
-Logo animation must reveal a recognizable mark, not mutate it into an unrelated symbol. Preserve the brand asset's silhouette, proportions, spacing, and colors unless the user explicitly requests a redesign.
+Logo animation is a brand identity task, not an invitation to redesign the mark. The purpose is to reveal, emphasize, or transition the supplied identity while preserving its recognizable geometry. This handbook covers reference inspection, logo invariants, animation systems, timing, 2D and 3D treatments, sound-aware reveals, model limitations, and production-ready prompt patterns.
 
-## 1. Minimal line reveal
+## Table of contents
 
-**Use for:** clean technology identities, editorial brands, product interfaces.
+1. The logo as a protected asset
+2. Inspect the source mark
+3. Define invariants and allowed changes
+4. Choose an animation concept
+5. 2D reveal systems
+6. 3D and material treatments
+7. Camera and composition
+8. Timing and sonic identity
+9. Background and contrast
+10. Common failure modes
+11. Prompt templates
+12. Production workflow
+13. Quality review
 
-"Use the supplied logo as the exact design reference. Begin on a clean [background]. A fine [color] line traces the logo's existing outer geometry in a deliberate sequence, following its actual contours rather than inventing new shapes. As the outline completes, the original logo fills in with its approved colors and settles into a centered, undistorted position. Keep proportions, spacing, and negative spaces identical to the reference. Finish with a stable hold."
+## 1. The logo as a protected asset
 
-## 2. Precision assembly
+A logo contains deliberate proportions, spacing, negative space, and visual relationships. A generative model may interpret it as a loose suggestion and create a similar but incorrect symbol. The agent must treat the supplied logo as the authoritative asset.
 
-**Use for:** engineering, technology, architecture, premium industrial brands.
+Do not redraw, reinterpret, simplify, add details, alter the typeface, or change the relationship between symbol and wordmark unless the user explicitly requests a redesign. Animation should reveal the existing design rather than mutate it into something else.
 
-"The supplied logo is the final reference and must remain geometrically faithful. Its existing visual components separate slightly along [axes], hover in alignment, then return to their exact original positions with precise mechanical timing. Use subtle [material] depth and controlled reflections without changing the logo's shape or color. End on the original flat or specified logo treatment."
+For exact brand use, the safest workflow is to animate the original vector or raster asset in a deterministic tool. Generative video can provide background atmosphere, lighting, particles, or a transition plate, but should not be trusted to reproduce small logo details perfectly.
 
-## 3. Light reveal
+## 2. Inspect the source mark
 
-**Use for:** premium product identities and cinematic brand films.
+Identify:
+- Outer silhouette and proportions.
+- Symbol and wordmark relationship.
+- Internal cutouts and negative spaces.
+- Approved colors.
+- Clear space around the mark.
+- Existing typography and letter spacing.
+- Whether the logo is flat, dimensional, or already textured.
+- Any parts that must remain connected.
 
-"Keep the logo stationary and geometrically unchanged. A soft directional light gradually reveals the mark from [direction], traveling across its surface and exposing [material]. The background remains stable and uncluttered. No extra symbols, particles, or typography are introduced. End with the logo fully visible and centered."
+Do not infer missing parts from a low-resolution image. If the source is blurry, ask for a cleaner asset or use vector artwork when available.
 
-## 4. Particle formation
+## 3. Define invariants and allowed changes
 
-**Use for:** energetic digital brands and abstract identities.
+**Invariants** are features that must remain unchanged: shape, proportions, component count, spacing, color, wordmark, and internal geometry.
 
-"Begin with a sparse field of [particle type] moving along a controlled path toward the exact silhouette of the supplied logo. Particles gather into the existing mark without changing its proportions or adding decorative geometry. Once assembled, the particles settle into the approved logo material or color. Preserve the negative spaces and internal cutouts. Hold the final logo cleanly."
+**Allowed changes** may include scale, position, opacity, lighting, shadow, camera framing, background, and a controlled reveal path.
 
-## 5. Logo-to-wordmark lockup
+State the distinction directly. Example: "The logo geometry and colors remain unchanged. Only its opacity and the light traveling across its surface may change."
 
-"Reveal the supplied symbol first, keeping it unchanged. After the symbol settles, reveal the exact wordmark '[TEXT]' at [position] with [motion]. Maintain the supplied spacing, capitalization, and alignment. The final symbol and wordmark form one stable lockup with adequate clear space."
+## 4. Choose an animation concept
 
-## 6. Reference integrity checklist
+A logo reveal should fit the brand's character. A technology identity may use precise assembly or a light trace. A luxury identity may use restrained lighting and a slow reveal. A playful identity may use elastic movement, provided the mark remains recognizable. A corporate identity may use a clean mask and precise settle.
 
-- Treat the supplied asset as the source of truth.
-- Do not redraw or reinterpret the mark unless requested.
-- Preserve aspect ratio and internal negative space.
-- Avoid unnecessary perspective rotation.
-- Keep particles and lighting from obscuring the silhouette.
-- Use exact wordmark text.
-- If brand accuracy is critical, animate the original vector or image in a deterministic graphics tool rather than relying on generative reconstruction.
+Do not select an effect only because it looks impressive. Ask what the motion communicates about the brand. A chaotic particle explosion may undermine a brand that depends on precision and trust.
+
+## 5. 2D reveal systems
+
+### Line trace
+A line follows the existing contour of the logo. It should trace the actual geometry, not invent a new path.
+
+### Mask reveal
+A clean matte uncovers the logo from one direction. This is reliable and preserves the original asset.
+
+### Opacity and light reveal
+The mark gradually appears as light moves across it. Use when the logo should feel understated.
+
+### Component assembly
+Existing components separate slightly and return to their exact positions. This is suitable for modular symbols, but only if the component structure is clear.
+
+### Scale settle
+The logo moves from a slightly reduced or enlarged scale into its final position. Keep the movement subtle and avoid excessive bounce.
+
+### Stroke-to-fill
+An outline traces the mark and the original fill appears afterward. Ensure the outline follows the actual shape.
+
+## 6. 3D and material treatments
+
+A flat logo can be presented with dimensional depth, but the transformation must not alter its geometry. Choose a shallow extrusion, subtle bevel, or surface material. Keep the front-facing silhouette accurate.
+
+Material options include matte enamel, brushed metal, polished metal, frosted glass, translucent acrylic, or soft emissive treatment. Each changes how light interacts with the mark. Do not mix multiple incompatible materials unless the design explicitly calls for separate components.
+
+Reflections should reveal the logo, not obscure it. Use controlled highlights and restrained bloom. Avoid extreme perspective that changes the apparent proportions.
+
+## 7. Camera and composition
+
+A centered, locked camera is often the most reliable choice. A subtle push-in can add emphasis. An orbit may be appropriate for a dimensional logo, but should stop at a front-facing hero angle.
+
+Maintain clear space around the logo. Do not let particles, flares, or foreground objects cross the mark. The final composition should be balanced and suitable for an end card.
+
+For vertical video, keep the logo within a central safe region. For wide formats, allow more negative space around the mark. If the logo will be used in multiple aspect ratios, create separate compositions rather than stretching one layout.
+
+## 8. Timing and sonic identity
+
+A strong logo animation has a clear reveal, a small accent, and a final hold. The mark should not disappear immediately after appearing. Give viewers time to recognize it.
+
+If sound is included, align the sonic accent with a meaningful visual event such as the final assembly, light sweep, or scale settle. Do not rely on a video model for frame-perfect audio synchronization. Add the sound in post-production when timing matters.
+
+## 9. Background and contrast
+
+Choose a background that supports the logo's approved colors and contrast requirements. A dark logo may need a light background; a light logo may need a dark one. Avoid textures that compete with fine details.
+
+If the logo has a transparent background, preserve transparency where the output workflow supports it. Do not invent a white box or colored plate unless the design requires one.
+
+## 10. Common failure modes
+
+| Failure | Cause | Correction |
+|---|---|---|
+| Logo shape changes | Model treats it as inspiration | Use exact source asset and prohibit redesign |
+| Wordmark is misspelled | Generated text instability | Composite original wordmark |
+| Symbol gains extra parts | Reveal path is ambiguous | Define existing components only |
+| Logo looks distorted | Camera angle is too extreme | Use frontal view or shallow orbit |
+| Effects obscure the mark | Particles and bloom are excessive | Keep effects behind or outside the silhouette |
+| Brand colors drift | Palette is not locked | Preserve approved colors exactly |
+| Final logo is too small | No final scale or safe area | Define final size and clear space |
+
+## 11. Prompt templates
+
+### Minimal precision reveal
+
+"Use the supplied logo as the exact source asset. Preserve its silhouette, internal geometry, wordmark, proportions, spacing, and approved colors. Begin on a clean [BACKGROUND]. Reveal the mark through a restrained opacity fade and a soft directional light sweep. Keep the camera locked and the logo centered. Do not redraw, morph, distort, or add elements to the logo. End with the original mark fully visible and held."
+
+### Existing-component assembly
+
+"Use the supplied logo as the authoritative design. Separate only its existing geometric components by a small, controlled distance along [AXIS]. Keep each component's shape, color, and orientation unchanged. Move the components back along their original paths and align them precisely into the original logo. Use a fixed frontal camera and clean lighting. Do not create new pieces or alter the wordmark. Hold on the exact assembled mark."
+
+### Dimensional brand reveal
+
+"Present the supplied logo as a shallow dimensional object with [MATERIAL] surface treatment. Preserve the exact two-dimensional outline, proportions, and color blocking. A soft key light travels across the surface while a restrained rim light separates the silhouette from the background. The camera makes a very small push-in and stops at a frontal hero view. Do not distort the logo or add text. Hold the final mark."
+
+### Light-trace identity
+
+"Trace the existing outer contour of the supplied logo with a fine [COLOR] line, following its real geometry and internal openings. As the trace completes, reveal the original logo fill beneath it. Keep line weight consistent and the camera fixed. Do not invent new paths, simplify corners, or alter spacing. Finish with the original logo fully visible."
+
+## 12. Production workflow
+
+1. Obtain the highest-quality logo asset available.
+2. Identify geometry and brand invariants.
+3. Select a reveal concept that suits the brand.
+4. Decide which layers can be generated and which must remain exact.
+5. Animate the original asset in vector or compositing software when fidelity matters.
+6. Use generative video for atmosphere or supporting footage only where appropriate.
+7. Add sound and exact timing in post-production.
+8. Inspect the final frame at actual output size.
+
+## 13. Quality review
+
+- Is the logo still the same mark?
+- Are symbol and wordmark proportions preserved?
+- Are colors and spacing correct?
+- Does the animation support the brand character?
+- Are effects subordinate to the mark?
+- Is the final logo readable and held?
+- Is a deterministic asset workflow required?
+
+A logo reveal is finished when the brand is unmistakable, not when the effect count reaches an impressive number.
