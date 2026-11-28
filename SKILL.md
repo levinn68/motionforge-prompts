@@ -120,11 +120,11 @@ Use `references/quality-control.md`. At minimum verify:
 
 Unless the user requests another format, deliver:
 
-1. **Creative direction** — one concise paragraph describing the intended visual result.
-2. **Master prompt** — complete, copy-ready, model-neutral prompt.
-3. **Negative constraints** — only when useful; otherwise say "None required."
-4. **Suggested parameters** — aspect ratio, duration, shot count, and audio approach, clearly marked as suggestions rather than guaranteed model controls.
-5. **Model adaptation notes** — only if a target model is named or the user asks.
+1. **Creative direction:** one concise paragraph describing the intended visual result.
+2. **Master prompt:** complete, copy-ready, model-neutral prompt.
+3. **Negative constraints:** only when useful; otherwise say "None required."
+4. **Suggested parameters:** aspect ratio, duration, shot count, and audio approach, clearly marked as suggestions rather than guaranteed model controls.
+5. **Model adaptation notes:** only if a target model is named or the user asks.
 
 For multi-shot projects, include a shot table or numbered shot prompts with continuity notes. Do not collapse distinct shots into one ambiguous paragraph.
 
