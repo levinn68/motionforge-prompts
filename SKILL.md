@@ -140,6 +140,7 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Skill behavior evaluation and regression tests: `evals/evaluation-protocol.md`
 - Host installation, discovery, and loading verification: `evals/runtime-compatibility-matrix.md`
 - Blind comparison of skill revisions: `evals/blind-benchmark-protocol.md`
+- Golden output exemplars and review criteria: `golden/README.md` and `golden/golden-cases.json`
 - Image-to-video identity and continuity: `references/image-to-video-continuity.md`
 - Abstract and procedural visual systems: `references/abstract-motion-systems.md`
 - Sound and audio direction: `references/sound-design.md`
