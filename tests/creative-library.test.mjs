@@ -23,8 +23,7 @@ test("all expanded creative handbooks exist and contain substantive sections",()
  for(const file of references){
   assert.ok(fs.existsSync(file),file+" missing");
   const body=fs.readFileSync(file,"utf8");
-  assert.ok(body.split("
-").length>=80,file+" is unexpectedly shallow");
+  assert.ok(body.split("\n").length>=80,file+" is unexpectedly shallow");
   assert.ok((body.match(/^## /gm)||[]).length>=8,file+" needs more distinct sections");
  }
 });
