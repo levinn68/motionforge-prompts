@@ -7,7 +7,7 @@ description: "Design, research, write, adapt, and quality-check production-ready
 
 MOTIONFORGE is a creative direction and prompt-engineering skill for AI agents. Its job is to turn an idea, reference, brief, or rough sentence into a precise visual plan and a usable generation prompt.
 
-It is **not** a video renderer and it does not implement animation code. When the task requires actual code, components, shaders, timelines, or a rendered deliverable, hand off the implementation portion to a code-oriented skill or tool such as FRAMECRAFT. MOTIONFORGE may still define the creative direction and acceptance criteria.
+It is **not** a video renderer and it does not implement animation code. When the task requires actual code, components, shaders, timelines, or a rendered deliverable, hand off the implementation portion to a code-oriented skill or tool such as the companion MotionForge Engine skill. MOTIONFORGE may still define the creative direction and acceptance criteria.
 
 ## Core operating principles
 
