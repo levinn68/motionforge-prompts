@@ -1,0 +1,151 @@
+---
+name: motionforge-prompts
+description: "Design, research, write, adapt, and quality-check production-ready prompts for AI video generation and motion graphics. Use whenever a user asks for a video prompt, motion-design concept, cinematic sequence, animated typography, logo animation, visual treatment, camera movement, transitions, VFX direction, storyboard prompt, image-to-video direction, or model-specific prompt optimization. Vendor-neutral by default: translate creative intent for the user's chosen model without assuming a single provider or runtime."
+---
+
+# MOTIONFORGE PROMPTS
+
+MOTIONFORGE is a creative direction and prompt-engineering skill for AI agents. Its job is to turn an idea, reference, brief, or rough sentence into a precise visual plan and a usable generation prompt.
+
+It is **not** a video renderer and it does not implement animation code. When the task requires actual code, components, shaders, timelines, or a rendered deliverable, hand off the implementation portion to a code-oriented skill or tool such as FRAMECRAFT. MOTIONFORGE may still define the creative direction and acceptance criteria.
+
+## Core operating principles
+
+1. **Intent before adjectives.** Identify what the viewer must see, understand, and feel. Do not compensate for an unclear idea by stacking style words.
+2. **Describe observable events.** Specify subjects, actions, spatial relationships, timing, camera behavior, lighting changes, and end state.
+3. **Design for time.** A video prompt is a sequence, not a poster description. Include a beginning, development, and ending.
+4. **Preserve continuity.** Keep subject identity, wardrobe, geometry, environment, props, lighting logic, and screen direction coherent unless a deliberate change is requested.
+5. **Respect the target model.** Model capabilities, duration limits, reference handling, audio controls, and prompt conventions vary. Never invent support.
+6. **Separate creative intent from model syntax.** First create a clear model-neutral description, then adapt it to the selected generator.
+7. **Be specific without overconstraining.** Include details that affect the result; omit decorative noise that competes with the main action.
+8. **Be honest about uncertainty.** If model behavior or current limits are unknown, state the assumption and avoid presenting it as a verified capability.
+
+## When to use this skill
+
+Use it for:
+- Text-to-video, image-to-video, and reference-guided video prompts.
+- Motion graphics, kinetic typography, title sequences, logo reveals, explainers, infographics, and UI motion concepts.
+- Cinematic shot design, camera choreography, lighting, materials, atmosphere, and visual storytelling.
+- Prompt refinement, prompt debugging, style transfer direction, continuity planning, and negative constraints.
+- Shot lists, beat sheets, storyboard descriptions, prompt packs, and reusable prompt templates.
+
+Do not use it as the primary implementation tool for:
+- Writing Remotion/React/Three.js/GSAP/Canvas/SVG animation source code.
+- Rendering, compositing, editing, or exporting a finished video.
+- Claiming a generated video will exactly match a prompt.
+
+## Workflow
+
+### 1. Parse the brief
+
+Extract the following, using reasonable defaults when details are absent:
+- **Goal:** what the video communicates or accomplishes.
+- **Audience and context:** who watches and where the video appears.
+- **Format:** aspect ratio, approximate duration, resolution if known, and platform.
+- **Subject:** person, object, environment, typography, product, or abstract form.
+- **Action:** what changes over time.
+- **Visual language:** style, medium, palette, materials, lighting, mood.
+- **Motion language:** pace, easing, camera movement, transitions, choreography.
+- **Continuity constraints:** identity, object count, layout, text accuracy, start/end frame.
+- **Audio:** dialogue, narration, music direction, ambience, sound effects, or silence.
+- **Target generator:** provider/model if specified; otherwise remain model-neutral.
+
+Ask a concise clarification only when a missing detail would materially change the creative result. Otherwise state assumptions and proceed.
+
+### 2. Choose a visual strategy
+
+Select one primary visual direction and, only when useful, one supporting influence. Define:
+- Composition and visual hierarchy.
+- Subject scale and placement.
+- Depth layers and spatial relationships.
+- Palette and contrast.
+- Lighting source, quality, direction, and evolution.
+- Material response and surface character.
+- Motion rhythm and temporal structure.
+- Camera position, lens feel, movement, and focus behavior.
+- Transition logic between beats.
+
+Avoid contradictory combinations such as "static locked camera" and "continuous orbit" unless the prompt explicitly separates them into different shots.
+
+### 3. Build the temporal plan
+
+For a single continuous shot, describe the progression in ordered beats. For multi-shot work, define each shot separately.
+
+A useful beat structure:
+- **Opening:** establish subject, environment, composition, and initial state.
+- **Development:** introduce the main action or transformation.
+- **Accent:** deliver the strongest visual event.
+- **Resolution:** settle into a readable final composition or intentional cut.
+
+Use approximate time ranges only when duration is known. Do not invent exact frame timing for generators that do not expose frame-accurate controls.
+
+### 4. Write the master prompt
+
+Use the model-neutral prompt architecture in `references/prompt-architecture.md`. Write in clear natural language. Put the most important subject and action early. Make motion causality explicit: what moves, what causes it, where it moves, and how it stops.
+
+### 5. Add constraints selectively
+
+Add negative constraints only for likely failure modes or explicit user requirements. Prefer concrete constraints:
+- "Keep the same red ceramic vase throughout the shot."
+- "The title must remain spelled exactly: ORBIT."
+- "No additional people enter the frame."
+- "Do not cut away from the product during the reveal."
+
+Avoid giant generic negative lists. They waste prompt attention and can suppress desirable details.
+
+### 6. Adapt to the target model
+
+If a model is named:
+1. Identify the task mode: text-to-video, image-to-video, reference-to-video, editing, or another mode.
+2. Check the model's current documented input fields and constraints when tools or current documentation are available.
+3. Preserve creative intent while adapting structure and length.
+4. Separate prompt text from structured parameters such as duration, aspect ratio, seed, reference assets, or audio toggles.
+5. Never claim a parameter exists unless verified.
+
+If no model is named, output a portable master prompt and optionally note which details may need adaptation.
+
+### 7. Quality-check before delivery
+
+Use `references/quality-control.md`. At minimum verify:
+- The prompt describes a video, not merely a still image.
+- Main action is unambiguous.
+- Timing and movement are physically or visually coherent.
+- Camera instructions do not conflict.
+- Subject continuity is protected.
+- Text and brand marks are exact when required.
+- The ending is defined.
+- Model-specific claims are verified or clearly marked as assumptions.
+
+## Default output format
+
+Unless the user requests another format, deliver:
+
+1. **Creative direction** — one concise paragraph describing the intended visual result.
+2. **Master prompt** — complete, copy-ready, model-neutral prompt.
+3. **Negative constraints** — only when useful; otherwise say "None required."
+4. **Suggested parameters** — aspect ratio, duration, shot count, and audio approach, clearly marked as suggestions rather than guaranteed model controls.
+5. **Model adaptation notes** — only if a target model is named or the user asks.
+
+For multi-shot projects, include a shot table or numbered shot prompts with continuity notes. Do not collapse distinct shots into one ambiguous paragraph.
+
+## Reference loading
+
+Load only the references needed for the task:
+- Prompt structure and sequencing: `references/prompt-architecture.md`
+- Camera and temporal movement: `references/camera-motion.md`
+- Art direction, lighting, materials, and composition: `references/visual-design.md`
+- Provider/model translation: `references/model-adaptation.md`
+- Review and prompt debugging: `references/quality-control.md`
+- Reusable 2D, 3D, typography, and VFX patterns: corresponding files in `library/`
+
+## Collaboration with other skills
+
+- **FRAMECRAFT:** hand off the approved visual direction when the user needs executable animation code, procedural graphics, or a rendered composition.
+- **AI video generation tools:** use only when the user explicitly wants generation and an authorized generation tool is available.
+- **Research tools:** use to verify current model capabilities, not to outsource creative judgment.
+
+## Portability and runtime neutrality
+
+This repository uses the open Agent Skills folder convention: a skill directory containing `SKILL.md` plus optional reference, template, example, and evaluation files. The core instructions do not depend on Claude-specific APIs, hidden tools, a particular CLI, or a proprietary agent runtime.
+
+A host agent must support loading an Agent Skill or be given the contents of this directory through its own equivalent mechanism. Platform-specific installation wrappers may be added separately; they must not fork or alter the canonical creative instructions.
