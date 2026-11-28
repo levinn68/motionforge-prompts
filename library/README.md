@@ -14,6 +14,8 @@ The library is organized by creative discipline. Each handbook is intended to te
 | Logo animation | [logo-animation.md](logo-animation.md) | Brand marks, logo reveals, wordmark lockups, identity preservation |
 | Product motion | [product-motion.md](product-motion.md) | Feature-led product films, material studies, exploded views, packaging, product-in-use |
 | Transitions and VFX | [transitions-vfx.md](transitions-vfx.md) | Match cuts, masks, particle systems, liquid wipes, glitch, energy and atmosphere |
+| Motion brand systems | [motion-brand-systems.md](motion-brand-systems.md) | Reusable branded movement rules, logo and wordmark fidelity, cross-format identity |
+| Scientific and data explainers | [scientific-and-data-explainer.md](scientific-and-data-explainer.md) | Data integrity, chart animation, scientific illustration, uncertainty and factual clarity |
 
 ## Reference index
 
@@ -37,7 +39,7 @@ The library is organized by creative discipline. Each handbook is intended to te
 1. Identify the dominant problem, not just the visual style.
 2. Load the matching domain handbook.
 3. Load supporting references only where they solve a separate problem.
-4. Read the relevant handbook in full for complex or production work.
+4. Read the relevant handbook in full for complex or production work. For multi-discipline work, consult the production workflow reference and the story/shot/lighting/VFX handbooks as needed.
 5. Apply its decision process before selecting a prompt pattern.
 6. Adapt the pattern to subject, format, duration, references, audience, and model.
 7. Run the quality-control review before delivery.
