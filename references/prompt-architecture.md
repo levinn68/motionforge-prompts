@@ -1,5 +1,28 @@
 # Prompt Architecture for Video and Motion Design
 
+## Table of contents
+
+1. The prompt is a production brief in compressed form
+2. Priority hierarchy
+3. Subject definition
+4. Environment and spatial logic
+5. Action and causality
+6. Temporal structure
+7. Prompt sentence order
+8. One shot versus multiple shots
+9. Negative constraints
+10. Audio direction
+11. Example: transform a vague brief
+12. Resolve ambiguity without interrogating the user
+13. Prompt length and information priority
+14. Single-shot prompt architecture
+15. Multi-shot prompt architecture
+16. Continuity block design
+17. Exact text, numbers, and brand assets
+18. Prompt handoff and production notes
+19. Final prompt architecture review
+20. Advanced worked example: multi-shot product sequence
+
 This reference defines a reliable structure for turning a creative brief into a generative-video prompt. It is model-neutral. The order can be adapted to a model's documented conventions, but the underlying creative information should remain intact.
 
 ## 1. The prompt is a production brief in compressed form
