@@ -67,6 +67,8 @@ Select one primary visual direction and, only when useful, one supporting influe
 
 Avoid contradictory combinations such as "static locked camera" and "continuous orbit" unless the prompt explicitly separates them into different shots.
 
+Before drafting a substantial sequence, consult `references/creative-decision-matrix.md` to select mechanisms based on communication intent. Use `library/storyboard-patterns.md` when a proven narrative structure helps. For multi-shot work, use `templates/storyboard-and-shot-plan.md`; for a cross-asset brand system, use `templates/motion-design-system-brief.md`.
+
 ### 3. Build the temporal plan
 
 For a single continuous shot, describe the progression in ordered beats. For multi-shot work, define each shot separately.
@@ -147,6 +149,10 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Sound and audio direction: `references/sound-design.md`
 - Prompt library structure and editorial standards: `references/prompt-library-schema.md`
 - Story structure and visual narrative: `references/story-structure-and-visual-narrative.md`
+- Creative mechanism selection: `references/creative-decision-matrix.md`
+- Storyboard patterns: `library/storyboard-patterns.md`
+- Reusable storyboard and shot plan: `templates/storyboard-and-shot-plan.md`
+- Reusable motion design system brief: `templates/motion-design-system-brief.md`
 - Shot grammar and screen direction: `references/shot-grammar-and-screen-direction.md`
 - Lighting and material response: `references/lighting-and-material-response.md`
 - Compositing and VFX language: `references/compositing-and-vfx-language.md`
