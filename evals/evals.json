@@ -263,6 +263,84 @@
         "Provides a deterministic particle-system fallback for exact trajectories."
       ],
       "files": []
+    },
+    {
+      "id": "mechanical-actuation-causality",
+      "prompt": "Buat prompt video 8 detik tentang hydraulic lifting platform. Platform harus naik lurus, dua guide rail tetap sejajar, beban tidak bergeser, dan kamera memperlihatkan silinder hidrolik.",
+      "expected_output": "A mechanically causal linear actuation prompt with fixed frame, driver and guide relationship, supported payload, temporal stroke, camera view, and honest deterministic fallback.",
+      "assertions": [
+        "Separates fixed frame, actuator, guides, platform, and payload.",
+        "Defines actuator extension and constrained vertical travel in causal order.",
+        "Protects level platform alignment and supported centered load.",
+        "Uses a camera view that makes the mechanism readable.",
+        "Recommends a kinematic or CAD/3D fallback for exact mechanical validity."
+      ],
+      "files": []
+    },
+    {
+      "id": "robotic-pick-place-sequence",
+      "prompt": "Bikin prompt robot industri mengambil satu komponen besi dari fixture kiri lalu menaruhnya ke tray kanan. Harus ada urutan approach, grip, lift, transfer, release, retract, jangan teleport.",
+      "expected_output": "A complete robotic pick-and-place sequence with approach, contact, grasp, clearance, transfer, placement, release, retract, safety and camera continuity.",
+      "assertions": [
+        "Defines one robot, one workpiece, source fixture, and destination support.",
+        "Sequences approach, alignment, contact, grip, lift-clear, transfer, placement, release, and retract.",
+        "Ensures the workpiece is supported before release and clears the source before transfer.",
+        "Keeps the camera wide enough to show the complete path.",
+        "Does not claim generated motion validates robot safety or collision clearance."
+      ],
+      "files": []
+    },
+    {
+      "id": "vehicle-tracking-continuity",
+      "prompt": "Tolong buat prompt iklan mobil 10 detik. Mobil hitam jalan dari kiri ke kanan, kamera tracking sejajar, bentuk mobil, velg, lampu, cat jangan berubah dan roda jangan sliding.",
+      "expected_output": "A vehicle tracking prompt protecting supplied design, road direction, wheel-ground contact, relative camera speed, reflections, and screen direction.",
+      "assertions": [
+        "Locks vehicle silhouette, wheel design, lighting signature, paint, and trim.",
+        "Defines left-to-right travel and a parallel tracking camera at matched relative speed.",
+        "Specifies coherent wheel rotation and tire-ground contact.",
+        "Keeps road and background parallax consistent.",
+        "Provides a static pass-by or 3D vehicle fallback if tracking fidelity fails."
+      ],
+      "files": []
+    },
+    {
+      "id": "nature-wind-and-wildlife",
+      "prompt": "Buat video alam 8 detik, hutan tertiup angin dari kiri ke kanan lalu seekor burung lepas landas dari dahan. Gerakan natural, jangan semua pohon bergerak sama.",
+      "expected_output": "A coherent nature prompt with one wind direction, differentiated vegetation response, species-aware bird takeoff mechanics, landscape continuity, and respectful camera distance.",
+      "assertions": [
+        "Uses one consistent wind direction across vegetation and atmosphere.",
+        "Differentiates movement amplitude and timing for grass, leaves, and heavier branches.",
+        "Sequences bird preparation, weight shift, push-off, wing opening, and flight path.",
+        "Preserves habitat anchors and animal anatomy.",
+        "Avoids presenting generated behavior as verified documentary observation."
+      ],
+      "files": []
+    },
+    {
+      "id": "ui-state-and-data-integrity",
+      "prompt": "Buat animasi HUD hologram 9 detik. Panel utama muncul dulu, dua kartu menyusul, lalu status berubah jadi aktif. Tulisan dan angka yang gw kasih harus persis, jangan bikin data sendiri.",
+      "expected_output": "A structured interface animation with fixed layout, reveal hierarchy, explicit state transition, exact copy/data protection, restrained holographic treatment, and deterministic text fallback.",
+      "assertions": [
+        "Defines one primary panel, secondary cards, and stable layout anchors.",
+        "Sequences primary reveal, secondary information, status transition, and final readable hold.",
+        "Preserves exact supplied text, units, and values without inventing telemetry.",
+        "Separates screen-space, object-space, or world-space behavior as appropriate.",
+        "Includes readability, reduced-motion, and deterministic text/compositing guidance."
+      ],
+      "files": []
+    },
+    {
+      "id": "stopmotion-material-cadence",
+      "prompt": "Buat prompt stop motion karakter clay biru membuka kotak kayu kecil. Gerakannya stepped per pose, tekstur clay dan sidik jari tetap ada, jangan berubah jadi CGI licin.",
+      "expected_output": "A tactile stop-motion prompt preserving clay material, character silhouette, miniature scale, discrete pose cadence, prop contact, fixed lighting, and set continuity.",
+      "assertions": [
+        "Identifies the handmade medium and preserves tactile surface cues.",
+        "Defines discrete key poses and stepped cadence rather than contradictory fluid motion.",
+        "Protects character silhouette, prop scale, set layout, and light direction.",
+        "Shows believable hand-to-box contact and a stable box support.",
+        "Uses frame-by-frame or replacement animation as fallback for exact pose timing."
+      ],
+      "files": []
     }
   ]
 }
