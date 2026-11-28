@@ -13,13 +13,18 @@ const references=[
  "references/motion-style-taxonomy.md",
  "references/prompt-pattern-system.md",
  "library/motion-brand-systems.md",
- "library/scientific-and-data-explainer.md",\n "library/character-performance.md",\n "library/environment-worldbuilding.md",\n "library/architecture-spatial.md",\n "library/particles-dynamics.md"
+ "library/scientific-and-data-explainer.md",
+ "library/character-performance.md",
+ "library/environment-worldbuilding.md",
+ "library/architecture-spatial.md",
+ "library/particles-dynamics.md"
 ];
 test("all expanded creative handbooks exist and contain substantive sections",()=>{
  for(const file of references){
   assert.ok(fs.existsSync(file),file+" missing");
   const body=fs.readFileSync(file,"utf8");
-  assert.ok(body.split("\n").length>=80,file+" is unexpectedly shallow");
+  assert.ok(body.split("
+").length>=80,file+" is unexpectedly shallow");
   assert.ok((body.match(/^## /gm)||[]).length>=8,file+" needs more distinct sections");
  }
 });
