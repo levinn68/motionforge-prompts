@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "motionforge-prompts",
+  "purpose": "Reference-quality exemplars for human review and future agent-output evaluation. These cases are not evidence of runtime compatibility or guaranteed video-model behavior.",
+  "cases": [
+    {
+      "id": "product-reveal-premium",
+      "revision": "1.0.0",
+      "path": "golden/product-reveal-premium.md",
+      "focus": "Temporal product reveal, lighting, particles, product continuity"
+    },
+    {
+      "id": "image-to-video-preservation",
+      "revision": "1.0.0",
+      "path": "golden/image-to-video-preservation.md",
+      "focus": "Constrained motion, image invariants, identity and composition preservation"
+    },
+    {
+      "id": "kinetic-type-exact-copy",
+      "revision": "1.0.0",
+      "path": "golden/kinetic-type-exact-copy.md",
+      "focus": "Exact typography, masked reveal, deterministic text finishing"
+    }
+  ]
+}
