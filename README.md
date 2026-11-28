@@ -155,7 +155,7 @@ File count is not a quality metric. A new file is justified only when it owns a 
 
 ## Evaluation coverage
 
-The evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, and multi-shot continuity. A separate 3-2-2 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. These are designed test cases, not proof of runtime compatibility or guaranteed generation quality.
+The evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, and multi-shot continuity. A 8-6-10 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. The runtime compatibility protocol and blind benchmark procedure define how to gather host-specific and comparative evidence. These are test procedures and datasets, not proof of runtime compatibility or guaranteed generation quality.
 
 ## Automated repository validation
 
@@ -167,4 +167,4 @@ Run it locally with:
 npm run validate
 ```
 
-The same validation runs in GitHub Actions for pushes, pull requests, and manual dispatches. See [validation documentation](evals/validation.md) for its exact scope and limitations. A passing structural check is not a substitute for agent-runtime testing or human evaluation.
+The same validation runs in GitHub Actions for pushes, pull requests, and manual dispatches. See [validation documentation](evals/validation.md), [runtime compatibility protocol](evals/runtime-compatibility-matrix.md), and [blind benchmark protocol](evals/blind-benchmark-protocol.md) for test scope and evidence rules. A passing structural check is not a substitute for agent-runtime testing or human evaluation.
