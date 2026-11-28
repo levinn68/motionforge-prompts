@@ -53,7 +53,7 @@ function parseJson(relativePath) {
 console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
 
 // Required files and skill metadata
-for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json"]) {
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json"]) {
   if (exists(file)) pass(`Required file exists: ${file}`);
   else fail(`Missing required file: ${file}`);
 }
@@ -110,13 +110,13 @@ if (runtimeSchema) {
   else fail("Runtime result schema is missing required evidence fields");
 }
 
-// Trigger evaluation matrix
+// Runtime harness artifacts and package commands\nfor (const file of ["scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json"]) {\n  if (exists(file)) pass(`Runtime harness artifact exists: ${file}`);\n  else fail(`Missing runtime harness artifact: ${file}`);\n}\nconst packageJson = parseJson("package.json");\nif (packageJson?.scripts?.test === "node --test tests/*.test.mjs" && packageJson?.scripts?.["evaluate:triggers"] && packageJson?.scripts?.["validate:runtime"]) pass("Package exposes runtime harness, tests, and validation commands");\nelse fail("package.json is missing one or more runtime harness commands");\n\n// Trigger evaluation matrix
 const triggers = parseJson("evals/trigger-evals.json");
 if (triggers) {
   if (triggers.skill_name === "motionforge-prompts") pass("Trigger eval suite targets motionforge-prompts");
   else fail("Trigger eval suite has the wrong skill_name");
   const groups = ["positive_direct", "positive_implicit", "negative_adjacent"];
-  const expected = { positive_direct: 8, positive_implicit: 6, negative_adjacent: 10 };
+  const expected = { positive_direct: 8, positive_implicit: 6, negative_adjacent: 10 };\n  const triggerIds = new Set();
   for (const group of groups) {
     const cases = triggers[group];
     if (!Array.isArray(cases) || cases.length !== expected[group]) {
@@ -124,7 +124,7 @@ if (triggers) {
       continue;
     }
     const expectedValue = group !== "negative_adjacent";
-    if (cases.every(item => item?.should_trigger === expectedValue && typeof item.query === "string" && item.query.trim() && typeof item.id === "string" && item.id.trim())) {
+    if (cases.every(item => { if (typeof item?.id !== "string" || !item.id.trim() || triggerIds.has(item.id)) return false; triggerIds.add(item.id); return item.should_trigger === expectedValue && typeof item.query === "string" && item.query.trim(); })) {
       pass(`Trigger group ${group}: ${cases.length} valid cases`);
     } else {
       fail(`Trigger group ${group} contains invalid ids, queries, or should_trigger values`);
@@ -154,7 +154,7 @@ if (golden) {
     const missingSections = requiredSections.filter(section => !body.toLowerCase().includes(section.toLowerCase()));
     if (missingSections.length) fail(`Golden case ${item.id} is missing sections: ${missingSections.join(", ")}`);
     else pass(`Golden case ${item.id} contains required review sections`);
-    if (body.split("\\n").length < 100) fail(`Golden case ${item.id} is too short to serve as a worked reference (minimum 70 lines)`);
+    if (body.split("\n").length < 70) fail(`Golden case ${item.id} is too short to serve as a worked reference (minimum 70 lines)`);
   }
   if (Array.isArray(golden.cases) && golden.cases.length && golden.cases.every(item => item?.id && item?.revision && item?.focus && item?.path && exists(item.path))) {
     pass("Every golden index entry resolves to a local artifact");
