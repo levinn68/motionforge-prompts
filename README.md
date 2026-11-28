@@ -184,3 +184,8 @@ npm run release:manifest -- --check
 ```
 
 The checksum manifest is generated from the exact candidate tree and is not committed by CI. See [release checklist](release/checklist.md). Release integrity does not certify host compatibility; that still requires real host-specific evidence.
+
+
+## Expanded creative production handbooks
+
+The creative reference layer now includes dedicated handbooks for story structure and visual narrative, shot grammar and screen direction, lighting and material response, compositing and VFX language, and the full prompt production workflow from brief intake to handoff. The domain library also includes motion brand systems and scientific/data explainers. These documents deepen the actual decision process used to build a visual plan, not simply add more prompt snippets.
