@@ -54,7 +54,7 @@ Ask a concise clarification only when a missing detail would materially change t
 
 ### 2. Choose a visual strategy
 
-Select one primary visual direction and, only when useful, one supporting influence. Define:
+Select one primary visual direction and, only when useful, one supporting influence. For narrative work, use `references/story-structure-and-visual-narrative.md`; for framing and screen direction, use `references/shot-grammar-and-screen-direction.md`; for lighting and surfaces, use `references/lighting-and-material-response.md`; for particles, compositing, and effects, use `references/compositing-and-vfx-language.md`. Define:
 - Composition and visual hierarchy.
 - Subject scale and placement.
 - Depth layers and spatial relationships.
@@ -81,7 +81,7 @@ Use approximate time ranges only when duration is known. Do not invent exact fra
 
 ### 4. Write the master prompt
 
-Use the model-neutral prompt architecture in `references/prompt-architecture.md`. Write in clear natural language. Put the most important subject and action early. Make motion causality explicit: what moves, what causes it, where it moves, and how it stops.
+Use the end-to-end production workflow in `references/prompt-production-workflow.md` for substantial briefs, then consult the model-neutral prompt architecture in `references/prompt-architecture.md`. Use the story-structure handbook to choose a narrative engine. Write in clear natural language. Put the most important subject and action early. Make motion causality explicit: what moves, what causes it, where it moves, and how it stops.
 
 ### 5. Add constraints selectively
 
@@ -146,6 +146,13 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Abstract and procedural visual systems: `references/abstract-motion-systems.md`
 - Sound and audio direction: `references/sound-design.md`
 - Prompt library structure and editorial standards: `references/prompt-library-schema.md`
+- Story structure and visual narrative: `references/story-structure-and-visual-narrative.md`
+- Shot grammar and screen direction: `references/shot-grammar-and-screen-direction.md`
+- Lighting and material response: `references/lighting-and-material-response.md`
+- Compositing and VFX language: `references/compositing-and-vfx-language.md`
+- End-to-end production workflow: `references/prompt-production-workflow.md`
+- Motion brand systems: `library/motion-brand-systems.md`
+- Scientific and data explainers: `library/scientific-and-data-explainer.md`
 - 2D motion systems: `library/2d-motion.md`
 - 3D motion systems: `library/3d-motion.md`
 - Cinematic shot design: `library/cinematic.md`
