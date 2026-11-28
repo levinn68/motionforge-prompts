@@ -53,7 +53,7 @@ function parseJson(relativePath) {
 console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
 
 // Required files and skill metadata
-for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json", "evals/runtime-result.example.json", "scripts/evaluate-golden-results.mjs", "evals/golden-observation.schema.json", "evals/golden-reviews.example.jsonl", "evals/golden-benchmark-protocol.md", "scripts/validate-release.mjs", "release/manifest.json", "release/checklist.md", "tests/golden-benchmark.test.mjs", "references/story-structure-and-visual-narrative.md", "references/shot-grammar-and-screen-direction.md", "references/lighting-and-material-response.md", "references/compositing-and-vfx-language.md", "references/prompt-production-workflow.md", "library/motion-brand-systems.md", "library/scientific-and-data-explainer.md", "references/creative-decision-matrix.md", "library/storyboard-patterns.md", "templates/storyboard-and-shot-plan.md", "templates/motion-design-system-brief.md", "references/advanced-motion-systems.md", "references/kinetic-typography-systems.md", "references/motion-style-taxonomy.md", "references/prompt-pattern-system.md", "patterns/README.md", "patterns/catalog.json", "patterns/catalog.schema.json"]) {
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json", "evals/runtime-result.example.json", "scripts/evaluate-golden-results.mjs", "evals/golden-observation.schema.json", "evals/golden-reviews.example.jsonl", "evals/golden-benchmark-protocol.md", "scripts/validate-release.mjs", "release/manifest.json", "release/checklist.md", "tests/golden-benchmark.test.mjs", "references/story-structure-and-visual-narrative.md", "references/shot-grammar-and-screen-direction.md", "references/lighting-and-material-response.md", "references/compositing-and-vfx-language.md", "references/prompt-production-workflow.md", "library/motion-brand-systems.md", "library/scientific-and-data-explainer.md", "library/character-performance.md", "library/environment-worldbuilding.md", "library/architecture-spatial.md", "library/particles-dynamics.md", "references/creative-decision-matrix.md", "library/storyboard-patterns.md", "templates/storyboard-and-shot-plan.md", "templates/motion-design-system-brief.md", "references/advanced-motion-systems.md", "references/kinetic-typography-systems.md", "references/motion-style-taxonomy.md", "references/prompt-pattern-system.md", "patterns/README.md", "patterns/catalog.json", "patterns/catalog.schema.json"]) {
   if (exists(file)) pass(`Required file exists: ${file}`);
   else fail(`Missing required file: ${file}`);
 }
@@ -82,8 +82,8 @@ const behavior = parseJson("evals/evals.json");
 if (behavior) {
   if (behavior.skill_name === "motionforge-prompts") pass("Behavior eval suite targets motionforge-prompts");
   else fail("Behavior eval suite has the wrong skill_name");
-  if (Array.isArray(behavior.evals) && behavior.evals.length >= 17) pass(`Behavior eval suite contains ${behavior.evals.length} cases`);
-  else fail("Behavior eval suite must contain at least 17 cases");
+  if (Array.isArray(behavior.evals) && behavior.evals.length >= 21) pass(`Behavior eval suite contains ${behavior.evals.length} cases`);
+  else fail("Behavior eval suite must contain at least 21 cases");
   const ids = new Set();
   for (const [index, item] of (behavior.evals ?? []).entries()) {
     if (!item || typeof item.id !== "string" || !item.id.trim()) fail(`Behavior eval #${index + 1} has no string id`);
@@ -179,8 +179,8 @@ if (patternSchema) {
   else fail("Prompt pattern schema is missing its draft or canonical skill constraint");
 }
 if (patternCatalog) {
-  if (patternCatalog.skill_name === "motionforge-prompts" && Array.isArray(patternCatalog.patterns) && patternCatalog.patterns.length >= 8) pass(`Pattern catalog contains ${patternCatalog.patterns.length} reusable entries`);
-  else fail("Pattern catalog must target motionforge-prompts and contain at least eight patterns");
+  if (patternCatalog.skill_name === "motionforge-prompts" && Array.isArray(patternCatalog.patterns) && patternCatalog.patterns.length >= 16) pass(`Pattern catalog contains ${patternCatalog.patterns.length} reusable entries`);
+  else fail("Pattern catalog must target motionforge-prompts and contain at least sixteen patterns");
   const patternIds = new Set();
   const requiredPatternFields = ["id", "revision", "name", "intent", "use_when", "avoid_when", "inputs", "invariants", "sequence", "prompt_skeleton", "filled_example", "adaptation", "failure_modes", "review_checks", "fallback"];
   for (const [index, pattern] of (patternCatalog.patterns ?? []).entries()) {
