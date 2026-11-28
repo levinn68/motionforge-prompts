@@ -1,0 +1,45 @@
+{
+  "skill_name": "motionforge-prompts",
+  "description": "3-2-2 trigger verification matrix for the canonical skill description.",
+  "positive_direct": [
+    {
+      "id": "direct-video-prompt",
+      "query": "Write a detailed text-to-video prompt for a cinematic shot of a glass motorcycle helmet on a dark studio table.",
+      "should_trigger": true
+    },
+    {
+      "id": "direct-image-to-video",
+      "query": "Create an image-to-video prompt that animates the supplied portrait while preserving the person's face and clothing.",
+      "should_trigger": true
+    },
+    {
+      "id": "direct-prompt-debugging",
+      "query": "Debug this AI video prompt. The camera keeps orbiting and the product rotates at the same time, so the logo disappears.",
+      "should_trigger": true
+    }
+  ],
+  "positive_implicit": [
+    {
+      "id": "implicit-shot-sequence",
+      "query": "I want a 15-second intro for my new brand. First show the emblem forming from thin metal lines, then reveal the name and finish on a clean centered frame.",
+      "should_trigger": true
+    },
+    {
+      "id": "implicit-continuity",
+      "query": "Every time I animate this product photo the bottle changes shape. Help me describe only a moving light reflection and keep everything else still.",
+      "should_trigger": true
+    }
+  ],
+  "negative_adjacent": [
+    {
+      "id": "negative-remotion-code",
+      "query": "Build the complete Remotion React component and TSX source for a 12-second animated title, including the spring interpolation and render configuration.",
+      "should_trigger": false
+    },
+    {
+      "id": "negative-render-only",
+      "query": "I already have a finished Remotion composition. Render the existing project to an MP4 file at 1080 by 1920.",
+      "should_trigger": false
+    }
+  ]
+}
