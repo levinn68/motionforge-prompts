@@ -44,6 +44,13 @@ The library is organized by creative discipline. Each handbook is intended to te
 | Compositing and VFX | [compositing-and-vfx-language.md](../references/compositing-and-vfx-language.md) | Effects behavior, depth order, particles, glow and distortion |
 | Production workflow | [prompt-production-workflow.md](../references/prompt-production-workflow.md) | Brief intake through prompt delivery and production handoff |
 
+## Reusable planning resources
+
+- [Storyboard patterns](storyboard-patterns.md): one-shot reveals, product proof, typographic statements, data explainers, journeys, assembly, before/after, escalation, and loops.
+- [Storyboard and shot plan template](../templates/storyboard-and-shot-plan.md): structured multi-shot plan, continuity ledger, sound map, and acceptance checks.
+- [Motion design system brief](../templates/motion-design-system-brief.md): repeatable motion identity across logo, typography, transitions, formats, and accessibility.
+- [Creative decision matrix](../references/creative-decision-matrix.md): select a camera, effect, and visual mechanism that fits the communication goal.
+
 ## How to select a handbook
 
 1. Identify the dominant problem, not just the visual style.
