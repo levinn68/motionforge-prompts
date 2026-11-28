@@ -21,7 +21,15 @@
     "library/architecture-spatial.md",
     "library/particles-dynamics.md",
     "examples/character-performance-sequence.md",
-    "examples/environment-and-particle-reveal.md"
+    "examples/environment-and-particle-reveal.md",
+    "library/mechanical-industrial-motion.md",
+    "library/automotive-vehicle-cinematography.md",
+    "library/nature-wildlife-motion.md",
+    "library/ui-interface-and-hud-motion.md",
+    "library/handcrafted-stopmotion-motion.md",
+    "examples/robotic-automation-cell.md",
+    "examples/automotive-commercial-sequence.md",
+    "examples/holographic-interface-sequence.md"
   ],
   "excluded_paths": [
     ".git",
@@ -30,5 +38,5 @@
     "release/checksums.json"
   ],
   "compatibility_claim": "Agent Skills convention; host-specific compatibility requires separate evidence.",
-  "release_notes": "Expanded deep creative prompt library across character performance, environment worldbuilding, architectural camera design, and procedural particles; pattern catalog now contains 18 entries and behavioral suite contains 21 cases."
+  "release_notes": "Expanded deep creative library with mechanical/industrial, automotive, nature/wildlife, UI/HUD, and handcrafted/stop-motion disciplines; 28 structured patterns and 27 behavioral evaluation cases."
 }
