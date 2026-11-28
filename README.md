@@ -126,7 +126,18 @@ The original written material in this repository is provided under **Creative Co
 Read [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should add practical creative knowledge, reusable prompt patterns, clear examples, or meaningful evaluations. Avoid shallow prompt dumps and unverified claims about model features.
 
 
-## Expanded creative prompt library\n\nFour new domain handbooks extend the prompt bank with complete decision systems and copy-ready recipes:\n\n- **Character performance:** identity locks, acting intention, gaze choreography, weight transfer, hand-object contact, camera relationship, and five ready-to-adapt performance prompts.\n- **Environment and worldbuilding:** functional location design, spatial anchors, material aging, lighting architecture, weather continuity, and five complete environment prompts.\n- **Architecture and spatial motion:** massing invariants, facade grids, perspective discipline, architectural camera grammar, material studies, and five copy-ready architectural prompts.\n- **Particles and dynamics:** population hierarchy, sources and sinks, motion fields, swarms, trails, fluid-like behavior, loop continuity, and eight complete procedural prompts.\n\nThe reusable pattern catalog has also grown from 10 to 18 structured patterns, adding character discovery, grounded walking, weather arrival, facade parallax, particle convergence, layered orbital fields, liquid ribbon flow, and spatial threshold reveals. Every new pattern includes required inputs, invariants, temporal phases, a prompt skeleton, a filled example, adaptation guidance, failure diagnosis, review checks, and a fallback.\n\n## Deep reference handbooks
+## Expanded creative prompt library
+
+Four new domain handbooks extend the prompt bank with complete decision systems and copy-ready recipes:
+
+- **Character performance:** identity locks, acting intention, gaze choreography, weight transfer, hand-object contact, camera relationship, and five ready-to-adapt performance prompts.
+- **Environment and worldbuilding:** functional location design, spatial anchors, material aging, lighting architecture, weather continuity, and five complete environment prompts.
+- **Architecture and spatial motion:** massing invariants, facade grids, perspective discipline, architectural camera grammar, material studies, and five copy-ready architectural prompts.
+- **Particles and dynamics:** population hierarchy, sources and sinks, motion fields, swarms, trails, fluid-like behavior, loop continuity, and eight complete procedural prompts.
+
+The reusable pattern catalog has also grown from 10 to 18 structured patterns, adding character discovery, grounded walking, weather arrival, facade parallax, particle convergence, layered orbital fields, liquid ribbon flow, and spatial threshold reveals. Every new pattern includes required inputs, invariants, temporal phases, a prompt skeleton, a filled example, adaptation guidance, failure diagnosis, review checks, and a fallback.
+
+## Deep reference handbooks
 
 The repository is built around substantial domain references. The core handbooks now cover:
 
