@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "skill_name": "motionforge-prompts",
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.1.0",
   "description": "Reusable model-neutral motion and AI video prompt patterns. Editorial completeness does not imply verified generator performance.",
   "patterns": [
     {
@@ -1221,6 +1221,676 @@
         "The final state is clean and readable"
       ],
       "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "mechanical.linear-actuation",
+      "revision": "1.0.0",
+      "name": "Guided Linear Actuation",
+      "intent": "Show a driven component translating along a constrained axis while preserving alignment, load support, and mechanical causality.",
+      "use_when": [
+        "A press, lift, slide, actuator, carriage, or guided platform performs a linear stroke."
+      ],
+      "avoid_when": [
+        "The motion is intended to be freeform, organic, or unconstrained."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "machine frame, guide rails, actuator axis, payload geometry"
+        ]
+      },
+      "invariants": [
+        "The driver and carriage remain aligned; the payload remains supported and level.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish the machine at its start stop with the payload supported.",
+        "Initiate actuator extension along the defined axis.",
+        "Show the guided carriage following the actuator without lateral drift.",
+        "Reach the end stop with controlled deceleration.",
+        "Hold the final position and stable load."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Show a compact hydraulic lift in a clean industrial studio. The base frame remains fixed while one central cylinder extends vertically. The platform travels upward along two parallel guide rails, staying level throughout the stroke. A rectangular steel test load remains centered and does not slide. The platform decelerates smoothly at the upper stop and holds. Use a locked three-quarter side camera that shows the cylinder, rails, and payload relationship. Preserve the frame, rail spacing, cylinder position, and platform outline. Do not add extra actuators or allow the load to float.",
+      "adaptation": [
+        "For an engineering explainer, use a side orthographic view; for a product film, use a three-quarter view but retain visible guides. Treat travel distance as qualitative unless supplied. Use a kinematic rig when stroke limits must be exact.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "mechanical.robotic-pick-place",
+      "revision": "1.0.0",
+      "name": "Robotic Pick-and-Place Cycle",
+      "intent": "Direct a readable industrial robot sequence from approach through grasp, transfer, release, and safe retract.",
+      "use_when": [
+        "A robotic arm or automation cell moves one known workpiece between fixed stations."
+      ],
+      "avoid_when": [
+        "The robot path or payload contact must be certified as exact based only on a generated clip."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "robot base, gripper geometry, workpiece shape, fixture positions"
+        ]
+      },
+      "invariants": [
+        "The workpiece stays attached only while gripped; the robot clears fixtures and releases only above a support.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish robot, source fixture, and destination tray.",
+        "Approach above the workpiece and align the gripper.",
+        "Descend and close around defined grip surfaces.",
+        "Lift clear and transfer along one smooth path.",
+        "Place onto the destination support, release, and retract."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Show one six-axis industrial robot inside a guarded automation cell. The base and fixtures remain stationary. The gripper approaches vertically above a small metal component, descends, closes around its two side faces, and lifts the component clear. The arm travels in one smooth arc to an empty tray, aligns above a slot, descends until the component is supported, opens the gripper, and retracts to a safe clearance pose. Keep the component rigid and preserve its orientation. Use a fixed three-quarter camera showing the complete path. Do not teleport the part or let the gripper pass through the fixture.",
+      "adaptation": [
+        "Separate pick and place into two shots if duration is short. Use a deterministic robot rig for joint limits and collision checks. Keep safety guarding visible and avoid invented cycle-time claims.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "vehicle.parallel-tracking",
+      "revision": "1.0.0",
+      "name": "Parallel Vehicle Tracking",
+      "intent": "Show a moving vehicle from a parallel camera rig while preserving body identity, travel direction, wheel contact, and coherent background parallax.",
+      "use_when": [
+        "A car, motorcycle, or truck is shown in a side or three-quarter tracking commercial shot."
+      ],
+      "avoid_when": [
+        "A static beauty shot or a highly technical driving simulation is required."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "vehicle silhouette, wheel design, paint, lane direction, camera side"
+        ]
+      },
+      "invariants": [
+        "Camera and vehicle maintain a stable relative speed; tires remain grounded; screen direction stays consistent.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish the vehicle and road direction.",
+        "Match camera speed to the vehicle and establish framing.",
+        "Maintain parallel travel with consistent tire rotation and parallax.",
+        "Allow one controlled environmental highlight or road landmark to pass.",
+        "End with a stable matched tracking composition."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Show the supplied dark performance coupe traveling steadily from left to right on a clean two-lane coastal road. Preserve the exact body silhouette, wheel design, headlight signature, mirrors, paint finish, and trim. A camera car tracks parallel at matching speed, holding a stable side three-quarter view. The wheels rotate consistently with forward travel, the tires remain in contact with the road, and the distant ocean and guardrail move with restrained parallax. Keep the road lane and travel direction stable. Do not drift, change lanes, reshape the body, or let the camera cross the vehicle's direction of travel.",
+      "adaptation": [
+        "Use a locked pass-by if tracking causes wheel slide. Keep reflections tied to visible sky and landscape. Avoid extreme blur when body design must be inspected.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "vehicle-controlled-passby",
+      "revision": "1.0.0",
+      "name": "Controlled Vehicle Pass-By",
+      "intent": "Communicate vehicle silhouette and speed through a fixed camera as one vehicle crosses the frame.",
+      "use_when": [
+        "A vehicle needs a clear profile reveal, speed impression, or road presence."
+      ],
+      "avoid_when": [
+        "The shot requires a continuous follow camera or interior perspective."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "vehicle identity, road plane, camera position, travel direction"
+        ]
+      },
+      "invariants": [
+        "The camera remains fixed; vehicle scale changes only through perspective and distance; tire contact is maintained.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish empty road and fixed camera composition.",
+        "Vehicle enters from the defined side at a coherent speed.",
+        "Vehicle crosses the focal zone with controlled motion blur.",
+        "Vehicle exits without changing design or direction.",
+        "Hold the empty road briefly or cut intentionally."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Use a locked low camera beside a dry test track. One silver electric performance car enters from frame left, crosses the center of frame from left to right, and exits frame right. Preserve the exact supplied body shape, wheel count, wheel design, light signature, and paint. Tire rotation matches the forward travel and a small contact shadow stays beneath the tires. Use moderate background blur but keep the car silhouette readable through the center of frame. The camera does not pan, zoom, or shake. Do not add traffic, tire smoke, or a second pass.",
+      "adaptation": [
+        "For a premium commercial, use controlled studio or track lighting. For a high-speed impression, increase background parallax rather than obscuring the vehicle with excessive blur. Use a 3D vehicle and camera for repeatable timing.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "nature.wind-response",
+      "revision": "1.0.0",
+      "name": "Layered Wind Response",
+      "intent": "Create coherent environmental motion by giving different natural materials distinct responses to one shared wind direction.",
+      "use_when": [
+        "A landscape, field, forest, shoreline, or vegetation shot needs believable wind."
+      ],
+      "avoid_when": [
+        "The scene is intentionally windless or multiple conflicting weather systems are required."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "wind direction, landscape anchors, vegetation species or form, horizon"
+        ]
+      },
+      "invariants": [
+        "All wind-affected elements respond to one dominant direction but with different amplitudes and timing.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish a calm or lightly moving environment.",
+        "Wind becomes visible first in fine grasses or leaves.",
+        "Larger branches respond more slowly with lower amplitude.",
+        "Atmospheric particles or water surface follow the same direction.",
+        "Settle into a stable continuous wind state."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Show a wide meadow bordered by mature trees under soft overcast daylight. A steady wind moves from left to right. Fine grasses bend first with small varied movements, then taller stems sway with a slower and broader arc. Tree crowns respond more gradually while the trunks remain stable. A few loose leaves travel in the same wind direction without becoming a storm. Keep the horizon, tree positions, and meadow boundary fixed. Use a locked wide camera and preserve a natural restrained palette. Avoid synchronized waves or sudden wind reversal.",
+      "adaptation": [
+        "Use fewer moving species in a short shot. Keep foreground and background amplitude distinct. For precise foliage simulation, use a wind rig with per-plant stiffness.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "nature-wildlife-action",
+      "revision": "1.0.0",
+      "name": "Wildlife Action Sequence",
+      "intent": "Direct one species-aware animal action with a clear preparation, movement, contact, and recovery.",
+      "use_when": [
+        "A known animal performs a single behavior such as walking, looking, feeding, perching, or taking flight."
+      ],
+      "avoid_when": [
+        "The request is to fabricate documentary evidence or show multiple incompatible behaviors in one short clip."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "species identity, markings, anatomy, habitat, camera distance"
+        ]
+      },
+      "invariants": [
+        "Anatomy remains coherent; movement follows the intended behavior; camera respects a non-intrusive observation distance.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish animal posture and habitat.",
+        "Introduce one attention cue or movement intention.",
+        "Show the primary action with species-appropriate body mechanics.",
+        "Allow secondary motion and contact response.",
+        "End with a natural resting or travel state."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Show one small woodland bird perched on a moss-covered branch. It remains still for a brief beat, turns its head once toward a sound off frame, lowers its body, opens both wings, and pushes off the branch with its feet. The bird flies diagonally toward the upper right with a coherent series of wingbeats. The branch flexes slightly after takeoff and settles. Use a fixed long-lens camera at a respectful distance. Preserve the bird's size, feather pattern, wing anatomy, and woodland background. Do not add other birds or an aggressive camera chase.",
+      "adaptation": [
+        "Use a reference image for species appearance. Keep one behavior per clip and avoid unsupported claims about real animal behavior. Use a species-specific rig for anatomical accuracy.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "ui.state-transition",
+      "revision": "1.0.0",
+      "name": "Interface State Transition",
+      "intent": "Animate a clear change between two interface states while protecting layout, labels, data, and reading hierarchy.",
+      "use_when": [
+        "A dashboard, app, control panel, or device UI changes from idle to active, loading to complete, or neutral to warning."
+      ],
+      "avoid_when": [
+        "The goal is only an atmospheric holographic background with no meaningful state."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "exact copy, supplied data, panel grid, alignment, status semantics"
+        ]
+      },
+      "invariants": [
+        "Only specified state elements change; the rest of the layout remains stable and readable.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish the initial interface state.",
+        "Identify the primary region that will change.",
+        "Animate the state change with one primary motion behavior.",
+        "Reveal the resulting status and supporting information.",
+        "Hold the final state for reading."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Show a premium dark dashboard in its neutral state. Keep the page title, three-column grid, chart axes, metric labels, and supplied values fixed. A single status card in the upper-right changes from neutral to amber warning. The card fades in with a short horizontal slide from its own anchor; one status dot changes to amber while all other panels remain stationary. Preserve exact warning copy and units. End with the warning fully readable and stable. Do not invent diagnostic codes, change values, flash the screen, or rearrange the dashboard.",
+      "adaptation": [
+        "Use screen-space coordinates for flat interfaces and object-space tracking for physical displays. Render exact text and data with deterministic layers. Use a reduced-motion alternative for accessibility.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "ui-hud-overlay",
+      "revision": "1.0.0",
+      "name": "Tracked HUD Overlay",
+      "intent": "Place restrained interface graphics over footage while maintaining tracking, occlusion, and the original composition.",
+      "use_when": [
+        "A callout, tracking frame, or minimal data label must attach to a visible subject in moving footage."
+      ],
+      "avoid_when": [
+        "The interface is a full-screen app UI or exact live telemetry is not supplied."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "underlying footage, tracked subject, supplied labels, data provenance"
+        ]
+      },
+      "invariants": [
+        "Overlay follows the correct target; original subject framing is unchanged; data remains supplied or clearly illustrative.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish footage without overlay.",
+        "Acquire the defined subject or feature.",
+        "Reveal tracking frame and one callout.",
+        "Maintain alignment as the footage moves.",
+        "Fade or hold the overlay without obscuring the subject."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Overlay a minimal tracking HUD onto the supplied footage of a moving industrial component. Preserve the original camera composition and subject position. A thin white tracking frame attaches to the component's outer contour and follows its movement smoothly without jitter. One fine callout line points to the supplied hinge feature, then the exact provided label fades in beside it. Keep the overlay low-opacity and secondary to the footage. Do not fabricate measurements, cover the component, or let the tracking frame drift onto the background.",
+      "adaptation": [
+        "Use motion tracking and compositing for reliable attachment. Keep labels as vector or text layers. Never represent illustrative graphics as real sensor output.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "stopmotion.pose-sequence",
+      "revision": "1.0.0",
+      "name": "Handcrafted Pose Sequence",
+      "intent": "Create tactile stop-motion movement through discrete poses while preserving handmade character construction and set continuity.",
+      "use_when": [
+        "A clay, felt, puppet, paper, or miniature character performs a simple action."
+      ],
+      "avoid_when": [
+        "The intended aesthetic is polished continuous CGI or physically exact motion capture."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "character silhouette, medium, prop scale, set geometry, light direction"
+        ]
+      },
+      "invariants": [
+        "Pose changes are deliberate; props remain supported; material identity and handmade surface cues remain stable.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish a held handmade pose and tactile set.",
+        "Move through a small number of readable key poses.",
+        "Show contact or deformation at the action point.",
+        "Pause on the final pose with subtle handmade irregularity.",
+        "Hold without changing set or light."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Create a tactile clay stop-motion scene with one small blue clay character beside a tiny wooden box. Preserve the rounded head, small eyes, short arms, fingerprints, and body proportions. The character looks down, bends forward through three deliberate stepped poses, places both hands on the box lid, and lifts it open by a small amount. The box remains planted on the tabletop and the hinge stays fixed. Use a locked medium camera and soft side light. Keep shadows stable and the clay surface matte. Do not morph the face, add fingers, or make the box float.",
+      "adaptation": [
+        "Use stepped cadence and short holds rather than asking for fluid motion. Keep the number of key poses low for short clips. Use frame-by-frame or replacement animation when exact pose timing is needed.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
+    },
+    {
+      "id": "miniature.dolly-reveal",
+      "revision": "1.0.0",
+      "name": "Miniature Set Dolly Reveal",
+      "intent": "Reveal a handmade miniature environment through a controlled camera move that preserves scale cues and practical lighting.",
+      "use_when": [
+        "A diorama, tabletop set, miniature city, or handcrafted interior is the main subject."
+      ],
+      "avoid_when": [
+        "The scene should read as a full-scale live-action location or the camera path is physically impossible."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "primary action",
+          "final state"
+        ],
+        "optional": [
+          "duration",
+          "camera behavior",
+          "lighting and material treatment"
+        ],
+        "protected": [
+          "set layout, prop scale, practical light placement, camera height"
+        ]
+      },
+      "invariants": [
+        "Depth of field and texture support one consistent miniature scale; set objects remain fixed unless animated.",
+        "the primary action remains visually readable",
+        "the final state is stable and intentional"
+      ],
+      "sequence": [
+        "Establish a partial view through a foreground miniature element.",
+        "Dolly slowly along a plausible tabletop path.",
+        "Reveal the central set and functional details.",
+        "Allow practical lights and material texture to read.",
+        "Settle into a stable miniature overview."
+      ],
+      "prompt_skeleton": "Establish [SUBJECT / SYSTEM] in [ENVIRONMENT] at [INITIAL STATE]. Preserve [PROTECTED INVARIANTS]. Introduce [TRIGGER], then direct [PRIMARY ACTION] through [MECHANISM / PATH] with [CAMERA BEHAVIOR]. Show [CONTACT / RESPONSE] and resolve into [FINAL STATE]. Keep [CONTINUITY RULES] stable throughout.",
+      "filled_example": "Show a handcrafted miniature railway station built on a tabletop. Begin behind a small paper tree in the foreground, then make a slow low dolly to the right, revealing a tiny platform, two model benches, a short train, and a warm station window. Preserve the track alignment, platform dimensions, bench positions, and train scale. Use soft practical lighting and selective shallow depth of field, keeping the station sign readable only if supplied as exact artwork. Keep shadows fixed and avoid making the miniature objects change size.",
+      "adaptation": [
+        "Use macro lens language sparingly; excessive blur can erase the set. Keep camera movement small relative to the miniature scale. For exact geometry, use a controlled 3D diorama or practical tabletop shoot.",
+        "Keep model-specific controls such as duration, seed, reference strength, and aspect ratio separate from the creative prompt unless the provider explicitly requires otherwise.",
+        "When exact geometry, typography, telemetry, or physical simulation is mandatory, use a deterministic production layer."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action is visually ambiguous or physically inconsistent",
+          "cause": "The prompt describes the desired look but omits the causal sequence and constraints",
+          "repair": "State the initiating event, moving component, path, contact, and end state in order."
+        },
+        {
+          "symptom": "Identity or layout drifts during motion",
+          "cause": "Protected geometry and continuity anchors are not explicit",
+          "repair": "Repeat the important invariants and use reference assets or deterministic rendering for critical details."
+        }
+      ],
+      "review_checks": [
+        "The prompt identifies what moves and what remains fixed",
+        "The temporal sequence has a readable beginning, action, and resolution",
+        "The camera supports the action instead of competing with it",
+        "Critical identity, text, geometry, or data is protected",
+        "A deterministic fallback is named for requirements that generation cannot guarantee"
+      ],
+      "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
     }
   ]
 }
