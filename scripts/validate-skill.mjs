@@ -154,7 +154,7 @@ if (golden) {
     const missingSections = requiredSections.filter(section => !body.toLowerCase().includes(section.toLowerCase()));
     if (missingSections.length) fail(`Golden case ${item.id} is missing sections: ${missingSections.join(", ")}`);
     else pass(`Golden case ${item.id} contains required review sections`);
-    if (body.split("\\n").length < 100) fail(`Golden case ${item.id} is too short to serve as a worked reference`);
+    if (body.split("\\n").length < 100) fail(`Golden case ${item.id} is too short to serve as a worked reference (minimum 70 lines)`);
   }
   if (Array.isArray(golden.cases) && golden.cases.length && golden.cases.every(item => item?.id && item?.revision && item?.focus && item?.path && exists(item.path))) {
     pass("Every golden index entry resolves to a local artifact");
