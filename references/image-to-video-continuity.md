@@ -147,3 +147,83 @@ When only a first frame exists, specify the final composition in words. A final 
 - Would deterministic animation or compositing be safer for exact fidelity?
 
 When preservation matters more than spectacle, prefer the smallest motion that communicates the intended change.
+
+## 14. Motion budgets by subject class
+
+A motion budget is the amount of change the reference can safely tolerate before identity or composition begins to drift. It is not a universal numeric limit. It is a planning tool for choosing a conservative first test.
+
+**Portraits:** prioritize facial identity and framing. Begin with breathing, blinking, or a slight gaze change. Avoid combining head turns, speaking, hand gestures, camera orbit, and background motion in one short clip.
+
+**Products:** prioritize silhouette, logo, geometry, and material. Use light movement or a small camera move before rotating the object. Avoid revealing hidden sides without additional references.
+
+**Architecture:** preserve verticals, window count, roofline, and perspective. Animate light, weather, or subtle environmental movement before attempting a large camera move.
+
+**Illustrations:** preserve line weight, color blocks, and character design. Use limited parallax or small pose changes. Avoid mixing flat graphic layers with photorealistic depth unless transformation is intended.
+
+**Logos and typography:** treat the exact source asset as locked. Animate a mask, opacity, light, or deterministic vector paths rather than regenerating the mark.
+
+## 15. Occlusion and depth-layer safety
+
+A still image may not contain enough information to reconstruct hidden surfaces. When foreground elements move, the model may need to invent what was behind them. This can cause warped backgrounds or duplicated objects.
+
+Identify areas where the source contains overlapping objects. If an element moves away, decide whether the newly exposed region should be reconstructed, remain hidden, or be filled with a known background asset. Do not assume the model can recover accurate unseen content.
+
+For parallax, use only depth relationships that are visible or supported by layered assets. A strong parallax move from one flat image can expose missing information. Keep movement subtle unless depth maps or separated layers are available.
+
+## 16. Motion amplitude and duration planning
+
+Describe motion amplitude relative to the subject. A tiny leaf movement is different from a full body turn. A subtle push-in is different from a camera orbit that reveals an entirely new side of an object.
+
+Start with one primary motion and a short test. Increase amplitude only if the reference remains stable. If identity drift appears, reduce amplitude, simplify the action, shorten the clip, or move the camera less.
+
+Do not assume longer generation duration improves continuity. Long clips may introduce accumulated drift. Split a complex action into shorter segments with defined start and end states when the workflow supports it.
+
+## 17. Reference conflict resolution
+
+When references disagree, do not average their features. Establish a priority order:
+1. User-designated authoritative reference.
+2. Most recent approved reference when the user identifies it as current.
+3. Reference assigned to a specific role, such as lighting or background.
+4. Other references as secondary inspiration only.
+
+If two references show different product revisions or different facial appearances, ask which one is authoritative. Do not silently merge them.
+
+## 18. Before-and-after comparison protocol
+
+Evaluate generated output against the source in separate dimensions:
+- Identity: face, product shape, logo, clothing, or character design.
+- Composition: framing, subject scale, background anchors.
+- Motion: only intended elements move.
+- Lighting: direction and exposure remain coherent.
+- Geometry: no warping, duplication, or invented components.
+- Ending: final state remains recognizable.
+
+A single overall impression can hide an important failure. A clip may look attractive while changing the product logo. Report the specific dimension that failed.
+
+## 19. Escalation ladder when fidelity fails
+
+Use the least disruptive correction first:
+1. Remove secondary actions.
+2. Reduce motion amplitude.
+3. Lock the camera.
+4. Shorten the clip.
+5. Use stronger or additional references.
+6. Separate the subject from the background.
+7. Composite exact elements after generation.
+8. Switch to deterministic animation or real footage.
+
+Do not keep adding negative constraints if the underlying task exceeds the model's reference capability.
+
+## 20. Extended QA checklist
+
+- Is the authoritative reference identified?
+- Are locked elements listed?
+- Are allowed-motion elements limited and observable?
+- Is camera movement separate from subject movement?
+- Are hidden surfaces handled honestly?
+- Is parallax supported by actual depth information?
+- Is motion amplitude appropriate for the subject?
+- Is clip duration realistic for the action?
+- Are conflicting references resolved?
+- Has the output been compared against the source by dimension?
+- Is a deterministic fallback available for exact details?
