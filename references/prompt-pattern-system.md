@@ -70,3 +70,98 @@ A high score does not prove a specific video model will execute it accurately. M
 - Are review checks observable?
 - Is the fallback appropriate?
 - Is catalog metadata consistent?
+
+## 11. Required and optional input policy
+
+Required inputs define the core result. Optional inputs may be inferred only when the assumption is low-risk and reversible. Protected inputs are copied exactly from the user's source and must not be normalized, paraphrased, or replaced. Unknown inputs remain unknown until clarified or explicitly assumed.
+
+When a pattern is missing a required input, ask only the question that most changes the visual plan. Do not interrupt the user to collect every optional preference. A good default is a concrete assumption that can be changed without rewriting the whole sequence.
+
+## 12. Pattern output contract
+
+A pattern entry should help an agent produce a complete deliverable. The result should normally contain:
+- A concise creative direction explaining the chosen mechanism.
+- A master prompt that can be copied without editing hidden placeholders.
+- A shot or beat plan when temporal order is important.
+- Negative constraints tied to likely failure modes.
+- Suggested format and duration, clearly separated from verified model parameters.
+- Model adaptation notes only when a target model is named and its behavior can be checked.
+- A short feasibility note for exact typography, data, geometry, or timing.
+
+The pattern should not force every task into an oversized report. Scale the deliverable to the brief while preserving all critical requirements.
+
+## 13. Placeholder semantics
+
+Use uppercase descriptive placeholders for values that must be supplied. A placeholder should describe one value or a tightly related group of values. Do not place multiple unrelated decisions inside one placeholder.
+
+Good examples:
+- [SUBJECT IDENTITY AND MATERIAL]
+- [OPENING FRAME AND CONCEALMENT]
+- [CAMERA TRAVEL DIRECTION]
+- [EXACT ON-SCREEN COPY]
+- [FINAL COMPOSITION]
+
+Weak examples:
+- [STYLE]
+- [COOL MOTION]
+- [DETAILS]
+- [MAKE IT CINEMATIC]
+
+If a value is protected, label it as exact or immutable in the pattern documentation. If a value is optional, provide a reasonable default in adaptation notes rather than leaving the final prompt full of unresolved brackets.
+
+## 14. Pattern composition and chaining
+
+Patterns may be combined when the sequence has distinct phases. For example, a product feature demonstration may use a silhouette reveal as its opening, then a macro feature proof, and finally a hero hold.
+
+When chaining patterns:
+1. Select one primary pattern that defines the overall communication goal.
+2. Add secondary patterns only for a separate beat or production need.
+3. Define the transition between pattern states.
+4. Carry forward shared continuity invariants.
+5. Remove duplicate instructions.
+6. Check that two patterns do not demand incompatible camera, lighting, or timing behavior.
+
+Do not concatenate two full prompt skeletons blindly. Merge their logic into one coherent temporal plan.
+
+## 15. Pattern portability and model adaptation
+
+The catalog is model-neutral by default. Avoid embedding provider-specific parameter names, prompt tokens, or duration claims in canonical entries. If a model-specific variant is needed, store it as a clearly labeled adaptation note with a verified model/version and a source reference.
+
+Separate creative instructions from interface parameters. Aspect ratio, duration, seed, reference image, audio toggle, and resolution may be structured settings rather than prompt prose. Their availability must be checked against the target model and mode.
+
+## 16. Editorial maintenance
+
+Review patterns when:
+- A repeated user request exposes a missing reusable structure.
+- A failure mode appears across multiple independent examples.
+- A pattern's required inputs are consistently unavailable.
+- The prompt skeleton produces ambiguity or contradictory instructions.
+- A new deterministic fallback is discovered.
+- The pattern is split or merged with another entry.
+
+Keep a short changelog for material revisions. Do not inflate the catalog with near-duplicate patterns that differ only in the subject noun. Prefer a flexible pattern with meaningful adaptation notes.
+
+## 17. Pattern anti-patterns
+
+Avoid:
+- **Placeholder soup:** a skeleton containing dozens of unresolved fields.
+- **Style-only pattern:** a list of adjectives without action or timing.
+- **No end state:** a prompt that never defines how motion resolves.
+- **Unbounded randomness:** a system with no limits on particle, shape, or camera variation.
+- **Fake precision:** numerical controls presented as guaranteed when the model does not expose them.
+- **Generic negative lists:** constraints unrelated to the actual failure risk.
+- **Example laundering:** a filled example that merely repeats the skeleton with different nouns.
+- **False validation:** describing an editorially complete pattern as tested or model-certified.
+
+## 18. Catalog review record
+
+For major pattern revisions, record:
+- Pattern ID and revision.
+- Change summary.
+- Reason for change.
+- Known trade-offs.
+- Related patterns affected.
+- Whether the catalog schema changed.
+- Whether existing examples and tests were updated.
+
+A catalog change is complete only when the pattern entry, schema validation, index documentation, and regression tests agree.
