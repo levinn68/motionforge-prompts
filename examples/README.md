@@ -21,3 +21,7 @@ These examples are complete worked references. Each one includes a brief, source
 6. Use the acceptance checklist before delivery.
 
 Examples are reference patterns, not universal presets. Do not reuse a prompt verbatim when its assumptions do not match the user's source material.
+
+## Additional worked examples
+
+The character performance example demonstrates how to preserve a supplied identity while directing a small, readable action. The environment and particle example demonstrates how to keep a physical location primary while introducing a temporary procedural overlay. Both examples include complete copy-ready prompts, temporal plans, invariants, targeted failure repair, acceptance checks, and production fallbacks. Use them as decision references, not as universal presets.
