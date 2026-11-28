@@ -193,3 +193,17 @@ An audio direction should specify:
 Check that audio supports the visual objective, narration is intelligible, music does not compete with the voice, sound effects correspond to visible events, timing is verified rather than assumed, ambience matches the environment, continuity works across clips, silence is intentional, and rights or licensing are respected.
 
 Sound should make the visual event feel clearer and more meaningful. It should not become another layer of decoration competing for attention.
+
+## 17. Mix hierarchy and spatial placement
+
+The mix should preserve the hierarchy established in the creative brief. If narration is primary, keep music and effects below it and reduce competing frequencies where necessary. If the clip has no narration, music may carry the structure, but important effects should still remain distinct.
+
+Use stereo placement only when it supports the visual scene. A sound that travels from left to right can reinforce a visible screen-direction movement. Do not use extreme panning for a centered, stable product shot unless the effect is intentional.
+
+Low-frequency energy can make a movement feel large or heavy. High-frequency transients can make small mechanical events feel precise. Avoid using the same broad impact sound for every event.
+
+## 18. Audio review at delivery conditions
+
+Review the mix on headphones and ordinary device speakers. Small phone speakers may not reproduce deep bass, so important information should not depend on sub-bass alone. Check that narration remains understandable at the expected playback volume and that sound effects do not become harsh on small speakers.
+
+Inspect the beginning and end for abrupt cuts, unwanted noise, clipped transients, and tails that extend beyond the visual ending. The final sound should resolve with the image rather than feeling accidentally truncated.
