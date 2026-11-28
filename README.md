@@ -44,15 +44,26 @@ motionforge-prompts/
 │   ├── camera-motion.md
 │   ├── visual-design.md
 │   ├── model-adaptation.md
-│   └── quality-control.md
+│   ├── quality-control.md
+│   ├── image-to-video-continuity.md
+│   ├── abstract-motion-systems.md
+│   └── prompt-debugging-casebook.md
 ├── library/
 │   ├── 2d-motion.md
 │   ├── 3d-motion.md
+│   ├── cinematic.md
+│   ├── infographic.md
 │   ├── kinetic-typography.md
-│   └── transitions-vfx.md
+│   ├── logo-animation.md
+│   ├── product-motion.md
+│   ├── transitions-vfx.md
+│   └── README.md
 ├── templates/
 │   ├── creative-brief.md
 │   └── prompt-delivery.md
+├── examples/
+│   ├── premium-product-reveal.md
+│   └── kinetic-title-sequence.md
 └── evals/
     └── evals.json
 ```
