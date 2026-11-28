@@ -159,6 +159,58 @@
         "Offers deterministic compositing as a fallback when exact fidelity is mandatory."
       ],
       "files": []
+    },
+    {
+      "id": "procedural-motion-causality",
+      "prompt": "Create an abstract 8-second motion graphic where 40 small metallic fragments converge into a clean circular emblem. I want a procedural field effect, but it must feel organized, not like random particles. Keep the camera fixed and finish with the emblem perfectly still.",
+      "expected_output": "A prompt defining particle population, starting distribution, attraction field origin and falloff, controlled variation, assembly order, fixed camera, protected final geometry, and a stable end hold. It should not claim exact simulation controls are guaranteed.",
+      "assertions": [
+        "Defines the source distribution and target center for the field.",
+        "Explains a shared movement rule rather than random motion.",
+        "Separates particle movement from the locked camera.",
+        "Defines a final stable emblem state and hold.",
+        "Labels exact simulation behavior as model-dependent or recommends deterministic implementation."
+      ],
+      "files": []
+    },
+    {
+      "id": "kinetic-typography-reading",
+      "prompt": "Animate the Indonesian phrase 'BERANI BERKARYA, SIAP MEMIMPIN' for a school campaign. Keep the wording exact. Make the first phrase enter from the left and the second phrase rise into place. It must be readable on a vertical phone screen.",
+      "expected_output": "A text-led prompt preserving exact Indonesian wording and punctuation, defining reading order, vertical composition, line breaks, distinct entry motions, readable hold, and deterministic typography fallback.",
+      "assertions": [
+        "Preserves exact phrase and punctuation.",
+        "Defines clear reading order and line arrangement for 9:16.",
+        "Separates first and second phrase movement.",
+        "Reserves an unobstructed reading hold.",
+        "Does not guarantee exact generated glyph fidelity."
+      ],
+      "files": []
+    },
+    {
+      "id": "style-taxonomy-observable",
+      "prompt": "I want a futuristic premium motion graphic, but not the usual random neon hologram look. It is for a black titanium smart device. Define a coherent art direction and a short movement idea.",
+      "expected_output": "A concrete art direction translating premium and futuristic into observable choices across representation, geometry, surface, lighting, palette, composition, motion, and finishing. It should avoid generic neon overload.",
+      "assertions": [
+        "Defines a restrained palette and material response appropriate to black titanium.",
+        "Specifies lighting and reflection behavior rather than generic cinematic adjectives.",
+        "Defines composition and motion personality.",
+        "Establishes one dominant style with limited supporting influence.",
+        "Avoids unrelated holographic noise and illegible pseudo-data."
+      ],
+      "files": []
+    },
+    {
+      "id": "pattern-selection-and-fallback",
+      "prompt": "I need a 5-second seamless loop of a glass sphere orbiting a fixed ring. It should restart without a jump. Give me the best reusable prompt pattern and a copy-ready prompt, plus what to do if the video model can't make the loop seamless.",
+      "expected_output": "Selects the seamless orbital loop pattern, identifies required orbit center/path/orientation/duration, protects start/end position and velocity, provides a copy-ready prompt, and recommends deterministic timeline rendering as fallback.",
+      "assertions": [
+        "Selects the seamless orbital loop pattern rather than a reveal or transition pattern.",
+        "Defines orbit center, path, and subject orientation.",
+        "Requires matching position, orientation, and velocity at the loop boundary.",
+        "Provides a complete copy-ready prompt with no unresolved placeholders.",
+        "Recommends deterministic timeline assembly if seamless looping is not reliable."
+      ],
+      "files": []
     }
   ]
 }
