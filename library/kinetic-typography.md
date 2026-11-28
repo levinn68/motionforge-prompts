@@ -192,3 +192,23 @@ This approach avoids misspellings and unstable glyphs. It also allows exact bran
 - Is deterministic text rendering needed?
 
 If the title cannot be read, simplify its movement before adding more visual effects.
+
+## 15. Responsive typography and platform-safe composition
+
+A typographic composition should be checked in the actual delivery aspect ratio. A wide title may need a different line break in vertical video. Do not simply scale down a horizontal composition until it fits a narrow frame.
+
+Define safe margins for platform controls, captions, subtitles, and interface overlays. Keep the most important words away from edges. When the phrase is long, use intentional line breaks and preserve the reading order.
+
+If the same sequence must ship in multiple formats, create separate compositions with a shared typographic system. Preserve font character, hierarchy, color roles, and motion behavior while adjusting layout.
+
+## 16. Typography accessibility and contrast
+
+Text must remain legible for the expected audience and viewing conditions. Avoid relying only on subtle color differences to separate words. Use sufficient size, contrast, spacing, and a stable hold.
+
+Fast flashing, aggressive jitter, and repeated high-contrast strobing can create accessibility problems. Avoid these effects unless there is a strong reason and the delivery is reviewed for safety. Prefer controlled accents over continuous visual instability.
+
+## 17. Font and asset handling
+
+If a brand font is supplied, use the actual font file in the deterministic production workflow when licensing permits. Do not claim to use a named font if the generator cannot load it. When only a visual approximation is possible, describe the visible type character and label it as an approximation.
+
+Keep font licensing and distribution rights separate from the prompt. A prompt does not grant rights to embed or redistribute a font.
