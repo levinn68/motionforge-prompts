@@ -22,8 +22,8 @@ The command runs `scripts/validate-skill.mjs` and exits with status code 1 when 
 
 1. Required root and evaluation files exist.
 2. `SKILL.md` has a readable frontmatter block, the canonical skill name, a non-empty description within the 1,024-character limit, and a body below the 500-line progressive-disclosure guideline.
-3. The behavioral evaluation JSON parses, targets the correct skill, contains at least nine cases, and gives every case an ID, prompt, expected output, files array, and assertions.
-4. The trigger matrix parses and preserves the 3 direct-positive, 2 implicit-positive, and 2 adjacent-negative case split.
+3. The behavioral evaluation JSON parses, targets the correct skill, contains at least 13 cases, and gives every case an ID, prompt, expected output, files array, and assertions.
+4. The trigger matrix parses and preserves the 8 direct-positive, 6 implicit-positive, and 10 adjacent-negative case split.
 5. Relative Markdown links resolve inside the repository.
 6. Markdown documents are not empty and do not contain obvious placeholder-only lines.
 7. Paths shown in the README repository tree exist.
