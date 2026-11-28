@@ -693,6 +693,534 @@
         "Text and labels remain readable"
       ],
       "fallback": "Create separate depth layers and composite haze and particles with deterministic masks."
+    },
+    {
+      "id": "character.discovery",
+      "revision": "1.0.0",
+      "name": "Character Discovery Performance",
+      "intent": "Reveal a character's attention and intention through a restrained gaze-led performance.",
+      "use_when": [
+        "A character notices an object or event and the reaction is the story beat."
+      ],
+      "avoid_when": [
+        "The shot is only a fast action insert or exact facial likeness cannot be preserved by the selected generator."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "character identity and costume"
+        ]
+      },
+      "invariants": [
+        "eyes lead the head; one dominant attention shift; body balance remains grounded",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Establish neutral posture",
+        "introduce the trigger",
+        "shift gaze",
+        "let head and torso follow",
+        "hold the discovered target."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "A character stands beside a workbench. Their eyes move first toward a small indicator light, then the head turns by a restrained angle. The shoulders remain still until the gaze settles. Preserve face, hairstyle, clothing, and workbench layout. End on a quiet attentive hold.",
+      "adaptation": [
+        "Use a fixed camera for subtle acting; use a close or medium close framing; protect the reference identity; reduce the number of reaction beats for short durations.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "character.grounded-walk",
+      "revision": "1.0.0",
+      "name": "Grounded Character Walk",
+      "intent": "Direct a readable walk with clear weight transfer, foot placement, and camera relationship.",
+      "use_when": [
+        "Walking direction and character identity matter across a continuous shot."
+      ],
+      "avoid_when": [
+        "The desired movement is an abstract glide or a stylized non-contact float."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "support foot and travel direction"
+        ]
+      },
+      "invariants": [
+        "alternating weight transfer; feet contact the ground; camera tracking speed matches subject",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Set stance",
+        "shift weight",
+        "lift and place the first foot",
+        "transfer weight and repeat",
+        "decelerate into a stable stop."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "Show the same character walking toward camera along a straight stone corridor. Use alternating foot placement, visible heel-to-toe contact, natural arm counter-swing, and a level head. Track backward at matching speed. Stop with both feet planted and hold.",
+      "adaptation": [
+        "For stylized work, exaggerate stride rhythm but keep support phases readable; use a locked wide shot if tracking causes foot sliding; render with a rig when exact gait is required.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "environment.weather-arrival",
+      "revision": "1.0.0",
+      "name": "Weather Arrival Reveal",
+      "intent": "Reveal a location through one coherent weather event that changes visibility and surface response.",
+      "use_when": [
+        "Weather itself introduces the environment or transforms its mood."
+      ],
+      "avoid_when": [
+        "Several unrelated weather states must occur at once or exact meteorological data is required."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "location geometry and dominant wind direction"
+        ]
+      },
+      "invariants": [
+        "weather has one source and direction; architecture stays fixed; surface wetness changes consistently",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Establish calm conditions",
+        "introduce the weather cue",
+        "let it affect foreground and background",
+        "reach peak visibility",
+        "settle into the new atmosphere."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "Reveal a narrow mountain road as low cloud moves across the distant ridge from left to right. The road, guardrail, and pine silhouettes remain fixed. Moisture gathers subtly on the asphalt while the near foreground stays readable. End with the ridge partly veiled and the road still visible.",
+      "adaptation": [
+        "Use one dominant weather effect; preserve the same wind direction across elements; keep fog density lower in the foreground; split the weather change into separate shots if the scene needs a time jump.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "architecture.facade-parallax",
+      "revision": "1.0.0",
+      "name": "Architectural Facade Parallax",
+      "intent": "Show facade depth and material rhythm through a controlled lateral camera move.",
+      "use_when": [
+        "Repeated fins, bays, reveals, or layered facade systems need spatial explanation."
+      ],
+      "avoid_when": [
+        "The building geometry is unknown or the shot must show a full site overview."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "facade grid and opening rhythm"
+        ]
+      },
+      "invariants": [
+        "camera travels parallel to facade; repeated spacing remains constant; verticals remain straight",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Establish facade rhythm",
+        "begin lateral slide",
+        "reveal depth through parallax",
+        "pass one key architectural feature",
+        "settle on a representative bay."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "Show a contemporary bronze facade from a level three-quarter angle. Slide laterally parallel to the building, revealing repeated vertical fins, recessed glazing, and shadow gaps. Keep fin spacing, window count, and floor heights constant. Use soft overcast light to reveal brushed grain without mirror-like glare.",
+      "adaptation": [
+        "Use a moderate field of view; avoid extreme wide-angle distortion; lock the facade grid; use a 3D camera when exact architectural proportions are required.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "particles.field-convergence",
+      "revision": "1.0.0",
+      "name": "Particle Field Convergence",
+      "intent": "Make a distributed particle system converge toward a visible attractor with legible causal motion.",
+      "use_when": [
+        "The visual should communicate attraction, organization, or energy focusing into one point."
+      ],
+      "avoid_when": [
+        "The desired effect is random explosion, broad smoke, or a purely decorative sparkle field."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "attractor position and particle domain"
+        ]
+      },
+      "invariants": [
+        "one dominant field; clear source and destination; particle population remains visually hierarchical",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Show distributed initial state",
+        "activate attractor",
+        "begin nearest particles",
+        "propagate convergence",
+        "form and hold the final cluster."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "Begin with sparse silver particles distributed through a dark shallow volume. A small white attractor appears at center. Nearby particles curve inward first, followed by particles at the edges, each following a smooth path with bounded variation. They gather into one compact luminous cluster and settle without an explosion.",
+      "adaptation": [
+        "Keep particle density moderate; state the field center in frame coordinates; use short trails; use a deterministic particle system if exact trajectories or repeatability are essential.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "particles.orbital-field",
+      "revision": "1.0.0",
+      "name": "Layered Orbital Field",
+      "intent": "Create layered orbital motion with depth separation and controlled periodicity.",
+      "use_when": [
+        "Multiple particle paths must orbit a fixed subject while remaining visually distinct."
+      ],
+      "avoid_when": [
+        "The subject itself must tumble unpredictably or the system requires exact astrophysical simulation."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "central subject and orbit planes"
+        ]
+      },
+      "invariants": [
+        "orbit center stays fixed; paths remain distinct; near/far depth cues are consistent",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Establish central subject",
+        "reveal first orbit",
+        "add offset second orbit",
+        "maintain phase difference",
+        "return to a loopable state."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "Keep a matte black sphere fixed at the center of frame. Reveal one thin ring of pale particles orbiting horizontally, then a second sparse ring on a tilted plane at a slower speed. Near-side particles pass in front and far-side particles dim slightly. Maintain distinct paths and a clean negative-space gap around the sphere.",
+      "adaptation": [
+        "Use separate speed and phase for each layer; do not add a camera orbit unless requested; for seamless looping, match position, orientation, velocity, and phase at the boundary.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "liquid.ribbon-flow",
+      "revision": "1.0.0",
+      "name": "Continuous Liquid Ribbon Flow",
+      "intent": "Direct one coherent liquid ribbon through a deliberate path and controlled deformation.",
+      "use_when": [
+        "A single fluid form must travel, loop, fold, or settle as the hero motion."
+      ],
+      "avoid_when": [
+        "The desired material is smoke, loose droplets, or physically exact fluid simulation."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "continuous ribbon identity and viscosity impression"
+        ]
+      },
+      "invariants": [
+        "ribbon remains connected; deformation follows flow direction; highlights track surface curvature",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Establish narrow stream",
+        "widen into main curve",
+        "fold or redirect",
+        "reduce motion",
+        "hold final shape."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "A single translucent amber liquid ribbon flows from frame left into a broad suspended loop, then folds smoothly back toward its origin. Keep the ribbon continuous with thick syrup-like viscosity, rounded edges, and stable surface tension. Long softbox reflections travel across the curved surface. Resolve into a still elegant loop.",
+      "adaptation": [
+        "Choose one viscosity impression; avoid simultaneous smoke and liquid cues; keep the camera stable; use a fluid solver or mesh animation for exact topology.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
+    },
+    {
+      "id": "world.threshold-reveal",
+      "revision": "1.0.0",
+      "name": "Spatial Threshold Reveal",
+      "intent": "Use a doorway, arch, curtain, or portal as a motivated transition between spaces.",
+      "use_when": [
+        "The viewer should travel from a known space into a second environment through a physical threshold."
+      ],
+      "avoid_when": [
+        "A hard conceptual cut is more effective or no plausible spatial connection exists."
+      ],
+      "inputs": {
+        "required": [
+          "subject or system identity",
+          "initial state",
+          "desired movement",
+          "final state"
+        ],
+        "optional": [
+          "camera behavior",
+          "lighting response",
+          "duration or format"
+        ],
+        "protected": [
+          "screen direction and threshold geometry"
+        ]
+      },
+      "invariants": [
+        "camera direction remains consistent; threshold fully occludes or clearly frames the new space; both locations remain coherent",
+        "the primary subject remains readable",
+        "the ending state is explicitly resolved"
+      ],
+      "sequence": [
+        "Establish first space",
+        "approach threshold",
+        "cross the boundary",
+        "reveal second space",
+        "settle on a new anchor."
+      ],
+      "prompt_skeleton": "Begin with [INITIAL STATE] of [SUBJECT / SYSTEM] in [ENVIRONMENT]. Introduce [TRIGGER OR MOTION SOURCE]. Direct [PRIMARY ACTION] through [PATH / MECHANISM], while preserving [PROTECTED INPUT]. Use [CAMERA BEHAVIOR] and [VISUAL RESPONSE]. Resolve into [FINAL STATE] and hold clearly.",
+      "filled_example": "Begin in a quiet stone corridor and move forward toward a tall open doorway. As the camera crosses the threshold, reveal a sunlit greenhouse beyond, with the same forward travel direction and no camera spin. Keep the doorway dimensions fixed and let the greenhouse resolve around a central planted path.",
+      "adaptation": [
+        "Use full occlusion if the transition must hide a scene change; preserve the forward vector; define one anchor in each space; use an edit or 3D camera when spatial topology must be exact.",
+        "Keep model-specific parameters separate from the natural-language creative prompt.",
+        "If the required control is not supported, use a deterministic production fallback rather than claiming the prompt guarantees it."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The main action reads as generic motion rather than the intended mechanism",
+          "cause": "The prompt names a style but does not define the source, path, or causal sequence",
+          "repair": "Specify the trigger, movement order, spatial path, and visible consequence."
+        },
+        {
+          "symptom": "The subject or scene changes during the action",
+          "cause": "Identity and spatial invariants are not repeated or anchored",
+          "repair": "Add a concise continuity lock and use a reference asset or controlled scene for critical geometry."
+        }
+      ],
+      "review_checks": [
+        "The intended mechanism is visible and understandable",
+        "The protected invariant remains stable",
+        "Camera and subject motion do not conflict",
+        "The final state is clean and readable"
+      ],
+      "fallback": "Build the motion with a deterministic rig, timeline, procedural system, or compositing setup when geometry, timing, or continuity must be exact."
     }
   ]
 }
