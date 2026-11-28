@@ -126,7 +126,7 @@ The original written material in this repository is provided under **Creative Co
 Read [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should add practical creative knowledge, reusable prompt patterns, clear examples, or meaningful evaluations. Avoid shallow prompt dumps and unverified claims about model features.
 
 
-## Deep reference handbooks
+## Expanded creative prompt library\n\nFour new domain handbooks extend the prompt bank with complete decision systems and copy-ready recipes:\n\n- **Character performance:** identity locks, acting intention, gaze choreography, weight transfer, hand-object contact, camera relationship, and five ready-to-adapt performance prompts.\n- **Environment and worldbuilding:** functional location design, spatial anchors, material aging, lighting architecture, weather continuity, and five complete environment prompts.\n- **Architecture and spatial motion:** massing invariants, facade grids, perspective discipline, architectural camera grammar, material studies, and five copy-ready architectural prompts.\n- **Particles and dynamics:** population hierarchy, sources and sinks, motion fields, swarms, trails, fluid-like behavior, loop continuity, and eight complete procedural prompts.\n\nThe reusable pattern catalog has also grown from 10 to 18 structured patterns, adding character discovery, grounded walking, weather arrival, facade parallax, particle convergence, layered orbital fields, liquid ribbon flow, and spatial threshold reveals. Every new pattern includes required inputs, invariants, temporal phases, a prompt skeleton, a filled example, adaptation guidance, failure diagnosis, review checks, and a fallback.\n\n## Deep reference handbooks
 
 The repository is built around substantial domain references. The core handbooks now cover:
 
@@ -141,7 +141,7 @@ File count is not a quality metric. A new file is justified only when it owns a 
 
 ## Evaluation coverage
 
-The 13-case behavioral evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, multi-shot continuity, implementation boundaries, missing data, prompt compression, and logo fidelity. A 8-6-10 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. The runtime compatibility protocol and blind benchmark procedure define how to gather host-specific and comparative evidence. These are test procedures and datasets, not proof of runtime compatibility or guaranteed generation quality.
+The 21-case behavioral evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, multi-shot continuity, implementation boundaries, missing data, prompt compression, logo fidelity, procedural motion, advanced typography, style selection, reusable patterns, character mechanics, environment coherence, architectural camera discipline, and particle causality. A 8-6-10 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. The runtime compatibility protocol and blind benchmark procedure define how to gather host-specific and comparative evidence. These are test procedures and datasets, not proof of runtime compatibility or guaranteed generation quality.
 
 ## Golden output library
 
