@@ -17,7 +17,7 @@ The canonical machine-readable catalog is [catalog.json](catalog.json), validate
 | loop.seamless-orbit | Seamless Orbital Loop | Periodic orbital motion |
 | assembly.modular-lockup | Modular Assembly Lockup | Component assembly and alignment |
 | comparison.matched-before-after | Matched Before and After | Fair state comparison |
-| atmosphere.layered-depth | Layered Atmospheric Depth | Depth and mood without loss of legibility |
+| atmosphere.layered-depth | Layered Atmospheric Depth | Depth and mood without loss of legibility |\n| character.discovery | Character Discovery Performance | Gaze-led character reaction and identity continuity |\n| character.grounded-walk | Grounded Character Walk | Weight transfer, foot contact, and tracking camera |\n| environment.weather-arrival | Weather Arrival Reveal | Coherent weather-driven environment reveal |\n| architecture.facade-parallax | Architectural Facade Parallax | Facade rhythm, depth, and lateral camera movement |\n| particles.field-convergence | Particle Field Convergence | Attractor-driven particle organization |\n| particles.orbital-field | Layered Orbital Field | Multi-plane orbital particle motion |\n| liquid.ribbon-flow | Continuous Liquid Ribbon Flow | Connected fluid-like ribbon deformation |\n| world.threshold-reveal | Spatial Threshold Reveal | Motivated movement between connected spaces |
 
 ## How to use an entry
 
