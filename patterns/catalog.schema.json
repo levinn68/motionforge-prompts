@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MOTIONFORGE Prompt Pattern Catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_name",
+    "catalog_version",
+    "description",
+    "patterns"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "skill_name": {
+      "const": "motionforge-prompts"
+    },
+    "catalog_version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "$ref": "#/$defs/pattern"
+      }
+    }
+  },
+  "$defs": {
+    "pattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "revision",
+        "name",
+        "intent",
+        "use_when",
+        "avoid_when",
+        "inputs",
+        "invariants",
+        "sequence",
+        "prompt_skeleton",
+        "filled_example",
+        "adaptation",
+        "failure_modes",
+        "review_checks",
+        "fallback"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 15
+        },
+        "use_when": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "avoid_when": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "required": [
+            "required",
+            "optional",
+            "protected"
+          ],
+          "properties": {
+            "required": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "optional": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "protected": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "invariants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "sequence": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "prompt_skeleton": {
+          "type": "string",
+          "minLength": 80
+        },
+        "filled_example": {
+          "type": "string",
+          "minLength": 80
+        },
+        "adaptation": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "failure_modes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "symptom",
+              "cause",
+              "repair"
+            ],
+            "properties": {
+              "symptom": {
+                "type": "string"
+              },
+              "cause": {
+                "type": "string"
+              },
+              "repair": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "review_checks": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "fallback": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    }
+  }
+}
