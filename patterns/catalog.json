@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "motionforge-prompts",
+  "catalog_version": "1.0.0",
+  "description": "Reusable model-neutral motion and AI video prompt patterns. Editorial completeness does not imply verified generator performance.",
+  "patterns": [
+    {
+      "id": "reveal.silhouette",
+      "revision": "1.0.0",
+      "name": "Silhouette-to-Hero Reveal",
+      "intent": "Reveal a recognizable subject from a concealed or low-detail opening.",
+      "use_when": [
+        "A single hero subject must be introduced",
+        "The reveal itself is the primary payoff"
+      ],
+      "avoid_when": [
+        "The audience needs a feature demonstration",
+        "Several independent subjects need equal attention"
+      ],
+      "inputs": {
+        "required": [
+          "subject identity",
+          "opening concealment",
+          "distinctive feature",
+          "final framing"
+        ],
+        "optional": [
+          "lighting sweep",
+          "camera orbit",
+          "atmosphere"
+        ],
+        "protected": [
+          "logo and product geometry"
+        ]
+      },
+      "invariants": [
+        "subject silhouette remains coherent",
+        "logo geometry is not redrawn",
+        "final hero view remains unobstructed"
+      ],
+      "sequence": [
+        "establish a concealed silhouette",
+        "introduce one clue through light, focus, or parallax",
+        "reveal the distinctive feature",
+        "complete the reveal",
+        "hold the hero composition"
+      ],
+      "prompt_skeleton": "Reveal [SUBJECT] from [OPENING CONCEALMENT] in [ENVIRONMENT]. Begin with [INITIAL FRAMING]. Use [REVEAL MECHANISM] to expose [DISTINCTIVE FEATURE] before revealing the full silhouette. The camera [CAMERA PATH]. Preserve [IDENTITY INVARIANTS]. Resolve into [FINAL FRAMING] and hold clearly.",
+      "filled_example": "Reveal a graphite titanium headphone from darkness in a minimal studio. Begin in a locked three-quarter silhouette. A narrow neutral strip light travels across the headband and ear cup, exposing the brushed finish before the full product becomes visible. Make a restrained 15-degree orbit while keeping the side emblem fixed and readable. Resolve into a centered three-quarter hero view and hold.",
+      "adaptation": [
+        "For vertical video, keep the hero silhouette within the central safe area and reveal height before width.",
+        "For image-to-video, preserve the supplied product outline and allow lighting or camera movement rather than redesign.",
+        "For a short duration, remove the orbit before shortening the final recognition hold."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The product appears too early",
+          "cause": "The concealment state is underspecified",
+          "repair": "Define what remains hidden during the opening beat."
+        },
+        {
+          "symptom": "The logo changes",
+          "cause": "The generator reconstructs brand details",
+          "repair": "Protect the source logo and composite it deterministically if exact fidelity matters."
+        }
+      ],
+      "review_checks": [
+        "The opening silhouette is distinct but not fully revealed",
+        "The reveal mechanism is visually traceable",
+        "The final product identity is preserved",
+        "The hero hold is clean"
+      ],
+      "fallback": "Use a supplied product image or 3D asset, animate a light rig and camera, and composite the exact logo."
+    },
+    {
+      "id": "product.feature-proof",
+      "revision": "1.0.0",
+      "name": "Feature Demonstration",
+      "intent": "Explain a product feature by showing observable operation and consequence.",
+      "use_when": [
+        "A feature or mechanism must be understood",
+        "The audience needs evidence rather than atmosphere"
+      ],
+      "avoid_when": [
+        "The feature behavior is unknown",
+        "The brief asks only for a mood-led hero film"
+      ],
+      "inputs": {
+        "required": [
+          "product",
+          "feature",
+          "observable action",
+          "verified benefit or consequence"
+        ],
+        "optional": [
+          "macro view",
+          "cutaway",
+          "exploded view"
+        ],
+        "protected": [
+          "product geometry",
+          "supplied claims"
+        ]
+      },
+      "invariants": [
+        "product proportions stay consistent",
+        "the demonstrated action is mechanically coherent",
+        "unverified performance claims are excluded"
+      ],
+      "sequence": [
+        "establish the product in context",
+        "isolate the feature",
+        "show the feature operating",
+        "show the observable consequence",
+        "return to the hero product"
+      ],
+      "prompt_skeleton": "Establish [PRODUCT] in [CONTEXT]. Isolate [FEATURE] with [FRAMING]. Show [OBSERVABLE ACTION] in clear temporal order. Reveal [SOURCE-SUPPORTED CONSEQUENCE]. Preserve [PRODUCT INVARIANTS] and return to [FINAL PRODUCT VIEW].",
+      "filled_example": "Establish a compact desk lamp on a clean work surface. Move to a close-up of the articulated hinge. Show the upper arm rotating smoothly while the base stays planted, then reveal the beam moving across the desk. Return to a medium hero view with the lamp stable and illuminated.",
+      "adaptation": [
+        "Use macro inserts when the mechanism is small.",
+        "Use a cutaway only when internal structure is known or clearly labeled as illustrative.",
+        "Keep a static camera for complex mechanical movement."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The feature is visible but not understood",
+          "cause": "No cause-and-effect relationship is shown",
+          "repair": "Show the initiating action and its observable consequence."
+        },
+        {
+          "symptom": "Product parts change between views",
+          "cause": "Continuity is not specified",
+          "repair": "Repeat geometry, color, and part-count invariants in each shot."
+        }
+      ],
+      "review_checks": [
+        "The feature is identifiable before it moves",
+        "The action and consequence are clear",
+        "No unsupported claim appears",
+        "The product remains recognizable"
+      ],
+      "fallback": "Build the mechanism as a controlled 3D animation or use product footage with deterministic overlays."
+    },
+    {
+      "id": "typography.exact-statement",
+      "revision": "1.0.0",
+      "name": "Exact Kinetic Statement",
+      "intent": "Present exact copy with controlled hierarchy and enough time to read.",
+      "use_when": [
+        "Exact supplied wording is central",
+        "Typography is the main visual subject"
+      ],
+      "avoid_when": [
+        "Copy is not finalized",
+        "The message requires extensive explanatory paragraphs"
+      ],
+      "inputs": {
+        "required": [
+          "exact copy",
+          "reading order",
+          "type hierarchy",
+          "format"
+        ],
+        "optional": [
+          "font family",
+          "background style",
+          "motion personality"
+        ],
+        "protected": [
+          "spelling",
+          "punctuation",
+          "line breaks when specified"
+        ]
+      },
+      "invariants": [
+        "copy remains verbatim",
+        "reading order is stable",
+        "full phrase receives a readable hold"
+      ],
+      "sequence": [
+        "establish the typographic field",
+        "reveal the first phrase",
+        "introduce secondary hierarchy",
+        "settle all words into final layout",
+        "hold the complete statement"
+      ],
+      "prompt_skeleton": "Display the exact copy [EXACT COPY] in [TYPE STYLE] using [LAYOUT]. Reveal it in [READING ORDER] through [MOTION MECHANISM]. Emphasize [KEY WORD] using [HIERARCHY CHANGE]. Preserve spelling, punctuation, glyph identity, and [LINE BREAK RULE]. Hold the complete statement unobstructed.",
+      "filled_example": "Display the exact phrase 'BUILD WITH INTENT.' in a bold geometric sans-serif, left aligned on two lines. Reveal the first line with a horizontal mask, then bring the second line upward and settle it on the same grid. Emphasize INTENT with a restrained scale increase. Hold the complete phrase cleanly.",
+      "adaptation": [
+        "Allow longer holds for unfamiliar words, numbers, and multilingual copy.",
+        "Recompose line breaks for 9:16 instead of simply cropping a landscape layout.",
+        "Use deterministic text rendering when exact spelling is mandatory."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "Letters are misspelled or malformed",
+          "cause": "Generative text rendering is unreliable",
+          "repair": "Composite exact text with a deterministic typography layer."
+        },
+        {
+          "symptom": "Viewer cannot finish reading",
+          "cause": "Motion continues after the phrase appears",
+          "repair": "Reserve a clean hold and reduce decorative movement."
+        }
+      ],
+      "review_checks": [
+        "Copy is exact",
+        "Reading order is obvious",
+        "No effect obscures important glyphs",
+        "The final hold is long enough"
+      ],
+      "fallback": "Render typography in SVG, HTML, or a motion-graphics application and composite over generated footage."
+    },
+    {
+      "id": "data.progressive-explainer",
+      "revision": "1.0.0",
+      "name": "Progressive Data Explainer",
+      "intent": "Reveal a factual relationship progressively without distorting the data.",
+      "use_when": [
+        "A chart or comparison needs a short visual explanation",
+        "A dataset has clear labels, units, and source"
+      ],
+      "avoid_when": [
+        "Values or units are missing and materially affect interpretation",
+        "The proposed animation implies unprovided intermediate values"
+      ],
+      "inputs": {
+        "required": [
+          "source data",
+          "units",
+          "categories or time range",
+          "takeaway"
+        ],
+        "optional": [
+          "source note",
+          "uncertainty range",
+          "narration"
+        ],
+        "protected": [
+          "values",
+          "units",
+          "axis scale",
+          "source attribution"
+        ]
+      },
+      "invariants": [
+        "numeric values remain unchanged",
+        "axes and units remain visible",
+        "no unsupported causal relationship is implied"
+      ],
+      "sequence": [
+        "pose the question",
+        "establish baseline and axes",
+        "reveal values in a consistent order",
+        "highlight source-supported comparison",
+        "show takeaway and caveat"
+      ],
+      "prompt_skeleton": "Open with [QUESTION]. Establish [DATASET] with [UNITS], [TIME RANGE], and [AXIS RULE]. Reveal [COMPARISON] using [VISUAL ENCODING]. Highlight only [SOURCE-SUPPORTED TAKEAWAY]. Preserve all supplied values and show [CAVEAT].",
+      "filled_example": "Open with the question 'Which route is shorter?' Show the supplied distances for Route A and Route B in a horizontal bar chart, both starting at zero and labeled in kilometers. Reveal Route A, then Route B, then highlight the shorter route. Keep the data source visible.",
+      "adaptation": [
+        "Use direct labels for a small number of categories.",
+        "Use progressive time reveal only when intermediate measurements are supplied.",
+        "Use deterministic chart rendering for exact numeric labels."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "Bars imply an exaggerated difference",
+          "cause": "Axis starts at a misleading value",
+          "repair": "Use a justified scale and make axis limits visible."
+        },
+        {
+          "symptom": "Numbers change",
+          "cause": "Text and chart geometry are generated together",
+          "repair": "Render chart and labels deterministically."
+        }
+      ],
+      "review_checks": [
+        "All values and units match source",
+        "Axis and scale are visible",
+        "The visual does not imply unsupported causality",
+        "Takeaway is traceable to data"
+      ],
+      "fallback": "Generate chart geometry and labels in code, then animate the deterministic composition."
+    },
+    {
+      "id": "transition.occlusion-bridge",
+      "revision": "1.0.0",
+      "name": "Occlusion Bridge Transition",
+      "intent": "Connect two scenes through a motivated foreground occlusion.",
+      "use_when": [
+        "A continuous camera direction can connect two spaces",
+        "A foreground object or portal can naturally cover the frame"
+      ],
+      "avoid_when": [
+        "The scenes require a hard conceptual cut",
+        "The camera path between spaces is not meaningful"
+      ],
+      "inputs": {
+        "required": [
+          "outgoing scene",
+          "occluder",
+          "incoming scene",
+          "travel direction"
+        ],
+        "optional": [
+          "camera speed profile",
+          "sound cue"
+        ],
+        "protected": [
+          "screen direction",
+          "subject travel direction"
+        ]
+      },
+      "invariants": [
+        "camera travel direction stays consistent",
+        "occlusion fully covers frame before scene change",
+        "incoming scene resolves clearly"
+      ],
+      "sequence": [
+        "establish outgoing scene and direction",
+        "move toward or pass behind occluder",
+        "cover the frame",
+        "continue movement into incoming scene",
+        "reveal and settle"
+      ],
+      "prompt_skeleton": "Begin in [OUTGOING SCENE] with camera moving [DIRECTION]. Approach [OCCLUDER] at [SPEED PROFILE] until it fully covers the frame. Continue the same direction through the occlusion and emerge into [INCOMING SCENE]. Preserve [CONTINUITY RULES] and settle into [END FRAMING].",
+      "filled_example": "Track forward toward a dark metal doorway in a warm industrial corridor. Let the door frame fill the image completely, then continue the same forward movement into a cool-lit laboratory. Preserve forward travel direction and settle on the central workbench.",
+      "adaptation": [
+        "Use a close foreground object for a compact transition.",
+        "Use a full-frame wipe when no physical occluder exists.",
+        "Avoid adding a camera spin unless it is part of the concept."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "The camera reverses direction",
+          "cause": "The travel vector is not repeated across the occlusion",
+          "repair": "State the same direction before and after the frame is covered."
+        },
+        {
+          "symptom": "The transition looks like a dissolve",
+          "cause": "Occlusion never reaches full coverage",
+          "repair": "Require complete foreground coverage before the scene changes."
+        }
+      ],
+      "review_checks": [
+        "The occluder has a spatial source",
+        "The frame becomes fully covered",
+        "The travel direction remains consistent",
+        "The incoming scene is readable"
+      ],
+      "fallback": "Use a deterministic mask wipe or edit cut hidden under a full-frame occlusion."
+    },
+    {
+      "id": "morph.shape-correspondence",
+      "revision": "1.0.0",
+      "name": "Shape Correspondence Morph",
+      "intent": "Transform one recognizable shape into another through an understandable correspondence.",
+      "use_when": [
+        "The source and target forms share anchor points or visual structure",
+        "The transformation is the central idea"
+      ],
+      "avoid_when": [
+        "Exact logo geometry must remain untouched",
+        "The forms have no useful correspondence and a cut would be clearer"
+      ],
+      "inputs": {
+        "required": [
+          "source form",
+          "target form",
+          "corresponding regions",
+          "protected features"
+        ],
+        "optional": [
+          "material transition",
+          "camera movement"
+        ],
+        "protected": [
+          "identity anchors",
+          "final target silhouette"
+        ]
+      },
+      "invariants": [
+        "anchor regions remain traceable",
+        "the transformation has a defined order",
+        "the target form resolves cleanly"
+      ],
+      "sequence": [
+        "establish source form",
+        "identify shared anchor regions",
+        "deform or redirect the source",
+        "complete target contour",
+        "hold target identity"
+      ],
+      "prompt_skeleton": "Begin with [SOURCE FORM] in [COMPOSITION]. Preserve [ANCHOR REGIONS] while [MORPH STRATEGY] transforms [SOURCE FEATURE] toward [TARGET FEATURE]. Complete the transformation in [ORDER]. Resolve into the exact [TARGET SILHOUETTE] and hold.",
+      "filled_example": "Begin with a thin circular outline centered on a neutral background. Keep the upper and lower anchor points fixed while the left and right arcs extend into a rounded rectangular frame. Smoothly settle the corners and hold the completed rectangle.",
+      "adaptation": [
+        "For abstract shapes, define contour and anchor correspondence.",
+        "For logos, use supplied vector paths rather than generated letter reconstruction.",
+        "If correspondence is weak, use an occlusion-assisted transition instead."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "Source dissolves instead of morphing",
+          "cause": "No shape correspondence is defined",
+          "repair": "Name the anchor points and which contours travel toward which target regions."
+        },
+        {
+          "symptom": "Target silhouette is unstable",
+          "cause": "End state is not specified",
+          "repair": "Describe the exact final contour and hold."
+        }
+      ],
+      "review_checks": [
+        "Source and target are both recognizable",
+        "Intermediate transformation is traceable",
+        "Protected anchors remain stable",
+        "Final shape holds cleanly"
+      ],
+      "fallback": "Animate vector path interpolation or mesh deformation in a deterministic graphics pipeline."
+    },
+    {
+      "id": "loop.seamless-orbit",
+      "revision": "1.0.0",
+      "name": "Seamless Orbital Loop",
+      "intent": "Create a repeatable orbiting motion that returns to its initial state without a visible jump.",
+      "use_when": [
+        "An ambient loop or repeating product motion is required",
+        "The movement can be periodic"
+      ],
+      "avoid_when": [
+        "The subject must undergo a one-way transformation",
+        "The model cannot maintain start/end continuity and no post pipeline exists"
+      ],
+      "inputs": {
+        "required": [
+          "orbit center",
+          "orbit path",
+          "subject orientation rule",
+          "loop duration"
+        ],
+        "optional": [
+          "particle trail",
+          "background motion"
+        ],
+        "protected": [
+          "start/end composition",
+          "subject identity"
+        ]
+      },
+      "invariants": [
+        "position matches at loop boundary",
+        "orientation matches",
+        "velocity direction and magnitude match",
+        "lighting remains continuous"
+      ],
+      "sequence": [
+        "define exact initial state",
+        "travel along the orbit",
+        "complete one cycle",
+        "match the initial state and velocity",
+        "loop without a visible reset"
+      ],
+      "prompt_skeleton": "Create a continuous loop of [SUBJECT] orbiting [CENTER] along [PATH]. Maintain [ORIENTATION RULE] and [LIGHTING]. Complete one cycle over [DURATION]. Match initial and final position, orientation, velocity, and background state so the restart is invisible.",
+      "filled_example": "Create a continuous loop of a small luminous sphere orbiting a fixed central ring on a dark background. The sphere follows a circular path at constant speed and keeps the same illuminated side facing camera. Complete one full cycle and match its initial position and velocity.",
+      "adaptation": [
+        "Use a simple periodic path for short loops.",
+        "Keep the camera locked to simplify state matching.",
+        "Use deterministic timeline animation when seamless playback is mandatory."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "Loop jumps at restart",
+          "cause": "Position matches but velocity does not",
+          "repair": "Match tangent direction and speed at the loop boundary."
+        },
+        {
+          "symptom": "Lighting flickers",
+          "cause": "Lighting is animated without a periodic rule",
+          "repair": "Keep lighting fixed or synchronize it to the same cycle."
+        }
+      ],
+      "review_checks": [
+        "Start and end positions match",
+        "Orientation and velocity match",
+        "No unplanned lighting change occurs",
+        "The loop has no visible seam"
+      ],
+      "fallback": "Build the loop in a deterministic timeline and render a frame-matched cycle."
+    },
+    {
+      "id": "assembly.modular-lockup",
+      "revision": "1.0.0",
+      "name": "Modular Assembly Lockup",
+      "intent": "Bring known components into a precise final arrangement.",
+      "use_when": [
+        "Parts or graphic modules form a recognizable whole",
+        "Alignment and assembly are part of the visual story"
+      ],
+      "avoid_when": [
+        "Part count or final layout is unknown",
+        "The logo must be reconstructed from memory"
+      ],
+      "inputs": {
+        "required": [
+          "component list",
+          "starting positions",
+          "assembly order",
+          "final alignment"
+        ],
+        "optional": [
+          "grid",
+          "rotation",
+          "material"
+        ],
+        "protected": [
+          "part count",
+          "logo or product geometry"
+        ]
+      },
+      "invariants": [
+        "no component is duplicated or omitted",
+        "each part has a defined path",
+        "final alignment is stable"
+      ],
+      "sequence": [
+        "show all components",
+        "separate or prepare parts",
+        "move parts in planned order",
+        "lock each component to final alignment",
+        "hold the completed form"
+      ],
+      "prompt_skeleton": "Show [COMPONENTS] at [START POSITIONS]. Move them in [ASSEMBLY ORDER] along [PATH RULE] toward [FINAL ALIGNMENT]. Preserve [PART COUNT AND GEOMETRY]. Lock the final arrangement and hold without drift.",
+      "filled_example": "Show four identical brushed-metal panels arranged around a central gap. Move the top and bottom panels inward first, then the left and right panels, aligning all edges to a shared square grid. Hold the completed square frame.",
+      "adaptation": [
+        "Use sequential assembly when the viewer must count parts.",
+        "Use simultaneous assembly only when the parts are visually simple.",
+        "For exact marks, animate supplied vector components."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "Parts duplicate or disappear",
+          "cause": "Component count is not explicit",
+          "repair": "List each component and its final destination."
+        },
+        {
+          "symptom": "Final lockup drifts",
+          "cause": "No alignment rule or settle state",
+          "repair": "Specify grid, edge, center, or anchor alignment."
+        }
+      ],
+      "review_checks": [
+        "All components are accounted for",
+        "Assembly order is clear",
+        "Paths do not collide unintentionally",
+        "Final alignment is stable"
+      ],
+      "fallback": "Animate each component with deterministic transforms and keyframes."
+    },
+    {
+      "id": "comparison.matched-before-after",
+      "revision": "1.0.0",
+      "name": "Matched Before and After",
+      "intent": "Make a fair visual comparison between two states.",
+      "use_when": [
+        "The audience must compare a specific attribute",
+        "A change or improvement must be demonstrated"
+      ],
+      "avoid_when": [
+        "The states are not measured or meaningfully comparable",
+        "The camera or scale cannot be held consistent"
+      ],
+      "inputs": {
+        "required": [
+          "state A",
+          "state B",
+          "attribute to compare",
+          "comparison framing"
+        ],
+        "optional": [
+          "split-screen",
+          "wipe",
+          "annotation"
+        ],
+        "protected": [
+          "measurement basis",
+          "camera scale when fairness requires it"
+        ]
+      },
+      "invariants": [
+        "comparison framing is matched",
+        "the changed attribute is explicit",
+        "no unsupported causal claim is added"
+      ],
+      "sequence": [
+        "establish state A",
+        "identify comparison attribute",
+        "transition while preserving reference framing",
+        "show state B",
+        "hold a matched comparison"
+      ],
+      "prompt_skeleton": "Show [STATE A] using [FIXED FRAMING]. Identify [ATTRIBUTE]. Transition to [STATE B] with [MECHANISM] while preserving [COMPARISON ANCHORS]. Hold both states or the final matched view so the difference is clear.",
+      "filled_example": "Show a desk before and after cable organization from the same locked overhead camera. First reveal the loose cables, then use a clean vertical wipe to reveal the organized layout. Keep desk, device positions, scale, and lighting unchanged.",
+      "adaptation": [
+        "Use split-screen for simultaneous comparison.",
+        "Use a wipe for sequential comparison.",
+        "Keep camera and scale fixed when visual fairness matters."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "Difference seems exaggerated",
+          "cause": "Camera scale or crop changes",
+          "repair": "Lock the comparison framing and preserve scale."
+        },
+        {
+          "symptom": "Audience cannot identify what changed",
+          "cause": "Too many attributes change at once",
+          "repair": "Highlight one primary attribute."
+        }
+      ],
+      "review_checks": [
+        "Same comparison basis is used",
+        "The intended change is obvious",
+        "No extra changes bias perception",
+        "The final view is readable"
+      ],
+      "fallback": "Use a deterministic split-screen or matched stills with controlled labels."
+    },
+    {
+      "id": "atmosphere.layered-depth",
+      "revision": "1.0.0",
+      "name": "Layered Atmospheric Depth",
+      "intent": "Create depth and mood while keeping the main subject and information clear.",
+      "use_when": [
+        "A scene needs spatial depth or atmosphere",
+        "The hero subject benefits from foreground/midground/background separation"
+      ],
+      "avoid_when": [
+        "The content is a dense infographic",
+        "Atmosphere would reduce text contrast"
+      ],
+      "inputs": {
+        "required": [
+          "hero subject",
+          "depth layers",
+          "atmospheric source"
+        ],
+        "optional": [
+          "haze",
+          "dust",
+          "light beams",
+          "parallax"
+        ],
+        "protected": [
+          "hero readability",
+          "text safe region"
+        ]
+      },
+      "invariants": [
+        "hero remains dominant",
+        "foreground does not obscure key information",
+        "atmosphere has a spatial relationship"
+      ],
+      "sequence": [
+        "establish clear hero and background",
+        "introduce subtle far-layer atmosphere",
+        "add restrained foreground depth",
+        "move layers at different rates",
+        "settle with hero readable"
+      ],
+      "prompt_skeleton": "Place [HERO SUBJECT] in [ENVIRONMENT]. Separate foreground, midground, and background using [DEPTH CUES]. Introduce [ATMOSPHERIC ELEMENT] from [SOURCE] with restrained density. Move [LAYER] at [RELATIVE SPEED] while keeping [PROTECTED REGION] clear.",
+      "filled_example": "Place a glass perfume bottle on a dark studio plinth. Keep the bottle in sharp focus, add a thin haze layer behind it, and allow two distant dust particles to cross the backlight. Use subtle parallax in the far background while keeping the label unobstructed.",
+      "adaptation": [
+        "Use haze behind the subject rather than across text.",
+        "Use low-amplitude parallax for a static reference image.",
+        "Reduce particle density on small mobile screens."
+      ],
+      "failure_modes": [
+        {
+          "symptom": "Scene becomes muddy",
+          "cause": "Atmosphere covers all depth layers",
+          "repair": "Restrict haze to the background and lower its density."
+        },
+        {
+          "symptom": "Particles compete with the subject",
+          "cause": "No hierarchy or density limit",
+          "repair": "Reduce count and keep motion away from the focal area."
+        }
+      ],
+      "review_checks": [
+        "Foreground, subject, and background are separable",
+        "Hero remains dominant",
+        "Atmosphere has a plausible source",
+        "Text and labels remain readable"
+      ],
+      "fallback": "Create separate depth layers and composite haze and particles with deterministic masks."
+    }
+  ]
+}
