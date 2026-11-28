@@ -144,3 +144,15 @@ File count is not a quality metric. A new file is justified only when it owns a 
 ## Evaluation coverage
 
 The evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, and multi-shot continuity. A separate 3-2-2 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. These are designed test cases, not proof of runtime compatibility or guaranteed generation quality.
+
+## Automated repository validation
+
+A dependency-free Node.js validator checks skill metadata, evaluation JSON, trigger-matrix coverage, local Markdown links, placeholder-only lines, and the README file tree.
+
+Run it locally with:
+
+```bash
+npm run validate
+```
+
+The same validation runs in GitHub Actions for pushes, pull requests, and manual dispatches. See [validation documentation](evals/validation.md) for its exact scope and limitations. A passing structural check is not a substitute for agent-runtime testing or human evaluation.
