@@ -194,3 +194,10 @@ The creative reference layer now includes dedicated handbooks for story structur
 ## Reusable production resources
 
 The repository includes a storyboard and shot-plan template, a motion design system brief, a pattern library for common narrative structures, and a creative decision matrix for selecting mechanisms based on audience intent. They help turn the creative handbooks into repeatable working documents and structured deliverables.
+
+
+## Advanced motion and prompt patterns
+
+The advanced reference layer now covers procedural fields, morphing, fluid-like motion, layered systems, kinetic typography, and a practical motion-style taxonomy. The structured prompt catalog adds ten reusable patterns with selection criteria, required inputs, protected invariants, temporal sequences, copy-ready skeletons, filled examples, adaptation notes, failure diagnosis, review checks, and deterministic fallbacks.
+
+Catalog: [patterns/README.md](patterns/README.md) · [Machine-readable catalog](patterns/catalog.json) · [Catalog schema](patterns/catalog.schema.json)
