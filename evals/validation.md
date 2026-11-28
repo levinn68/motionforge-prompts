@@ -28,7 +28,7 @@ The command runs `scripts/validate-skill.mjs` and exits with status code 1 when 
 6. Markdown documents are not empty and do not contain obvious placeholder-only lines.
 7. Paths shown in the README repository tree exist.
 
-## Continuous integration
+## Runtime evaluation harness\n\nThe repository also includes a dependency-free offline trigger evaluator and runtime-result validator. Run `npm test` for unit tests, `npm run evaluate:triggers -- --input <observations.jsonl>` to calculate trigger metrics from real recorded observations, and `npm run validate:runtime -- <result.json>` to validate one host compatibility record. See [runtime harness documentation](runtime-harness.md).\n\n## Continuous integration
 
 The GitHub Actions workflow at `.github/workflows/validate.yml` runs the same command on pushes to `main`, pull requests targeting `main`, and manual workflow dispatches.
 
