@@ -312,12 +312,12 @@ The trigger suite is maintained separately with 8 direct-positive, 6 implicit-po
 When adding cases, assign stable descriptive IDs, include a realistic user request, state the expected behavior in observable terms, and add assertions that can be reviewed against the full output. Avoid assertions that merely reward the presence of a keyword. For subjective creative qualities, retain human review rather than pretending every judgment can be reduced to a string match.
 
 
-## 19. Advanced motion and pattern-selection coverage
+## 19. Advanced motion, domain handbooks, and pattern-selection coverage
 
-Four additional cases extend the suite to seventeen:
+Eight additional cases extend the suite from thirteen to twenty-one:
 - Procedural motion causality: checks field origin, shared movement rules, camera separation, final state, and uncertainty about exact simulation behavior.
 - Kinetic typography reading: checks exact Indonesian copy, reading order, vertical composition, separate phrase choreography, and reading hold.
 - Observable style taxonomy: checks that premium/futuristic art direction is translated into material, lighting, palette, composition, and motion decisions rather than generic neon adjectives.
-- Pattern selection and fallback: checks correct selection of the seamless orbital loop pattern, boundary continuity, copy-ready output, and deterministic fallback.
+- Pattern selection and fallback: checks correct selection of the seamless orbital loop pattern, boundary continuity, copy-ready output, and deterministic fallback.\n- Character performance mechanics: checks identity locks, gaze-leading action order, grounded movement, and honest identity-fidelity fallback.\n- Environment worldbuilding coherence: checks functional spatial design, anchors, material/weather causality, and camera path.\n- Architectural camera discipline: checks facade geometry, lateral camera motion, perspective, and deterministic 3D fallback.\n- Procedural particle causality: checks source distribution, attractor-driven convergence, camera separation, visual hierarchy, and deterministic particle fallback.
 
 These are behavioral specifications, not executed host-agent outputs. The repository CI validates their structure but does not claim that a live agent has passed them.
