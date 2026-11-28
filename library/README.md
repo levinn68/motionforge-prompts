@@ -15,7 +15,11 @@ The library is organized by creative discipline. Each handbook is intended to te
 | Product motion | [product-motion.md](product-motion.md) | Feature-led product films, material studies, exploded views, packaging, product-in-use |
 | Transitions and VFX | [transitions-vfx.md](transitions-vfx.md) | Match cuts, masks, particle systems, liquid wipes, glitch, energy and atmosphere |
 | Motion brand systems | [motion-brand-systems.md](motion-brand-systems.md) | Reusable branded movement rules, logo and wordmark fidelity, cross-format identity |
-| Scientific and data explainers | [scientific-and-data-explainer.md](scientific-and-data-explainer.md) | Data integrity, chart animation, scientific illustration, uncertainty and factual clarity |\n| Character performance | [character-performance.md](character-performance.md) | Identity locks, acting intention, gaze, body mechanics, contact, and secondary motion |\n| Environment and worldbuilding | [environment-worldbuilding.md](environment-worldbuilding.md) | Spatial hierarchy, functional worldbuilding, material history, weather, atmosphere, and location continuity |\n| Architecture and spatial motion | [architecture-spatial.md](architecture-spatial.md) | Building massing, facade grids, architectural camera paths, perspective, and material studies |\n| Particles and dynamics | [particles-dynamics.md](particles-dynamics.md) | Particle fields, swarms, trails, fluid-like ribbons, convergence, loops, and procedural causality |
+| Scientific and data explainers | [scientific-and-data-explainer.md](scientific-and-data-explainer.md) | Data integrity, chart animation, scientific illustration, uncertainty and factual clarity |
+| Character performance | [character-performance.md](character-performance.md) | Identity locks, acting intention, gaze, body mechanics, contact, and secondary motion |
+| Environment and worldbuilding | [environment-worldbuilding.md](environment-worldbuilding.md) | Spatial hierarchy, functional worldbuilding, material history, weather, atmosphere, and location continuity |
+| Architecture and spatial motion | [architecture-spatial.md](architecture-spatial.md) | Building massing, facade grids, architectural camera paths, perspective, and material studies |
+| Particles and dynamics | [particles-dynamics.md](particles-dynamics.md) | Particle fields, swarms, trails, fluid-like ribbons, convergence, loops, and procedural causality |
 
 ## Reference index
 
