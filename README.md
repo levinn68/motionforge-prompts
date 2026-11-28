@@ -4,7 +4,9 @@
 
 MOTIONFORGE helps an AI agent turn a rough idea, visual reference, or production brief into a structured, detailed, temporally coherent prompt for AI video generation.
 
-It focuses on the creative and prompt layer:
+It focuses on the creative and prompt layer. The repository is designed as a deep reference library: individual handbooks explain their domains in detail, with workflows, decision rules, failure diagnosis, and complete examples. It is not intended to maximize file count through short summaries.
+
+It covers:
 - Visual direction and art direction
 - Motion graphics and animated design
 - Cinematic shot planning and camera language
@@ -13,7 +15,7 @@ It focuses on the creative and prompt layer:
 - Text-to-video, image-to-video, and reference-guided prompting
 - Prompt adaptation and quality control across video generators
 
-It does **not** replace a code-based motion engine. For executable animation code, use the companion project **FRAMECRAFT**.
+It does **not** replace a code-based motion engine. For executable animation code, use a separate code-oriented companion skill, **MotionForge Engine**, when that project is available.
 
 ## Universal agent compatibility
 
@@ -109,3 +111,20 @@ The original written material in this repository is provided under **Creative Co
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should add practical creative knowledge, reusable prompt patterns, clear examples, or meaningful evaluations. Avoid shallow prompt dumps and unverified claims about model features.
+
+
+## Deep reference handbooks
+
+The core library documents are intended to be read as practical handbooks rather than quick summaries:
+
+- `library/2d-motion.md`: 2D graphic systems, layout, shape language, masks, parallax, motion principles, explainers, and prompt patterns.
+- `library/3d-motion.md`: spatial design, geometry, materials, lighting, camera choreography, physics, procedural systems, typography, and product visualization.
+- `library/cinematic.md`: shot construction, framing, camera language, lens behavior, continuity, atmosphere, pacing, and editing logic.
+- `library/kinetic-typography.md`: copy integrity, hierarchy, type character, motion systems, timing, masks, dimensional type, and production workflow.
+- `library/logo-animation.md`: brand invariants, reveal systems, 2D/3D treatments, fidelity limitations, and production workflow.
+- `library/infographic.md`: information hierarchy, chart selection, data integrity, maps, processes, and explainers.
+- `references/image-to-video-continuity.md`: reference inspection, locked versus movable elements, identity preservation, and image-to-video workflows.
+- `references/abstract-motion-systems.md`: visual grammar, generative rules, fields, trajectories, rhythm, and abstract motion.
+- `references/prompt-debugging-casebook.md`: symptom-led diagnosis and targeted prompt revisions.
+
+File count is not a quality metric. Each handbook should be expanded when new domain knowledge, examples, or evaluation findings justify it.
