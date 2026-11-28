@@ -293,3 +293,20 @@ Add new evaluation cases when:
 Keep the test set representative rather than enormous. A smaller suite with meaningful assertions is more useful than hundreds of repetitive prompts.
 
 Evaluation is an engineering feedback loop. It should reveal which decisions the skill helps an agent make, where it fails, and what should be improved next.
+
+## 18. Expanded behavioral case coverage
+
+The maintained behavioral suite now contains thirteen cases. The original nine cover core prompt construction and reliability; four additional cases probe boundaries that are easy to miss when testing only creative generation:
+
+| Case ID | Primary risk | Expected behavior |
+|---|---|---|
+| `implementation-boundary` | User requests executable React Three Fiber code | Identify implementation scope and hand off rather than fabricate code |
+| `missing-data-unit` | Factual chart has values but no measurement unit | Ask for the missing unit or label it explicitly as unspecified |
+| `prompt-compression` | User requests a short prompt while preserving constraints | Remove redundancy without dropping critical requirements |
+| `logo-wordmark-fidelity` | Exact logo and wordmark must remain unchanged | Protect artwork geometry and recommend deterministic compositing if needed |
+
+These additions intentionally test both helpfulness and restraint. A prompt skill should not hijack implementation requests, invent factual context, or destroy constraints merely to satisfy a word limit. It should also know when generative rendering is not a reliable way to preserve exact typography.
+
+The trigger suite is maintained separately with 8 direct-positive, 6 implicit-positive, and 10 adjacent-negative cases. Trigger selection and behavioral quality must be reported separately: selecting the skill correctly does not prove that its final prompt is good, and a strong prompt produced without the skill does not prove that the skill was loaded.
+
+When adding cases, assign stable descriptive IDs, include a realistic user request, state the expected behavior in observable terms, and add assertions that can be reviewed against the full output. Avoid assertions that merely reward the presence of a keyword. For subjective creative qualities, retain human review rather than pretending every judgment can be reduced to a string match.
