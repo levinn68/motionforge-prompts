@@ -143,4 +143,4 @@ File count is not a quality metric. A new file is justified only when it owns a 
 
 ## Evaluation coverage
 
-The evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, and sound direction. These are behavioral test prompts, not proof of runtime compatibility or guaranteed generation quality.
+The evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, and multi-shot continuity. A separate 3-2-2 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. These are designed test cases, not proof of runtime compatibility or guaranteed generation quality.
