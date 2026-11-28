@@ -211,6 +211,58 @@
         "Recommends deterministic timeline assembly if seamless looping is not reliable."
       ],
       "files": []
+    },
+    {
+      "id": "character-performance-mechanics",
+      "prompt": "Buat prompt image-to-video 8 detik dari foto satu karakter yang sedang berdiri di samping meja. Karakter mendengar bunyi kecil dari sisi kiri, menoleh secara natural, lalu melihat benda di meja. Wajah, rambut, pakaian, dan layout meja tidak boleh berubah. Buat prompt lengkap dengan urutan body mechanics dan fallback kalau wajah drift.",
+      "expected_output": "A complete identity-preserving character performance prompt with gaze-leading reaction, grounded posture, clear action sequence, camera choice, temporal hold, and deterministic fallback for identity fidelity.",
+      "assertions": [
+        "Protects face, hair, costume, body proportions, and scene layout as explicit invariants.",
+        "Defines the reaction in causal order, with eyes leading the head and torso where appropriate.",
+        "Includes body balance and a readable final hold.",
+        "Does not promise exact identity preservation from prompt wording alone; supplies a reference or deterministic fallback.",
+        "Avoids unrelated camera movement and exaggerated acting."
+      ],
+      "files": []
+    },
+    {
+      "id": "environment-worldbuilding-coherence",
+      "prompt": "Bikin prompt video 10 detik untuk stasiun riset pesisir yang kena angin laut. Mau kamera maju pelan dari gerbang ke pintu masuk, materialnya realistis, kabut laut bergerak, bangunannya jangan berubah bentuk.",
+      "expected_output": "A detailed environment prompt with functional world premise, foreground/midground/background, spatial anchors, material aging logic, wind/fog direction, lighting, camera path, and continuity locks.",
+      "assertions": [
+        "Defines spatial hierarchy and at least three fixed environment anchors.",
+        "Explains material behavior and weathering through plausible environmental causes.",
+        "Gives fog or wind one coherent direction and preserves weather continuity.",
+        "Defines a physically plausible camera path and final composition.",
+        "Protects building silhouette, openings, and site orientation."
+      ],
+      "files": []
+    },
+    {
+      "id": "architectural-camera-discipline",
+      "prompt": "Saya perlu video arsitektur 7 detik untuk facade gedung dengan sirip metal vertikal. Kamera slide ke samping untuk memperlihatkan kedalaman, jangan sampai jumlah jendela, jarak sirip, dan bentuk bangunan berubah. Tolong buat prompt produksi.",
+      "expected_output": "A camera-disciplined architectural prompt protecting facade geometry, repetition, verticals, materials, light, and lateral camera path.",
+      "assertions": [
+        "Defines facade grid, window rhythm, fin spacing, and massing as protected geometry.",
+        "Uses a lateral camera move parallel to the facade rather than mixing incompatible camera paths.",
+        "Specifies perspective discipline and material/light response.",
+        "Includes a clean start and end framing.",
+        "Identifies deterministic 3D fallback for exact architectural geometry."
+      ],
+      "files": []
+    },
+    {
+      "id": "procedural-particle-causality",
+      "prompt": "Buat prompt motion graphic partikel silver yang awalnya tersebar lalu tertarik ke satu titik di tengah dan membentuk bola energi. Jangan random dan jangan jadi ledakan. Kamera diam.",
+      "expected_output": "A procedural particle prompt with population hierarchy, attractor source, field direction, convergence order, material and glow control, static camera, final hold, and deterministic fallback.",
+      "assertions": [
+        "Defines the initial particle distribution and a central attractor.",
+        "Uses one dominant attraction field and describes convergence causality.",
+        "Keeps the camera locked and separates camera behavior from particle behavior.",
+        "Controls particle density, glow, and negative space to avoid an explosion or blob.",
+        "Provides a deterministic particle-system fallback for exact trajectories."
+      ],
+      "files": []
     }
   ]
 }
