@@ -53,7 +53,7 @@ function parseJson(relativePath) {
 console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
 
 // Required files and skill metadata
-for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json", "evals/runtime-result.example.json", "scripts/evaluate-golden-results.mjs", "evals/golden-observation.schema.json", "evals/golden-reviews.example.jsonl", "evals/golden-benchmark-protocol.md", "scripts/validate-release.mjs", "release/manifest.json", "release/checklist.md", "tests/golden-benchmark.test.mjs", "references/story-structure-and-visual-narrative.md", "references/shot-grammar-and-screen-direction.md", "references/lighting-and-material-response.md", "references/compositing-and-vfx-language.md", "references/prompt-production-workflow.md", "library/motion-brand-systems.md", "library/scientific-and-data-explainer.md", "references/creative-decision-matrix.md", "library/storyboard-patterns.md", "templates/storyboard-and-shot-plan.md", "templates/motion-design-system-brief.md"]) {
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json", "evals/runtime-result.example.json", "scripts/evaluate-golden-results.mjs", "evals/golden-observation.schema.json", "evals/golden-reviews.example.jsonl", "evals/golden-benchmark-protocol.md", "scripts/validate-release.mjs", "release/manifest.json", "release/checklist.md", "tests/golden-benchmark.test.mjs", "references/story-structure-and-visual-narrative.md", "references/shot-grammar-and-screen-direction.md", "references/lighting-and-material-response.md", "references/compositing-and-vfx-language.md", "references/prompt-production-workflow.md", "library/motion-brand-systems.md", "library/scientific-and-data-explainer.md", "references/creative-decision-matrix.md", "library/storyboard-patterns.md", "templates/storyboard-and-shot-plan.md", "templates/motion-design-system-brief.md", "references/advanced-motion-systems.md", "references/kinetic-typography-systems.md", "references/motion-style-taxonomy.md", "references/prompt-pattern-system.md", "patterns/README.md", "patterns/catalog.json", "patterns/catalog.schema.json"]) {
   if (exists(file)) pass(`Required file exists: ${file}`);
   else fail(`Missing required file: ${file}`);
 }
@@ -171,6 +171,31 @@ if (golden) {
   }
 }
 
+// Structured prompt pattern catalog: validate schema declaration and semantic completeness.
+const patternSchema = parseJson("patterns/catalog.schema.json");
+const patternCatalog = parseJson("patterns/catalog.json");
+if (patternSchema) {
+  if (patternSchema.$schema === "https://json-schema.org/draft/2020-12/schema" && patternSchema.properties?.skill_name?.const === "motionforge-prompts") pass("Prompt pattern schema declares JSON Schema 2020-12 and canonical skill");
+  else fail("Prompt pattern schema is missing its draft or canonical skill constraint");
+}
+if (patternCatalog) {
+  if (patternCatalog.skill_name === "motionforge-prompts" && Array.isArray(patternCatalog.patterns) && patternCatalog.patterns.length >= 8) pass(`Pattern catalog contains ${patternCatalog.patterns.length} reusable entries`);
+  else fail("Pattern catalog must target motionforge-prompts and contain at least eight patterns");
+  const patternIds = new Set();
+  const requiredPatternFields = ["id", "revision", "name", "intent", "use_when", "avoid_when", "inputs", "invariants", "sequence", "prompt_skeleton", "filled_example", "adaptation", "failure_modes", "review_checks", "fallback"];
+  for (const [index, pattern] of (patternCatalog.patterns ?? []).entries()) {
+    const missing = requiredPatternFields.filter(key => pattern?.[key] === undefined);
+    if (missing.length) fail(`Pattern #${index + 1} is missing fields: ${missing.join(", ")}`);
+    else pass(`Pattern ${pattern.id} has the complete pattern anatomy`);
+    if (!pattern?.id || patternIds.has(pattern.id)) fail(`Pattern #${index + 1} has a missing or duplicate ID`);
+    else patternIds.add(pattern.id);
+    if (!Array.isArray(pattern?.sequence) || pattern.sequence.length < 3) fail(`Pattern ${pattern?.id ?? index + 1} needs at least three temporal phases`);
+    if (typeof pattern?.prompt_skeleton !== "string" || pattern.prompt_skeleton.length < 80) fail(`Pattern ${pattern?.id ?? index + 1} has an underspecified prompt skeleton`);
+    if (typeof pattern?.filled_example !== "string" || pattern.filled_example.length < 80) fail(`Pattern ${pattern?.id ?? index + 1} needs a substantive filled example`);
+    if (!Array.isArray(pattern?.failure_modes) || pattern.failure_modes.length === 0 || pattern.failure_modes.some(item => !item?.symptom || !item?.cause || !item?.repair)) fail(`Pattern ${pattern?.id ?? index + 1} has incomplete failure diagnosis`);
+  }
+}
+ 
 // Validate local Markdown links. External URLs and fragment-only links are intentionally skipped.
 const markdownFiles = walk(ROOT).filter(file => file.endsWith(".md"));
 const linkPattern = /!?\[[^\]]*\]\(([^)]+)\)/g;
