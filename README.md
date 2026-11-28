@@ -39,6 +39,12 @@ motionforge-prompts/
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
+├── package.json
+├── .github/
+│   └── workflows/
+│       └── validate.yml
+├── scripts/
+│   └── validate-skill.mjs
 ├── references/
 │   ├── prompt-architecture.md
 │   ├── camera-motion.md
@@ -69,7 +75,10 @@ motionforge-prompts/
 │   ├── premium-product-reveal.md
 │   └── kinetic-title-sequence.md
 └── evals/
-    └── evals.json
+    ├── evals.json
+    ├── trigger-evals.json
+    ├── evaluation-protocol.md
+    └── validation.md
 ```
 
 ## Installation
