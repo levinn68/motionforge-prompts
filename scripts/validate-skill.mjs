@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+/**
+ * MOTIONFORGE PROMPTS repository validator.
+ * Zero external dependencies. Run with: npm run validate
+ */
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+const ROOT = process.cwd();
+const failures = [];
+const warnings = [];
+let checks = 0;
+
+function pass(message) {
+  checks += 1;
+  console.log(`✓ ${message}`);
+}
+function fail(message) {
+  checks += 1;
+  failures.push(message);
+  console.error(`✗ ${message}`);
+}
+function warn(message) {
+  warnings.push(message);
+  console.warn(`! ${message}`);
+}
+function exists(relativePath) {
+  return fs.existsSync(path.join(ROOT, relativePath));
+}
+function read(relativePath) {
+  return fs.readFileSync(path.join(ROOT, relativePath), "utf8");
+}
+function walk(dir, output = []) {
+  if (!fs.existsSync(dir)) return output;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if ([".git", "node_modules"].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, output);
+    else output.push(path.relative(ROOT, full).split(path.sep).join("/"));
+  }
+  return output;
+}
+function parseJson(relativePath) {
+  try {
+    return JSON.parse(read(relativePath));
+  } catch (error) {
+    fail(`${relativePath} is not valid JSON: ${error.message}`);
+    return null;
+  }
+}
+
+console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
+
+// Required files and skill metadata
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json"]) {
+  if (exists(file)) pass(`Required file exists: ${file}`);
+  else fail(`Missing required file: ${file}`);
+}
+
+if (exists("SKILL.md")) {
+  const skill = read("SKILL.md");
+  const frontmatter = skill.match(/^---\s*\n([\s\S]*?)\n---\s*(?:\n|$)/);
+  if (!frontmatter) {
+    fail("SKILL.md has no valid YAML frontmatter block");
+  } else {
+    const fm = frontmatter[1];
+    const name = fm.match(/^name:\s*["']?([^"'\n]+)["']?\s*$/m)?.[1]?.trim();
+    const description = fm.match(/^description:\s*(?:"([\s\S]*?)"|'([\s\S]*?)'|(.+))$/m);
+    const descriptionText = (description?.[1] ?? description?.[2] ?? description?.[3] ?? "").trim();
+    if (name === "motionforge-prompts") pass("Skill name matches canonical identifier");
+    else fail(`Unexpected skill name: ${name ?? "(missing)"}`);
+    if (descriptionText.length > 0 && descriptionText.length <= 1024) pass(`Skill description length is valid (${descriptionText.length}/1024)`);
+    else fail(`Skill description length is invalid (${descriptionText.length} characters)`);
+    if (skill.split("\n").length < 500) pass("SKILL.md stays below the 500-line progressive-disclosure guideline");
+    else warn("SKILL.md exceeds 500 lines; consider moving detail into references");
+  }
+}
+
+// JSON behavior evaluations
+const behavior = parseJson("evals/evals.json");
+if (behavior) {
+  if (behavior.skill_name === "motionforge-prompts") pass("Behavior eval suite targets motionforge-prompts");
+  else fail("Behavior eval suite has the wrong skill_name");
+  if (Array.isArray(behavior.evals) && behavior.evals.length >= 9) pass(`Behavior eval suite contains ${behavior.evals.length} cases`);
+  else fail("Behavior eval suite must contain at least 9 cases");
+  const ids = new Set();
+  for (const [index, item] of (behavior.evals ?? []).entries()) {
+    if (!item || typeof item.id !== "string" || !item.id.trim()) fail(`Behavior eval #${index + 1} has no string id`);
+    else if (ids.has(item.id)) fail(`Duplicate behavior eval id: ${item.id}`);
+    else ids.add(item.id);
+    if (typeof item.prompt !== "string" || !item.prompt.trim()) fail(`Behavior eval #${index + 1} has no prompt`);
+    if (typeof item.expected_output !== "string" || !item.expected_output.trim()) fail(`Behavior eval #${index + 1} has no expected_output`);
+    if (!Array.isArray(item.files)) fail(`Behavior eval #${index + 1} files must be an array`);
+    if (!Array.isArray(item.assertions) || item.assertions.length === 0) fail(`Behavior eval #${index + 1} needs at least one assertion`);
+  }
+  if (Array.isArray(behavior.evals) && behavior.evals.every(item => item?.id && item?.prompt && item?.expected_output && Array.isArray(item.files) && Array.isArray(item.assertions) && item.assertions.length)) {
+    pass("All behavior eval cases have required fields and assertions");
+  }
+}
+
+// Trigger evaluation matrix
+const triggers = parseJson("evals/trigger-evals.json");
+if (triggers) {
+  if (triggers.skill_name === "motionforge-prompts") pass("Trigger eval suite targets motionforge-prompts");
+  else fail("Trigger eval suite has the wrong skill_name");
+  const groups = ["positive_direct", "positive_implicit", "negative_adjacent"];
+  const expected = { positive_direct: 3, positive_implicit: 2, negative_adjacent: 2 };
+  for (const group of groups) {
+    const cases = triggers[group];
+    if (!Array.isArray(cases) || cases.length !== expected[group]) {
+      fail(`Trigger group ${group} must contain exactly ${expected[group]} cases`);
+      continue;
+    }
+    const expectedValue = group !== "negative_adjacent";
+    if (cases.every(item => item?.should_trigger === expectedValue && typeof item.query === "string" && item.query.trim() && typeof item.id === "string" && item.id.trim())) {
+      pass(`Trigger group ${group}: ${cases.length} valid cases`);
+    } else {
+      fail(`Trigger group ${group} contains invalid ids, queries, or should_trigger values`);
+    }
+  }
+}
+
+// Validate local Markdown links. External URLs and fragment-only links are intentionally skipped.
+const markdownFiles = walk(ROOT).filter(file => file.endsWith(".md"));
+const linkPattern = /!?\[[^\]]*\]\(([^)]+)\)/g;
+let brokenLinks = 0;
+for (const sourceFile of markdownFiles) {
+  const content = read(sourceFile);
+  for (const match of content.matchAll(linkPattern)) {
+    let target = match[1].trim();
+    target = target.replace(/^<|>$/g, "").split(/\s+["']/)[0];
+    if (!target || target.startsWith("#") || /^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("//")) continue;
+    target = decodeURIComponent(target.split("#")[0].split("?")[0]);
+    if (!target) continue;
+    const resolved = path.normalize(path.join(ROOT, path.dirname(sourceFile), target));
+    if (!resolved.startsWith(ROOT + path.sep) && resolved !== ROOT) {
+      brokenLinks += 1;
+      fail(`Link escapes repository in ${sourceFile}: ${match[1]}`);
+    } else if (!fs.existsSync(resolved)) {
+      brokenLinks += 1;
+      fail(`Broken local link in ${sourceFile}: ${match[1]}`);
+    }
+  }
+}
+if (brokenLinks === 0) pass(`All local Markdown links resolve (${markdownFiles.length} Markdown files scanned)`);
+
+// Check for empty or obvious placeholder-only documents.
+const emptyFiles = walk(ROOT).filter(file => file.endsWith(".md") && fs.statSync(path.join(ROOT, file)).size === 0);
+if (emptyFiles.length === 0) pass("No empty Markdown files");
+else for (const file of emptyFiles) fail(`Empty Markdown file: ${file}`);
+
+const placeholderPattern = /^\s*(?:TODO|TBD|PLACEHOLDER|INSERT CONTENT HERE)\s*$/im;
+const placeholderFiles = markdownFiles.filter(file => placeholderPattern.test(read(file)));
+if (placeholderFiles.length === 0) pass("No placeholder-only lines found in Markdown documents");
+else for (const file of placeholderFiles) fail(`Placeholder-only line found in ${file}`);
+
+// README's tree should not advertise paths that do not exist.
+if (exists("README.md")) {
+  const readme = read("README.md");
+  const treeBlocks = [...readme.matchAll(/```text\s*\n([\s\S]*?)\n```/g)];
+  const advertised = new Set();
+  for (const block of treeBlocks) {
+    for (const line of block[1].split("\n")) {
+      const candidate = line.trim().replace(/^[├└│─\s]+/, "").replace(/\/$/, "");
+      if (candidate && /\.[a-z0-9]+$/i.test(candidate)) advertised.add(candidate);
+    }
+  }
+  const missing = [...advertised].filter(file => !exists(file));
+  if (missing.length === 0) pass(`README repository tree has no missing advertised files (${advertised.size} file paths checked)`);
+  else for (const file of missing) fail(`README advertises a missing file: ${file}`);
+}
+
+console.log("\n----------------------------------------");
+console.log(`Checks: ${checks} · Failures: ${failures.length} · Warnings: ${warnings.length}`);
+if (failures.length) {
+  console.error("\nValidation failed. Fix the issues above before merging.\n");
+  process.exitCode = 1;
+} else {
+  console.log("\nValidation passed. Repository structure and evaluation data are consistent.\n");
+}
