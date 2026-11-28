@@ -101,7 +101,7 @@ Do not pool configurations to claim universal compatibility. The report includes
 
 ## 8. Validate runtime compatibility records
 
-The runtime result schema is [runtime-result.schema.json](runtime-result.schema.json). Validate a record with:
+The runtime result schema is [runtime-result.schema.json](runtime-result.schema.json). Start from the explicitly untested [runtime result template](runtime-result.example.json), replace its metadata and stage values with observed evidence, and validate the record with:
 
 ~~~bash
 npm run validate:runtime -- path/to/runtime-result.json
