@@ -53,7 +53,7 @@ function parseJson(relativePath) {
 console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
 
 // Required files and skill metadata
-for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json", "evals/runtime-result.example.json"]) {
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json", "evals/runtime-result.example.json", "scripts/evaluate-golden-results.mjs", "evals/golden-observation.schema.json", "evals/golden-reviews.example.jsonl", "evals/golden-benchmark-protocol.md", "scripts/validate-release.mjs", "release/manifest.json", "release/checklist.md", "tests/golden-benchmark.test.mjs"]) {
   if (exists(file)) pass(`Required file exists: ${file}`);
   else fail(`Missing required file: ${file}`);
 }
@@ -116,7 +116,7 @@ for (const file of ["scripts/evaluate-trigger-results.mjs", "scripts/validate-ru
   else fail(`Missing runtime harness artifact: ${file}`);
 }
 const packageJson = parseJson("package.json");
-if (packageJson?.scripts?.test === "node --test tests/*.test.mjs" && packageJson?.scripts?.["evaluate:triggers"] && packageJson?.scripts?.["validate:runtime"]) pass("Package exposes runtime harness, tests, and validation commands");
+if (packageJson?.scripts?.test === "node --test tests/*.test.mjs" && packageJson?.scripts?.["evaluate:triggers"] && packageJson?.scripts?.["validate:runtime"] && packageJson?.scripts?.["evaluate:golden"] && packageJson?.scripts?.["release:manifest"]) pass("Package exposes runtime harness, tests, and validation commands");
 else fail("package.json is missing one or more runtime harness commands");
 
 // Trigger evaluation matrix
