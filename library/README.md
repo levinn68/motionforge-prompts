@@ -35,7 +35,7 @@ These files are designed as substantial domain references. Read the handbook tha
 - **Cinematic**: use for shot scale, camera movement, lens behavior, spatial continuity, and environmental storytelling.
 - **Kinetic typography**: use for exact text, title sequences, typographic hierarchy, and motion timing.
 - **Logo animation**: use when brand geometry must remain faithful.
-- **Infographic**: use for data, charts, timelines, maps, systems, and educational content.
+- **Product motion**: use for feature-led product cinematography, materials, exploded views, and product-in-use sequences.\n- **Infographic**: use for data, charts, timelines, maps, systems, and educational content.
 - **Transitions and VFX**: use for visual state changes, compositing ideas, particles, and effects.
 
 Do not treat a prompt pattern as a finished answer without adapting it to the user's subject, model, aspect ratio, duration, reference assets, and fidelity requirements.
