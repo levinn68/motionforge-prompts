@@ -1424,7 +1424,7 @@
       "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
     },
     {
-      "id": "vehicle-controlled-passby",
+      "id": "vehicle.controlled-passby",
       "revision": "1.0.0",
       "name": "Controlled Vehicle Pass-By",
       "intent": "Communicate vehicle silhouette and speed through a fixed camera as one vehicle crosses the frame.",
@@ -1692,7 +1692,7 @@
       "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
     },
     {
-      "id": "ui-hud-overlay",
+      "id": "ui.hud-overlay",
       "revision": "1.0.0",
       "name": "Tracked HUD Overlay",
       "intent": "Place restrained interface graphics over footage while maintaining tracking, occlusion, and the original composition.",
