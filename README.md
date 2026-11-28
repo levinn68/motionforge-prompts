@@ -157,9 +157,9 @@ File count is not a quality metric. A new file is justified only when it owns a 
 
 The 13-case behavioral evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, sound direction, multi-shot continuity, implementation boundaries, missing data, prompt compression, and logo fidelity. A 8-6-10 trigger matrix covers direct positive, implicit positive, and adjacent negative prompts. The runtime compatibility protocol and blind benchmark procedure define how to gather host-specific and comparative evidence. These are test procedures and datasets, not proof of runtime compatibility or guaranteed generation quality.
 
-## Automated repository validation
+## Golden output library\n\nThe `golden/` directory contains complete reference deliverables for premium product reveals, constrained image-to-video animation, and exact-copy kinetic typography. Each case includes the original brief, interpretation, full copy-ready output, temporal or motion specification, continuity constraints, production caveats, acceptance assertions, a human-review rubric, common failure patterns, and a rationale. The machine-readable `golden-cases.json` index is checked by the repository validator. These exemplars calibrate review; they are not claims of model reproducibility.\n\n## Automated repository validation
 
-A dependency-free Node.js validator checks skill metadata, evaluation JSON, trigger-matrix coverage, local Markdown links, placeholder-only lines, and the README file tree.
+A dependency-free Node.js validator checks skill metadata, evaluation JSON, trigger-matrix coverage, local Markdown links, placeholder-only lines, the README file tree, and golden-library index integrity plus required case sections.
 
 Run it locally with:
 
