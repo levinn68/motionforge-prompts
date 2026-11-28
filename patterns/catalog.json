@@ -1558,7 +1558,7 @@
       "fallback": "Use a controlled rig, frame-by-frame animation, compositing, CAD/3D asset, or vector UI layer whenever exact movement, geometry, data, or timing is required."
     },
     {
-      "id": "nature-wildlife-action",
+      "id": "nature.wildlife-action",
       "revision": "1.0.0",
       "name": "Wildlife Action Sequence",
       "intent": "Direct one species-aware animal action with a clear preparation, movement, contact, and recovery.",
