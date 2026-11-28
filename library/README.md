@@ -20,6 +20,11 @@ The library is organized by creative discipline. Each handbook is intended to te
 | Environment and worldbuilding | [environment-worldbuilding.md](environment-worldbuilding.md) | Spatial hierarchy, functional worldbuilding, material history, weather, atmosphere, and location continuity |
 | Architecture and spatial motion | [architecture-spatial.md](architecture-spatial.md) | Building massing, facade grids, architectural camera paths, perspective, and material studies |
 | Particles and dynamics | [particles-dynamics.md](particles-dynamics.md) | Particle fields, swarms, trails, fluid-like ribbons, convergence, loops, and procedural causality |
+| Mechanical and industrial motion | [mechanical-industrial-motion.md](mechanical-industrial-motion.md) | Mechanisms, actuation, load paths, robotic cells, contact, and industrial camera grammar |
+| Automotive and vehicle cinematography | [automotive-vehicle-cinematography.md](automotive-vehicle-cinematography.md) | Vehicle identity, tire contact, tracking rigs, reflections, road continuity, and driving behavior |
+| Nature and wildlife motion | [nature-wildlife-motion.md](nature-wildlife-motion.md) | Landscape anchors, wind response, water flow, wildlife behavior, seasons, and environmental continuity |
+| UI, interface, and HUD motion | [ui-interface-and-hud-motion.md](ui-interface-and-hud-motion.md) | Interface hierarchy, state transitions, exact copy, holographic panels, overlays, and accessibility |
+| Handcrafted and stop-motion | [handcrafted-stopmotion-motion.md](handcrafted-stopmotion-motion.md) | Clay, paper, felt, miniatures, pose cadence, tactile materials, and set continuity |
 
 ## Reference index
 
@@ -61,7 +66,7 @@ The library is organized by creative discipline. Each handbook is intended to te
 - [Advanced kinetic typography](../references/kinetic-typography-systems.md): reading contract, phrase choreography, exact glyph fidelity, and multilingual layout.
 - [Motion style taxonomy](../references/motion-style-taxonomy.md): art direction through representation, geometry, surface, lighting, palette, composition, and motion.
 - [Prompt pattern system](../references/prompt-pattern-system.md): pattern anatomy, selection, quality tiers, versioning, and review.
-- [Structured pattern catalog](../patterns/README.md): eighteen reusable patterns with filled examples and failure diagnosis.
+- [Structured pattern catalog](../patterns/README.md): twenty-eight reusable patterns with filled examples and failure diagnosis.
 
 ## How to select a handbook
 
