@@ -53,7 +53,7 @@ function parseJson(relativePath) {
 console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
 
 // Required files and skill metadata
-for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json"]) {
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json"]) {
   if (exists(file)) pass(`Required file exists: ${file}`);
   else fail(`Missing required file: ${file}`);
 }
@@ -82,8 +82,8 @@ const behavior = parseJson("evals/evals.json");
 if (behavior) {
   if (behavior.skill_name === "motionforge-prompts") pass("Behavior eval suite targets motionforge-prompts");
   else fail("Behavior eval suite has the wrong skill_name");
-  if (Array.isArray(behavior.evals) && behavior.evals.length >= 9) pass(`Behavior eval suite contains ${behavior.evals.length} cases`);
-  else fail("Behavior eval suite must contain at least 9 cases");
+  if (Array.isArray(behavior.evals) && behavior.evals.length >= 13) pass(`Behavior eval suite contains ${behavior.evals.length} cases`);
+  else fail("Behavior eval suite must contain at least 13 cases");
   const ids = new Set();
   for (const [index, item] of (behavior.evals ?? []).entries()) {
     if (!item || typeof item.id !== "string" || !item.id.trim()) fail(`Behavior eval #${index + 1} has no string id`);
@@ -97,6 +97,17 @@ if (behavior) {
   if (Array.isArray(behavior.evals) && behavior.evals.every(item => item?.id && item?.prompt && item?.expected_output && Array.isArray(item.files) && Array.isArray(item.assertions) && item.assertions.length)) {
     pass("All behavior eval cases have required fields and assertions");
   }
+}
+
+// Runtime result schema
+const runtimeSchema = parseJson("evals/runtime-result.schema.json");
+if (runtimeSchema) {
+  if (runtimeSchema.$schema === "https://json-schema.org/draft/2020-12/schema") pass("Runtime result schema declares JSON Schema 2020-12");
+  else fail("Runtime result schema has an unexpected or missing draft identifier");
+  if (runtimeSchema.properties?.skill?.const === "motionforge-prompts") pass("Runtime result schema targets the canonical skill");
+  else fail("Runtime result schema does not constrain the canonical skill name");
+  if (Array.isArray(runtimeSchema.required) && ["skill", "repository", "commit", "host", "tested_at", "stages", "score", "overall_status"].every(key => runtimeSchema.required.includes(key))) pass("Runtime result schema requires core evidence fields");
+  else fail("Runtime result schema is missing required evidence fields");
 }
 
 // Trigger evaluation matrix
