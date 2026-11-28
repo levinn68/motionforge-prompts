@@ -154,3 +154,75 @@ If the logo has a transparent background, preserve transparency where the output
 - Is a deterministic asset workflow required?
 
 A logo reveal is finished when the brand is unmistakable, not when the effect count reaches an impressive number.
+
+## 14. Responsive logo animation systems
+
+A logo may appear in several aspect ratios and placements. A wide end card, vertical social clip, square avatar, and small corner bug do not share the same composition. Do not simply scale one animation until it fits.
+
+Define a responsive motion system:
+- Primary logo lockup for wide formats.
+- Stacked or compact lockup for vertical formats when an approved version exists.
+- Safe margins and clear space.
+- Minimum readable size.
+- Whether the symbol and wordmark animate together or in sequence.
+- Which elements may be omitted only when an approved alternate mark exists.
+
+Never invent a compact logo variant. If no alternate lockup is supplied, preserve the original logo and adapt the surrounding composition.
+
+## 15. Motion timing and brand personality
+
+A brand reveal has a rhythm. The duration, acceleration, and final hold contribute to the brand's character.
+
+A precision-oriented identity may use measured movement and exact alignment. A playful identity may use a soft overshoot. A luxury identity may use a slow reveal and restrained lighting. These are creative directions, not fixed rules.
+
+Choose the timing based on the mark's complexity. A detailed emblem may need a slower reveal than a simple geometric symbol. A wordmark requires enough time to become readable. Avoid making the animation so fast that the logo is only visible for a fraction of a second.
+
+## 16. Export and delivery variants
+
+When the user requests a logo animation package, clarify or state the intended outputs:
+- Transparent-background animation when supported by the renderer.
+- Solid-background end card.
+- Wide and vertical compositions.
+- A static final frame.
+- A clean loop if the mark is intended for repeated use.
+- A version with and without sound.
+
+Do not claim transparency or alpha-channel support from a generative video model without verifying the output format. A generated background can be removed or composited later, but that is a separate production step.
+
+## 17. Looping logo animations
+
+A loop should return to a visually compatible start state. If the animation begins with the logo assembled and then disassembles, the end must restore the same geometry, scale, and position before the loop repeats.
+
+For a continuous logo loop, consider a light pulse, subtle rotation of a separate accent element, or a restrained movement around the mark. Do not continuously distort the logo itself unless that behavior is part of the approved identity.
+
+## 18. Brand system consistency
+
+A logo animation should align with the wider brand system:
+- Approved color palette.
+- Typography and wordmark rules.
+- Shape language.
+- Motion principles.
+- Sound identity.
+- Clear-space and placement rules.
+- Tone of visual effects.
+
+If a brand guide is supplied, treat it as authoritative. If no guide exists, make assumptions explicit and avoid inventing official brand rules.
+
+## 19. Final brand review
+
+Review the logo at actual output size, not only in a large preview. Check small internal gaps, thin strokes, wordmark spacing, edge aliasing, contrast, and clear space. Inspect the animation at full speed and frame by frame.
+
+A mark can look correct in the final still but distort during the reveal. Compare the source asset with the final frame and several intermediate frames. If the geometry changes, use a deterministic vector or compositing workflow.
+
+## 20. Delivery acceptance checklist
+
+- The exact approved logo asset was used.
+- Symbol and wordmark relationships remain unchanged.
+- Approved colors and clear space are respected.
+- Animation style fits the brand's motion character.
+- The final mark is readable at delivery size.
+- No generated text or extra symbol has been introduced.
+- All requested aspect-ratio variants are composed intentionally.
+- Transparency and audio claims are verified.
+- The final hold is long enough for recognition.
+- The output has been checked at full speed and frame by frame.
