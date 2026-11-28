@@ -130,17 +130,29 @@ For multi-shot projects, include a shot table or numbered shot prompts with cont
 
 ## Reference loading
 
-Load only the references needed for the task:
+Load only the references needed for the task, but read the relevant handbook in full for substantial work. These are deep working references, not short summaries.
+
 - Prompt structure and sequencing: `references/prompt-architecture.md`
 - Camera and temporal movement: `references/camera-motion.md`
 - Art direction, lighting, materials, and composition: `references/visual-design.md`
 - Provider/model translation: `references/model-adaptation.md`
-- Review and prompt debugging: `references/quality-control.md`
-- Reusable 2D, 3D, typography, and VFX patterns: corresponding files in `library/`
+- Review and prompt debugging: `references/quality-control.md` and `references/prompt-debugging-casebook.md`
+- Image-to-video identity and continuity: `references/image-to-video-continuity.md`
+- Abstract and procedural visual systems: `references/abstract-motion-systems.md`
+- 2D motion systems: `library/2d-motion.md`
+- 3D motion systems: `library/3d-motion.md`
+- Cinematic shot design: `library/cinematic.md`
+- Kinetic typography: `library/kinetic-typography.md`
+- Logo animation and brand fidelity: `library/logo-animation.md`
+- Product cinematography: `library/product-motion.md`
+- Infographics and explainers: `library/infographic.md`
+- Transitions and VFX: `library/transitions-vfx.md`
+
+For a production-ready deliverable, do not skim a relevant handbook and return a thin prompt. Extract its applicable principles and provide concrete creative decisions, temporal beats, camera behavior, continuity rules, and finishing requirements.
 
 ## Collaboration with other skills
 
-- **FRAMECRAFT:** hand off the approved visual direction when the user needs executable animation code, procedural graphics, or a rendered composition.
+- **MotionForge Engine (companion project):** hand off the approved visual direction when the user needs executable animation code, procedural graphics, shaders, or a rendered composition. Do not imply that the companion skill is installed or available unless it has been created and verified.
 - **AI video generation tools:** use only when the user explicitly wants generation and an authorized generation tool is available.
 - **Research tools:** use to verify current model capabilities, not to outsource creative judgment.
 
