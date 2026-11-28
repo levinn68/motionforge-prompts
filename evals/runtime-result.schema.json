@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/levinn68/motionforge-prompts/blob/main/evals/runtime-result.schema.json",
+  "title": "MOTIONFORGE Runtime Compatibility Result",
+  "type": "object",
+  "required": [
+    "skill",
+    "repository",
+    "commit",
+    "host",
+    "tested_at",
+    "stages",
+    "score",
+    "overall_status"
+  ],
+  "properties": {
+    "skill": {
+      "const": "motionforge-prompts"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "host": {
+      "type": "string",
+      "minLength": 1
+    },
+    "host_version": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "os": {
+      "type": "string"
+    },
+    "tested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "installation_method": {
+      "type": "string"
+    },
+    "stages": {
+      "type": "object",
+      "required": [
+        "package_inspection",
+        "installation",
+        "discovery",
+        "loading",
+        "positive_behavior",
+        "negative_behavior"
+      ],
+      "additionalProperties": {
+        "enum": [
+          "not_tested",
+          "passed",
+          "partial",
+          "blocked",
+          "failed",
+          "indirectly_evidenced"
+        ]
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "achieved",
+        "maximum"
+      ],
+      "properties": {
+        "achieved": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "maximum": {
+          "const": 12
+        }
+      },
+      "additionalProperties": false
+    },
+    "positive_case_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "negative_case_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overall_status": {
+      "enum": [
+        "not_tested",
+        "verified_for_tested_configuration",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
