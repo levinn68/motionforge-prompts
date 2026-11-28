@@ -34,6 +34,16 @@ The library is organized by creative discipline. Each handbook is intended to te
 | [Prompt library schema](../references/prompt-library-schema.md) | Author and maintain reusable library entries |
 | [Runtime portability](../references/agent-runtime-portability.md) | Package, install, and verify skills across agent hosts |
 
+## Additional production references
+
+| Reference | File | Use it for |
+|---|---|---|
+| Story structure | [story-structure-and-visual-narrative.md](../references/story-structure-and-visual-narrative.md) | Narrative engines, beat design, reveal, pacing and payoff |
+| Shot grammar | [shot-grammar-and-screen-direction.md](../references/shot-grammar-and-screen-direction.md) | Framing, angles, screen direction, camera paths and match cuts |
+| Lighting and materials | [lighting-and-material-response.md](../references/lighting-and-material-response.md) | Light roles, reflection control, material response and continuity |
+| Compositing and VFX | [compositing-and-vfx-language.md](../references/compositing-and-vfx-language.md) | Effects behavior, depth order, particles, glow and distortion |
+| Production workflow | [prompt-production-workflow.md](../references/prompt-production-workflow.md) | Brief intake through prompt delivery and production handoff |
+
 ## How to select a handbook
 
 1. Identify the dominant problem, not just the visual style.
