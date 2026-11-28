@@ -134,7 +134,7 @@ The repository is built around substantial domain references. The core handbooks
 
 - **Motion disciplines:** 2D, 3D, cinematic, infographic, kinetic typography, logo animation, product cinematography, transitions and VFX.
 - **Production foundations:** prompt architecture, camera movement, visual design, motion physics and timing, sound design.
-- **Reliability:** image-to-video continuity, abstract motion systems, prompt debugging, quality control.
+- **Reliability:** image-to-video continuity, abstract motion systems, prompt debugging, quality control, and a behavioral evaluation protocol.
 - **Portability and maintenance:** model adaptation, agent runtime portability, prompt-library schema and editorial standards.
 
 The detailed references explain not only what to prompt, but why a technique works, how to choose it, when not to use it, what can fail, how to revise it, and how to assess the result.
