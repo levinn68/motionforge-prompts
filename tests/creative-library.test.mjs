@@ -8,6 +8,10 @@ const references=[
  "references/lighting-and-material-response.md",
  "references/compositing-and-vfx-language.md",
  "references/prompt-production-workflow.md",
+ "references/advanced-motion-systems.md",
+ "references/kinetic-typography-systems.md",
+ "references/motion-style-taxonomy.md",
+ "references/prompt-pattern-system.md",
  "library/motion-brand-systems.md",
  "library/scientific-and-data-explainer.md"
 ];
@@ -26,4 +30,25 @@ test("skill entrypoint links all expanded handbooks",()=>{
 test("library index exposes the new domain disciplines",()=>{
  const body=fs.readFileSync("library/README.md","utf8");
  for(const name of ["motion-brand-systems.md","scientific-and-data-explainer.md","story-structure-and-visual-narrative.md","shot-grammar-and-screen-direction.md","lighting-and-material-response.md","compositing-and-vfx-language.md","prompt-production-workflow.md"]) assert.ok(body.includes(name),name+" missing from index");
+});
+
+test("structured prompt pattern catalog has complete reusable entries",()=>{
+ const catalog=JSON.parse(fs.readFileSync("patterns/catalog.json","utf8"));
+ const schema=JSON.parse(fs.readFileSync("patterns/catalog.schema.json","utf8"));
+ assert.equal(catalog.skill_name,"motionforge-prompts");
+ assert.equal(schema.$schema,"https://json-schema.org/draft/2020-12/schema");
+ assert.ok(catalog.patterns.length>=8);
+ const ids=new Set();
+ for(const pattern of catalog.patterns){
+  assert.ok(!ids.has(pattern.id),"duplicate pattern id "+pattern.id); ids.add(pattern.id);
+  for(const field of ["revision","name","intent","use_when","avoid_when","inputs","invariants","sequence","prompt_skeleton","filled_example","adaptation","failure_modes","review_checks","fallback"]) assert.ok(pattern[field]!==undefined,pattern.id+" missing "+field);
+  assert.ok(pattern.sequence.length>=3,pattern.id+" needs temporal phases");
+  assert.ok(pattern.prompt_skeleton.length>=80,pattern.id+" skeleton too short");
+  assert.ok(pattern.filled_example.length>=80,pattern.id+" example too short");
+  assert.ok(pattern.failure_modes.every(x=>x.symptom&&x.cause&&x.repair),pattern.id+" failure mode incomplete");
+ }
+});
+test("advanced motion handbooks are discoverable from the skill entrypoint",()=>{
+ const skill=fs.readFileSync("SKILL.md","utf8");
+ for(const file of ["references/advanced-motion-systems.md","references/kinetic-typography-systems.md","references/motion-style-taxonomy.md","references/prompt-pattern-system.md","patterns/catalog.json"]) assert.ok(skill.includes(file),file+" not linked");
 });
