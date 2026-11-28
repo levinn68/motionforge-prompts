@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate skill structure and evals
+    name: Validate skill structure, evaluations, and release integrity
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,5 +27,9 @@ jobs:
         run: npm run evaluate:triggers -- --input evals/trigger-observations.example.jsonl --output /tmp/motionforge-trigger-report --format both
       - name: Validate untested runtime result template
         run: npm run validate:runtime -- evals/runtime-result.example.json
-      - name: Run deterministic validation
+      - name: Exercise golden review evaluator with synthetic fixture
+        run: npm run evaluate:golden -- --input evals/golden-reviews.example.jsonl --output /tmp/motionforge-golden-report --format both
+      - name: Generate and verify release checksum manifest
+        run: npm run release:manifest -- --write && npm run release:manifest -- --check
+      - name: Run deterministic repository validation
         run: npm run validate
