@@ -23,5 +23,9 @@ jobs:
           node-version: 24
       - name: Run unit tests
         run: npm test
-      - name: Exercise trigger evaluator with synthetic fixture\n        run: npm run evaluate:triggers -- --input evals/trigger-observations.example.jsonl --output /tmp/motionforge-trigger-report --format both\n      - name: Validate untested runtime result template\n        run: npm run validate:runtime -- evals/runtime-result.example.json\n      - name: Run deterministic validation
+      - name: Exercise trigger evaluator with synthetic fixture
+        run: npm run evaluate:triggers -- --input evals/trigger-observations.example.jsonl --output /tmp/motionforge-trigger-report --format both
+      - name: Validate untested runtime result template
+        run: npm run validate:runtime -- evals/runtime-result.example.json
+      - name: Run deterministic validation
         run: npm run validate
