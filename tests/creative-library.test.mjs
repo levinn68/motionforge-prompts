@@ -72,7 +72,7 @@ test("new domain worked examples are complete and discoverable",()=>{
  for(const file of examples){
   assert.ok(fs.existsSync(file),file+" missing");
   const body=fs.readFileSync(file,"utf8");
-  assert.ok(body.split("\\n").length>=70,file+" is too short for a worked example");
+  assert.ok(body.split("\n").length>=70,file+" is too short for a worked example");
   assert.ok((body.match(/^## /gm)||[]).length>=7,file+" needs substantial sections");
   assert.ok(index.includes(file.split("/").at(-1)),file+" is not indexed");
  }
