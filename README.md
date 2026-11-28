@@ -72,8 +72,11 @@ motionforge-prompts/
 │   ├── creative-brief.md
 │   └── prompt-delivery.md
 ├── examples/
+│   ├── README.md
 │   ├── premium-product-reveal.md
-│   └── kinetic-title-sequence.md
+│   ├── kinetic-title-sequence.md
+│   ├── image-to-video-preservation.md
+│   └── factual-infographic.md
 └── evals/
     ├── evals.json
     ├── trigger-evals.json
