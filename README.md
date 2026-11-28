@@ -62,6 +62,7 @@ motionforge-prompts/
     ├── trigger-report.schema.json
     ├── trigger-observations.example.jsonl
     ├── runtime-result.schema.json
+    ├── runtime-result.example.json
     ├── runtime-compatibility-matrix.md
     ├── runtime-harness.md
     ├── blind-benchmark-protocol.md
@@ -154,6 +155,7 @@ Run it locally with:
 
 ```bash
 npm test
+npm run evaluate:triggers -- --input evals/my-observations.jsonl --output reports/trigger-report --format both
 npm run validate
 ```
 
