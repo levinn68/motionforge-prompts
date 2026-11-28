@@ -138,7 +138,8 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Provider/model translation: `references/model-adaptation.md` and `references/agent-runtime-portability.md`
 - Review and prompt debugging: `references/quality-control.md` and `references/prompt-debugging-casebook.md`
 - Skill behavior evaluation and regression tests: `evals/evaluation-protocol.md`
-- Host installation, discovery, and loading verification: `evals/runtime-compatibility-matrix.md`\n- Recording trigger observations and analyzing host decisions: `evals/runtime-harness.md`
+- Host installation, discovery, and loading verification: `evals/runtime-compatibility-matrix.md`
+- Recording trigger observations and analyzing host decisions: `evals/runtime-harness.md`
 - Blind comparison of skill revisions: `evals/blind-benchmark-protocol.md`
 - Golden output exemplars and review criteria: `golden/README.md` and `golden/golden-cases.json`
 - Image-to-video identity and continuity: `references/image-to-video-continuity.md`
