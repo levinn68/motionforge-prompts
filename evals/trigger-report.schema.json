@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/levinn68/motionforge-prompts/blob/main/evals/trigger-report.schema.json",
+  "title":"MOTIONFORGE Trigger Evaluation Report",
+  "type":"object",
+  "required":["report_version","skill","generated_at","evaluation_mode","coverage","overall","groups","host_configurations","interpretation"],
+  "properties":{
+    "report_version":{"const":"1.0.0"},
+    "skill":{"const":"motionforge-prompts"},
+    "generated_at":{"type":"string","format":"date-time"},
+    "evaluation_mode":{"const":"offline_analysis_of_user_supplied_observations"},
+    "coverage":{"type":"object","required":["expected_cases","observed_cases","missing_case_ids","percent","complete"],"properties":{
+      "expected_cases":{"type":"integer","minimum":1},
+      "observed_cases":{"type":"integer","minimum":0},
+      "missing_case_ids":{"type":"array","items":{"type":"string"}},
+      "percent":{"type":"number","minimum":0,"maximum":100},
+      "complete":{"type":"boolean"}
+    },"additionalProperties":false},
+    "overall":{"type":"object"},
+    "groups":{"type":"object"},
+    "host_configurations":{"type":"object"},
+    "interpretation":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":true
+}
