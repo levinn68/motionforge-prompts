@@ -13,7 +13,7 @@ const references=[
  "references/motion-style-taxonomy.md",
  "references/prompt-pattern-system.md",
  "library/motion-brand-systems.md",
- "library/scientific-and-data-explainer.md"
+ "library/scientific-and-data-explainer.md",\n "library/character-performance.md",\n "library/environment-worldbuilding.md",\n "library/architecture-spatial.md",\n "library/particles-dynamics.md"
 ];
 test("all expanded creative handbooks exist and contain substantive sections",()=>{
  for(const file of references){
@@ -29,7 +29,7 @@ test("skill entrypoint links all expanded handbooks",()=>{
 });
 test("library index exposes the new domain disciplines",()=>{
  const body=fs.readFileSync("library/README.md","utf8");
- for(const name of ["motion-brand-systems.md","scientific-and-data-explainer.md","story-structure-and-visual-narrative.md","shot-grammar-and-screen-direction.md","lighting-and-material-response.md","compositing-and-vfx-language.md","prompt-production-workflow.md"]) assert.ok(body.includes(name),name+" missing from index");
+ for(const name of ["motion-brand-systems.md","scientific-and-data-explainer.md","story-structure-and-visual-narrative.md","shot-grammar-and-screen-direction.md","lighting-and-material-response.md","compositing-and-vfx-language.md","prompt-production-workflow.md","character-performance.md","environment-worldbuilding.md","architecture-spatial.md","particles-dynamics.md"]) assert.ok(body.includes(name),name+" missing from index");
 });
 
 test("structured prompt pattern catalog has complete reusable entries",()=>{
@@ -37,7 +37,7 @@ test("structured prompt pattern catalog has complete reusable entries",()=>{
  const schema=JSON.parse(fs.readFileSync("patterns/catalog.schema.json","utf8"));
  assert.equal(catalog.skill_name,"motionforge-prompts");
  assert.equal(schema.$schema,"https://json-schema.org/draft/2020-12/schema");
- assert.ok(catalog.patterns.length>=8);
+ assert.ok(catalog.patterns.length>=16);
  const ids=new Set();
  for(const pattern of catalog.patterns){
   assert.ok(!ids.has(pattern.id),"duplicate pattern id "+pattern.id); ids.add(pattern.id);
