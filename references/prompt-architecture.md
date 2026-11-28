@@ -167,3 +167,121 @@ Do not write lyrics or imitate a specific living artist. For sound effects, desc
 "Create a short, premium technology ident on a deep charcoal background. Begin with a single fine cyan-white line suspended in darkness, centered in the frame. The line travels with controlled acceleration, tracing a precise geometric emblem. As the outline closes, brushed titanium segments slide into place along the traced paths, locking together with crisp mechanical timing. A restrained cool light sweep travels across the finished metal surfaces, revealing subtle machining marks and realistic reflections. The camera makes a slow, steady push-in and remains centered; no orbit or handheld movement. The emblem holds cleanly, then a small, understated title fades in beneath it with exact, undistorted lettering. Maintain consistent geometry, alignment, material response, and lighting throughout. End on a stable, uncluttered hero composition with generous negative space."
 
 **Why it is stronger:** it defines the subject, sequence, materials, camera, typography, continuity, and ending. "Futuristic" is supported by concrete visual decisions instead of carrying the entire prompt.
+
+
+## 12. Resolve ambiguity without interrogating the user
+
+Not every missing detail deserves a question. Ask only when the answer changes the creative direction, factual correctness, identity preservation, or technical feasibility.
+
+Use safe defaults for reversible choices such as a restrained camera move, a neutral background, or a conventional shot structure. State those assumptions briefly. Ask for clarification when the subject, exact text, source data, target model, or reference priority is materially unclear.
+
+A useful decision test:
+- Would two reasonable interpretations produce meaningfully different videos?
+- Could the wrong assumption damage a required identity, fact, or brand asset?
+- Can the missing value be safely represented as a placeholder?
+- Is the choice easy to revise later?
+
+If the choice is low-impact, proceed. If it is high-impact, ask one direct question.
+
+## 13. Prompt length and information priority
+
+A longer prompt is not automatically more precise. Length should follow complexity. A simple image animation may need only a few sentences. A multi-shot brand film may need separate shot prompts, a continuity block, audio notes, and model adaptation.
+
+When reducing a prompt, preserve:
+1. Subject identity.
+2. Main action.
+3. Temporal order.
+4. Camera intent.
+5. Required visual style.
+6. Critical continuity constraints.
+7. Final state.
+
+Remove repeated adjectives, unrelated visual effects, and constraints that do not address a real risk. Do not remove a rationale if it explains a non-obvious decision that prevents a predictable failure.
+
+## 14. Single-shot prompt architecture
+
+A single-shot prompt should identify one continuous scene and one dominant camera plan. Describe the initial composition, main action, any secondary movement, and final state.
+
+Do not hide a sequence of separate camera setups inside phrases such as "cinematic montage" or "dynamic camera". If the camera changes position in a way that would require an edit, split the work into multiple shots.
+
+## 15. Multi-shot prompt architecture
+
+For a multi-shot sequence, create:
+- A project-level visual direction.
+- A continuity block.
+- A numbered shot list.
+- A prompt for each shot.
+- Transition or cut logic.
+- Audio continuity notes where relevant.
+- A final sequence-level quality check.
+
+Each shot should have one primary purpose. The continuity block should preserve identity, environment, palette, lighting, screen direction, and important props. Shot-specific instructions should describe only what changes.
+
+## 16. Continuity block design
+
+A continuity block is a compact set of invariants reused across shots. It should contain only details that must remain stable.
+
+Example:
+"Continuity: one red motorcycle with the same fuel tank shape, black seat, silver exhaust, and white side decals. Preserve the same rider helmet and jacket. The motorcycle travels left to right. Maintain overcast daylight and a cool neutral grade. Do not change the motorcycle model or add accessories."
+
+Do not repeat a huge description if the model already receives the same reference image or asset in every shot. Keep the block useful and concise.
+
+## 17. Exact text, numbers, and brand assets
+
+Treat exact text, data, and logos as high-risk information. Preserve source spelling, punctuation, capitalization, units, and order. Do not silently repair or invent values.
+
+If the generator cannot reliably render the required content, write the prompt for the visual plate and state that exact text or data should be composited afterward. The user should know which parts are expected to be generated and which parts require deterministic rendering.
+
+## 18. Prompt handoff and production notes
+
+A prompt handoff should include enough context for another agent or production tool to continue without reinterpreting the creative intent.
+
+Include:
+- Project objective.
+- Target aspect ratio and approximate duration.
+- Shot count and shot purpose.
+- Master creative prompt.
+- Continuity constraints.
+- Required reference assets.
+- Suggested settings and unverified controls.
+- Audio direction.
+- Known risks and post-production tasks.
+
+Separate required instructions from optional creative suggestions. Do not mix technical settings into the prompt body when the generator exposes them as independent controls.
+
+## 19. Final prompt architecture review
+
+Before delivery, ask:
+- Does the first sentence identify the shot and subject?
+- Is the main action visible and causally described?
+- Does the sequence have an opening, development, and resolution?
+- Is the camera move physically and compositionally coherent?
+- Are visual style and materials specific enough?
+- Are invariants separated from allowed changes?
+- Is exact text or data protected?
+- Is the final state defined?
+- Are model-specific claims supported?
+- Can another creator understand the intended result without guessing?
+
+## 20. Advanced worked example: multi-shot product sequence
+
+### Brief
+Create a short film for a precision mechanical watch. The sequence should show the whole watch, reveal the crown and side finishing, then finish on a frontal hero composition. Preserve the dial markings and logo.
+
+### Project direction
+Use a restrained dark studio with a charcoal background, controlled cool-white strip reflections, and a premium technical mood. Keep the watch design exact. The camera should reveal the watch rather than making the watch spin randomly.
+
+### Continuity block
+"Use the same steel watch in every shot. Preserve case diameter, bezel markings, dial layout, hands, crown, bracelet links, logo, and all visible proportions. Maintain a dark charcoal studio, cool-white controlled highlights, and a consistent neutral color grade."
+
+### Shot 1: establish
+"Begin with a stable front three-quarter hero view of the watch. Keep the dial large enough to read and the logo facing camera. The camera makes a subtle slow push-in and stops. No object rotation."
+
+### Shot 2: detail
+"Cut to a close-up of the right side of the watch. Keep the watch stationary. A narrow reflection travels across the brushed steel case and crown, revealing the machining finish. Preserve the crown teeth and case geometry. Keep the background dark and uncluttered."
+
+### Shot 3: final hero
+"Return to a clean frontal composition. The watch remains stationary while the camera makes a very small final push-in. Keep dial markings and logo undistorted. Hold the final frame without additional effects."
+
+### Why this architecture works
+Each shot has one job. The continuity block protects the object. Camera movement is separated from object movement. The final shot prioritizes exact information rather than adding another transformation.
