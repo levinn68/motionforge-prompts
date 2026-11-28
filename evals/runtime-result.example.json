@@ -1,0 +1,31 @@
+{
+  "skill": "motionforge-prompts",
+  "repository": "https://github.com/levinn68/motionforge-prompts",
+  "commit": "ab57c45807912587365e5dad7beeaff3b65e1bb0",
+  "host": "Example Host",
+  "host_version": "unknown",
+  "model": "unknown",
+  "os": "unknown",
+  "tested_at": "2026-11-28T00:00:00Z",
+  "installation_method": "not tested",
+  "stages": {
+    "package_inspection": "not_tested",
+    "installation": "not_tested",
+    "discovery": "not_tested",
+    "loading": "not_tested",
+    "positive_behavior": "not_tested",
+    "negative_behavior": "not_tested"
+  },
+  "score": {
+    "achieved": 0,
+    "maximum": 12
+  },
+  "positive_case_ids": [],
+  "negative_case_ids": [],
+  "evidence": [],
+  "limitations": [
+    "Synthetic template only. No host compatibility test has been performed."
+  ],
+  "failures": [],
+  "overall_status": "not_tested"
+}
