@@ -43,11 +43,15 @@ motionforge-prompts/
 │   ├── prompt-architecture.md
 │   ├── camera-motion.md
 │   ├── visual-design.md
+│   ├── motion-physics-timing.md
+│   ├── sound-design.md
 │   ├── model-adaptation.md
-│   ├── quality-control.md
+│   ├── agent-runtime-portability.md
 │   ├── image-to-video-continuity.md
 │   ├── abstract-motion-systems.md
-│   └── prompt-debugging-casebook.md
+│   ├── prompt-debugging-casebook.md
+│   ├── prompt-library-schema.md
+│   └── quality-control.md
 ├── library/
 │   ├── 2d-motion.md
 │   ├── 3d-motion.md
@@ -126,16 +130,17 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md). Contributions should add practical crea
 
 ## Deep reference handbooks
 
-The core library documents are intended to be read as practical handbooks rather than quick summaries:
+The repository is built around substantial domain references. The core handbooks now cover:
 
-- `library/2d-motion.md`: 2D graphic systems, layout, shape language, masks, parallax, motion principles, explainers, and prompt patterns.
-- `library/3d-motion.md`: spatial design, geometry, materials, lighting, camera choreography, physics, procedural systems, typography, and product visualization.
-- `library/cinematic.md`: shot construction, framing, camera language, lens behavior, continuity, atmosphere, pacing, and editing logic.
-- `library/kinetic-typography.md`: copy integrity, hierarchy, type character, motion systems, timing, masks, dimensional type, and production workflow.
-- `library/logo-animation.md`: brand invariants, reveal systems, 2D/3D treatments, fidelity limitations, and production workflow.
-- `library/infographic.md`: information hierarchy, chart selection, data integrity, maps, processes, and explainers.
-- `references/image-to-video-continuity.md`: reference inspection, locked versus movable elements, identity preservation, and image-to-video workflows.
-- `references/abstract-motion-systems.md`: visual grammar, generative rules, fields, trajectories, rhythm, and abstract motion.
-- `references/prompt-debugging-casebook.md`: symptom-led diagnosis and targeted prompt revisions.
+- **Motion disciplines:** 2D, 3D, cinematic, infographic, kinetic typography, logo animation, product cinematography, transitions and VFX.
+- **Production foundations:** prompt architecture, camera movement, visual design, motion physics and timing, sound design.
+- **Reliability:** image-to-video continuity, abstract motion systems, prompt debugging, quality control.
+- **Portability and maintenance:** model adaptation, agent runtime portability, prompt-library schema and editorial standards.
 
-File count is not a quality metric. Each handbook should be expanded when new domain knowledge, examples, or evaluation findings justify it.
+The detailed references explain not only what to prompt, but why a technique works, how to choose it, when not to use it, what can fail, how to revise it, and how to assess the result.
+
+File count is not a quality metric. A new file is justified only when it owns a distinct subject and can be loaded independently without duplicating existing material.
+
+## Evaluation coverage
+
+The evaluation set covers product reveals, image-to-video preservation, exact typography, camera choreography, factual explainers, transitions, model capability uncertainty, and sound direction. These are behavioral test prompts, not proof of runtime compatibility or guaranteed generation quality.
