@@ -138,6 +138,8 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Provider/model translation: `references/model-adaptation.md` and `references/agent-runtime-portability.md`
 - Review and prompt debugging: `references/quality-control.md` and `references/prompt-debugging-casebook.md`
 - Skill behavior evaluation and regression tests: `evals/evaluation-protocol.md`
+- Host installation, discovery, and loading verification: `evals/runtime-compatibility-matrix.md`
+- Blind comparison of skill revisions: `evals/blind-benchmark-protocol.md`
 - Image-to-video identity and continuity: `references/image-to-video-continuity.md`
 - Abstract and procedural visual systems: `references/abstract-motion-systems.md`
 - Sound and audio direction: `references/sound-design.md`
