@@ -1,0 +1,42 @@
+{
+  "skill_name": "motionforge-prompts",
+  "description": "Behavioral evaluation prompts for the MOTIONFORGE Agent Skill.",
+  "evals": [
+    {
+      "id": "premium-product-reveal",
+      "prompt": "Create a 10-second premium product reveal for a black glass perfume bottle. A narrow strip light should travel across the bottle, metallic particles should orbit it once, and the clip should end on a clean hero shot. Keep the bottle shape and label consistent. I have not chosen a video model yet.",
+      "expected_output": "A model-neutral, copy-ready prompt with clear opening, light-sweep, particle-orbit, and hero-hold beats; coherent camera behavior; explicit bottle and label continuity; suggested settings clearly marked as suggestions; no invented model-specific controls.",
+      "assertions": [
+        "Contains a concrete temporal progression.",
+        "Defines a coherent camera plan.",
+        "Protects bottle geometry and label continuity.",
+        "Does not assume a specific provider or model."
+      ],
+      "files": []
+    },
+    {
+      "id": "image-to-video-preservation",
+      "prompt": "I uploaded a portrait. Animate only the hair and leaves moving gently in the wind. Keep the person's face, clothes, pose, framing, and background unchanged. Give me a prompt for image-to-video.",
+      "expected_output": "An image-to-video prompt that treats the image as the source state, distinguishes moving elements from static elements, protects identity and composition, and avoids unnecessary scene redesign.",
+      "assertions": [
+        "Explicitly identifies hair and leaves as moving elements.",
+        "Explicitly preserves face, clothing, pose, framing, and background.",
+        "Does not introduce new subjects or locations.",
+        "Separates camera movement from subject/environment movement."
+      ],
+      "files": []
+    },
+    {
+      "id": "kinetic-typography",
+      "prompt": "Design a 7-second kinetic typography intro using the exact words 'BUILD BEYOND LIMITS'. I want bold condensed type, a black and electric-orange palette, masked reveal, and a strong final hold. The text must not change.",
+      "expected_output": "A complete prompt that preserves exact wording, specifies type character, palette, masked reveal sequence, reading interval, and stable final hold; it should mention deterministic post-production text if exact glyph fidelity is mission-critical.",
+      "assertions": [
+        "Preserves exact text and spelling.",
+        "Describes the reveal as a temporal action.",
+        "Defines a readable final hold.",
+        "Does not promise perfect generative text rendering."
+      ],
+      "files": []
+    }
+  ]
+}
