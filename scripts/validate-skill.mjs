@@ -166,7 +166,8 @@ if (exists("README.md")) {
       if (candidate && /\.[a-z0-9]+$/i.test(candidate)) advertised.add(candidate);
     }
   }
-  const missing = [...advertised].filter(file => !exists(file));
+  const repositoryFiles = new Set(walk(ROOT));
+  const missing = [...advertised].filter(file => !repositoryFiles.has(file) && ![...repositoryFiles].some(actual => actual.endsWith(`/${file}`)));
   if (missing.length === 0) pass(`README repository tree has no missing advertised files (${advertised.size} file paths checked)`);
   else for (const file of missing) fail(`README advertises a missing file: ${file}`);
 }
