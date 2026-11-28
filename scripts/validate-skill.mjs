@@ -125,7 +125,8 @@ if (triggers) {
   if (triggers.skill_name === "motionforge-prompts") pass("Trigger eval suite targets motionforge-prompts");
   else fail("Trigger eval suite has the wrong skill_name");
   const groups = ["positive_direct", "positive_implicit", "negative_adjacent"];
-  const expected = { positive_direct: 8, positive_implicit: 6, negative_adjacent: 10 };\n  const triggerIds = new Set();
+  const expected = { positive_direct: 8, positive_implicit: 6, negative_adjacent: 10 };
+  const triggerIds = new Set();
   for (const group of groups) {
     const cases = triggers[group];
     if (!Array.isArray(cases) || cases.length !== expected[group]) {
