@@ -71,6 +71,8 @@ Before drafting a substantial sequence, consult `references/creative-decision-ma
 
 For character-led work, consult `library/character-performance.md` for identity locks, acting intention, gaze, body mechanics, contact, and secondary motion. For location design, consult `library/environment-worldbuilding.md` to establish spatial hierarchy, functional details, material history, weather, and environment continuity. For architecture, use `library/architecture-spatial.md` to protect massing, facade grids, perspective, and camera paths. For particles, swarms, trails, and fluid-like effects, use `library/particles-dynamics.md` to define population, source, fields, interactions, and resolution.
 
+For mechanical and industrial scenes, consult `library/mechanical-industrial-motion.md` to define fixed and driven parts, degrees of freedom, load paths, actuation, robotic paths, and safe camera views. For vehicle films, use `library/automotive-vehicle-cinematography.md` to protect vehicle identity, tire contact, road continuity, tracking rigs, and coherent reflections. For landscapes and animals, use `library/nature-wildlife-motion.md` to direct wind, water, species-aware behavior, and geographic continuity. For interfaces and holographic overlays, use `library/ui-interface-and-hud-motion.md` to protect layout, exact text, data, state changes, and accessibility. For tactile animation, use `library/handcrafted-stopmotion-motion.md` to preserve medium, miniature scale, pose cadence, and practical set continuity.
+
 For advanced procedural movement, morphing, fluid-like motion, or layered systems, consult `references/advanced-motion-systems.md`. For text-led work, consult `references/kinetic-typography-systems.md` to protect reading order and exact copy. For art direction, translate style labels into observable properties using `references/motion-style-taxonomy.md`. Select reusable structures from `patterns/catalog.json` using the selection rules in `references/prompt-pattern-system.md`; do not treat a pattern as a guaranteed model capability.
 
 ### 3. Build the temporal plan
@@ -154,7 +156,7 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Advanced kinetic typography and reading choreography: `references/kinetic-typography-systems.md`
 - Motion style taxonomy and reference art direction: `references/motion-style-taxonomy.md`
 - Prompt pattern authoring and reuse: `references/prompt-pattern-system.md`
-- Structured prompt pattern catalog: `patterns/README.md` and `patterns/catalog.json` (18 patterns spanning reveals, product proof, typography, data, transitions, morphs, loops, character performance, environments, architecture, and procedural dynamics)
+- Structured prompt pattern catalog: `patterns/README.md` and `patterns/catalog.json` (28 patterns spanning reveals, product proof, typography, data, transitions, morphs, loops, character performance, environments, architecture, mechanical systems, vehicles, nature, UI, and stop-motion)
 - Sound and audio direction: `references/sound-design.md`
 - Prompt library structure and editorial standards: `references/prompt-library-schema.md`
 - Story structure and visual narrative: `references/story-structure-and-visual-narrative.md`
@@ -171,6 +173,11 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Environment design and worldbuilding: `library/environment-worldbuilding.md`
 - Architecture and spatial motion: `library/architecture-spatial.md`
 - Particles and procedural dynamics: `library/particles-dynamics.md`
+- Mechanical and industrial motion: `library/mechanical-industrial-motion.md`
+- Automotive and vehicle cinematography: `library/automotive-vehicle-cinematography.md`
+- Nature and wildlife motion: `library/nature-wildlife-motion.md`
+- UI, interface, and HUD motion: `library/ui-interface-and-hud-motion.md`
+- Handcrafted, miniature, and stop-motion: `library/handcrafted-stopmotion-motion.md`
 - Scientific and data explainers: `library/scientific-and-data-explainer.md`
 - 2D motion systems: `library/2d-motion.md`
 - 3D motion systems: `library/3d-motion.md`
