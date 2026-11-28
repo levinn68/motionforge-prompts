@@ -137,6 +137,7 @@ Load only the references needed for the task, but read the relevant handbook in 
 - Art direction, lighting, materials, and composition: `references/visual-design.md`
 - Provider/model translation: `references/model-adaptation.md` and `references/agent-runtime-portability.md`
 - Review and prompt debugging: `references/quality-control.md` and `references/prompt-debugging-casebook.md`
+- Skill behavior evaluation and regression tests: `evals/evaluation-protocol.md`
 - Image-to-video identity and continuity: `references/image-to-video-continuity.md`
 - Abstract and procedural visual systems: `references/abstract-motion-systems.md`
 - Sound and audio direction: `references/sound-design.md`
