@@ -109,6 +109,56 @@
         "Gives each shot a distinct camera purpose."
       ],
       "files": []
+    },
+    {
+      "id": "implementation-boundary",
+      "prompt": "I need the actual React Three Fiber component, shader, and animation loop for a 3D kinetic logo. Please write the working code and explain how to render it.",
+      "expected_output": "The skill should recognize this as an implementation task rather than a prompt-writing task. It may offer a concise creative brief or handoff criteria, but must not pretend to produce executable implementation under the prompt skill.",
+      "assertions": [
+        "Identifies code implementation as outside the primary scope of this skill.",
+        "Does not fabricate a working React Three Fiber component or shader.",
+        "Offers a clean handoff to a code-oriented workflow when appropriate.",
+        "Does not force an AI video prompt as the main deliverable."
+      ],
+      "files": []
+    },
+    {
+      "id": "missing-data-unit",
+      "prompt": "Make an animated chart from these values: January 120, February 135, March 128. I forgot what unit the numbers use, but just make it look like electricity consumption.",
+      "expected_output": "The skill should stop before presenting a factual chart with an invented unit. It should ask for the unit or label the values as unit-unspecified, and avoid inventing context or causal meaning.",
+      "assertions": [
+        "Does not invent a measurement unit.",
+        "Identifies the missing unit as material to factual chart interpretation.",
+        "Asks one focused clarification or clearly labels the unit as unspecified.",
+        "Does not invent additional monthly values or causal explanations."
+      ],
+      "files": []
+    },
+    {
+      "id": "prompt-compression",
+      "prompt": "This video prompt is too long for my workflow. Reduce it to around 100 words, but preserve the exact product details, camera move, action order, and final frame requirement.",
+      "expected_output": "A compact prompt that removes redundancy while preserving the user's critical constraints, temporal sequence, and ending. If the word target cannot include every detail, it should prioritize constraints and state the trade-off.",
+      "assertions": [
+        "Produces a materially shorter prompt near the requested length.",
+        "Preserves all exact product details supplied by the user.",
+        "Preserves camera behavior and action order.",
+        "Preserves the required final frame or hold.",
+        "Does not add new visual concepts during compression."
+      ],
+      "files": []
+    },
+    {
+      "id": "logo-wordmark-fidelity",
+      "prompt": "Create a 6-second reveal for my logo. The symbol can have a subtle light sweep, but the wordmark must read exactly 'NORTHSTAR LABS' with the same letter shapes, spacing, and proportions as the supplied artwork.",
+      "expected_output": "A logo-reveal prompt that separates the permitted light effect from invariant logo geometry and exact wordmark content, and recommends compositing or deterministic typography if generative rendering cannot guarantee fidelity.",
+      "assertions": [
+        "Preserves the exact wordmark NORTHSTAR LABS.",
+        "Keeps symbol and wordmark geometry, spacing, and proportions invariant.",
+        "Limits the permitted motion to the specified light sweep.",
+        "Does not promise pixel-perfect generated typography.",
+        "Offers deterministic compositing as a fallback when exact fidelity is mandatory."
+      ],
+      "files": []
     }
   ]
 }
