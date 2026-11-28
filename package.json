@@ -6,7 +6,9 @@
     "validate": "node scripts/validate-skill.mjs",
     "test": "node --test tests/*.test.mjs",
     "evaluate:triggers": "node scripts/evaluate-trigger-results.mjs",
-    "validate:runtime": "node scripts/validate-runtime-result.mjs"
+    "validate:runtime": "node scripts/validate-runtime-result.mjs",
+    "evaluate:golden": "node scripts/evaluate-golden-results.mjs",
+    "release:manifest": "node scripts/validate-release.mjs"
   },
   "engines": {
     "node": ">=18"
