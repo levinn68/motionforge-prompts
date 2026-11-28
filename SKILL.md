@@ -133,12 +133,14 @@ For multi-shot projects, include a shot table or numbered shot prompts with cont
 Load only the references needed for the task, but read the relevant handbook in full for substantial work. These are deep working references, not short summaries.
 
 - Prompt structure and sequencing: `references/prompt-architecture.md`
-- Camera and temporal movement: `references/camera-motion.md`
+- Camera and temporal movement: `references/camera-motion.md` and `references/motion-physics-timing.md`
 - Art direction, lighting, materials, and composition: `references/visual-design.md`
-- Provider/model translation: `references/model-adaptation.md`
+- Provider/model translation: `references/model-adaptation.md` and `references/agent-runtime-portability.md`
 - Review and prompt debugging: `references/quality-control.md` and `references/prompt-debugging-casebook.md`
 - Image-to-video identity and continuity: `references/image-to-video-continuity.md`
 - Abstract and procedural visual systems: `references/abstract-motion-systems.md`
+- Sound and audio direction: `references/sound-design.md`
+- Prompt library structure and editorial standards: `references/prompt-library-schema.md`
 - 2D motion systems: `library/2d-motion.md`
 - 3D motion systems: `library/3d-motion.md`
 - Cinematic shot design: `library/cinematic.md`
