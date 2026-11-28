@@ -19,7 +19,9 @@
     "library/character-performance.md",
     "library/environment-worldbuilding.md",
     "library/architecture-spatial.md",
-    "library/particles-dynamics.md"
+    "library/particles-dynamics.md",
+    "examples/character-performance-sequence.md",
+    "examples/environment-and-particle-reveal.md"
   ],
   "excluded_paths": [
     ".git",
