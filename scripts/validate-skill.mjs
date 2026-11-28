@@ -82,8 +82,8 @@ const behavior = parseJson("evals/evals.json");
 if (behavior) {
   if (behavior.skill_name === "motionforge-prompts") pass("Behavior eval suite targets motionforge-prompts");
   else fail("Behavior eval suite has the wrong skill_name");
-  if (Array.isArray(behavior.evals) && behavior.evals.length >= 13) pass(`Behavior eval suite contains ${behavior.evals.length} cases`);
-  else fail("Behavior eval suite must contain at least 13 cases");
+  if (Array.isArray(behavior.evals) && behavior.evals.length >= 17) pass(`Behavior eval suite contains ${behavior.evals.length} cases`);
+  else fail("Behavior eval suite must contain at least 17 cases");
   const ids = new Set();
   for (const [index, item] of (behavior.evals ?? []).entries()) {
     if (!item || typeof item.id !== "string" || !item.id.trim()) fail(`Behavior eval #${index + 1} has no string id`);
