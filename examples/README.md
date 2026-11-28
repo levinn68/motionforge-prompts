@@ -1,0 +1,23 @@
+# Production examples
+
+These examples are complete worked references. Each one includes a brief, source analysis, creative decisions, copy-ready prompt or direction, model/tool caveats, failure diagnosis, and an acceptance checklist.
+
+## Choose an example
+
+| Example | Use when | Main lesson |
+|---|---|---|
+| [Premium product reveal](premium-product-reveal.md) | A product needs a cinematic reveal | Temporal beats, material, light, camera, product continuity |
+| [Kinetic title sequence](kinetic-title-sequence.md) | A title or brand phrase needs motion | Exact wording, typography, masks, reading time |
+| [Image-to-video preservation](image-to-video-preservation.md) | An existing photo must remain intact while selected regions move | Motion budget, invariant regions, continuity limits |
+| [Data-faithful infographic](factual-infographic.md) | A chart or factual explainer must animate without changing source data | Data provenance, honest scales, deterministic text |
+
+## How to use these examples
+
+1. Read the example closest to the task.
+2. Extract the decision logic, not just the surface wording.
+3. Replace its sample brief with the user's actual constraints.
+4. Keep source facts separate from creative interpretation.
+5. Verify provider-specific controls before adapting the prompt.
+6. Use the acceptance checklist before delivery.
+
+Examples are reference patterns, not universal presets. Do not reuse a prompt verbatim when its assumptions do not match the user's source material.
