@@ -24,3 +24,18 @@ The library is organized by creative discipline. Each pattern is a starting poin
 ## Library quality rule
 
 Do not add a prompt just because it sounds stylish. Each entry should solve a recognizable creative problem, explain its use case, and provide enough detail to be reusable.
+
+
+## How to use the handbooks
+
+These files are designed as substantial domain references. Read the handbook that matches the task rather than loading every file for every request. For complex work, read the full relevant file and apply its decision process, not only its example prompts.
+
+- **2D motion**: use for vector-like design, flat graphics, masks, layout systems, editorial sequences, and explainers.
+- **3D motion**: use for dimensional geometry, product visualization, materials, lighting, camera choreography, and procedural systems.
+- **Cinematic**: use for shot scale, camera movement, lens behavior, spatial continuity, and environmental storytelling.
+- **Kinetic typography**: use for exact text, title sequences, typographic hierarchy, and motion timing.
+- **Logo animation**: use when brand geometry must remain faithful.
+- **Infographic**: use for data, charts, timelines, maps, systems, and educational content.
+- **Transitions and VFX**: use for visual state changes, compositing ideas, particles, and effects.
+
+Do not treat a prompt pattern as a finished answer without adapting it to the user's subject, model, aspect ratio, duration, reference assets, and fidelity requirements.
