@@ -127,3 +127,66 @@ Build the prompt in this order: conceptual behavior; shape family and repeated u
 ## 13. Quality review
 
 Check whether the governing rule is understandable, the visual grammar remains consistent, the sequence develops rather than merely repeats, the camera supports the pattern, the density remains readable, and the final state resolves. If the result feels random, simplify the system before adding detail.
+
+## 14. Design a procedural rule before choosing effects
+
+A procedural system begins with a rule that can be repeated. The rule may define how elements are placed, how they move, how they respond to a field, or how they change state. The visual result should feel like a consequence of the rule.
+
+Write the rule in plain language before adding visual style. Example: "Each node creates two smaller branches at a fixed angle; each generation uses a reduced scale and a slightly lower opacity." This gives the system internal logic.
+
+## 15. Parameter families and controlled variation
+
+A procedural system can expose parameters such as element count, size range, spacing, rotation, speed, phase, branching angle, amplitude, attraction strength, and density.
+
+Do not vary every parameter at once. Choose which parameters remain fixed and which are allowed to change. A useful system often has one stable rule and a small number of controlled variations.
+
+If the element count changes, explain why. If the scale decreases across generations, define the relationship. If color changes with distance, specify the mapping. This makes the sequence predictable enough to direct while still allowing visual richness.
+
+## 16. Repetition without monotony
+
+Repetition creates identity, but exact repetition can feel mechanical. Introduce variation through phase offsets, scale differences, orientation, or local timing while preserving the main grammar.
+
+A grid may activate in a traveling wave rather than all at once. An orbital system may use different speeds but shared center points. A branching network may vary branch length within a defined range. Avoid random variation unless randomness is itself the concept.
+
+## 17. Density management and negative space
+
+Density is a production variable. Too few elements may make the system feel empty; too many may hide the governing structure. Define the maximum density or preserve a focal exclusion zone.
+
+Use a staged density curve: begin sparse, increase complexity, then resolve into a readable composition. The final state should not simply be the most crowded frame. It should reveal the system's overall pattern.
+
+## 18. 2D, 2.5D, and 3D procedural systems
+
+**2D:** all elements live on one plane. Use for graphic patterns, data fields, typography, and clean brand systems.
+
+**2.5D:** elements occupy separated depth planes while retaining a graphic look. Use for parallax, layered cards, and dimensional editorial systems.
+
+**3D:** elements occupy spatial volume with camera perspective, lighting, and occlusion. Use when depth relationships are central to the concept.
+
+Do not let a 2D design unexpectedly become a photorealistic 3D scene. State the intended spatial mode and how depth should be represented.
+
+## 19. Loop design and phase continuity
+
+A seamless loop must return to a compatible state. Matching only the first and last positions is not enough if velocity or phase differs.
+
+Check:
+- Position at loop start and end.
+- Rotation and orientation.
+- Velocity direction and magnitude.
+- Opacity and color phase.
+- Particle count and distribution.
+- Camera position and motion.
+- Lighting and reflection state.
+
+For cyclical systems, define a repeatable period. If the system is not periodic, use a deliberate cut or transition rather than forcing a false loop.
+
+## 20. Scientific metaphor versus simulation
+
+Abstract motion may resemble fluid dynamics, magnetism, gravity, cellular growth, or network propagation. Decide whether the visual is a metaphor or a factual simulation.
+
+If the goal is conceptual, label the behavior as inspired by the phenomenon rather than scientifically accurate. If the goal is scientific, use verified parameters and an appropriate simulation or data source. Do not invent physical laws or measurements to make a visual look convincing.
+
+## 21. Abstract prompt evaluation
+
+Evaluate a procedural prompt by checking whether the governing rule is explicit, the shape family is consistent, parameter variation is bounded, density supports hierarchy, the camera supports the spatial mode, phases create progression, and the final state resolves.
+
+If a generated output looks random, do not immediately add more style detail. Clarify the rule and reduce the number of independent behaviors.
