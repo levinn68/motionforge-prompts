@@ -116,3 +116,115 @@ Do not assume every failure is caused by prompting. Some problems require a bett
 - Switch tools when the task requires deterministic fidelity.
 
 The goal of debugging is not to create the longest prompt. It is to identify the missing decision and express it clearly.
+
+## 12. Prioritize the failure by impact
+
+Not all defects deserve equal attention. Rank them by whether they damage the user's core objective.
+
+**Critical:** wrong subject, identity drift, incorrect logo, changed required text, wrong data, missing main action, or unsafe factual implication.
+
+**Major:** camera path contradicts the brief, important feature is hidden, scene continuity breaks, or final frame is unusable.
+
+**Moderate:** material response is inconsistent, secondary effects are distracting, or pacing feels slightly rushed.
+
+**Minor:** small stylistic differences that do not change meaning or usability.
+
+Fix critical failures before polishing minor visual details. A beautiful clip with the wrong product identity is still the wrong clip.
+
+## 13. Separate prompt defects from model limits
+
+Use evidence to classify the likely source:
+- Prompt defect: instruction missing, contradictory, or ambiguous.
+- Reference defect: low-resolution, incomplete, or conflicting input.
+- Model limitation: unsupported or unstable behavior.
+- Parameter defect: wrong duration, aspect ratio, or mode.
+- Workflow defect: poor compositing, edit timing, or audio sync.
+- Evaluation defect: success criteria were never defined.
+
+If the prompt already states the correct instruction clearly and the model repeatedly ignores it, stop expanding the prompt. Change the generation strategy or use deterministic post-production.
+
+## 14. Controlled revision matrix
+
+When testing a revision, keep the same source reference, model, task mode, duration, aspect ratio, and other settings wherever possible. Change one major variable at a time.
+
+| Test | Change | Keep fixed | Question answered |
+|---|---|---|---|
+| A | Lock camera | Action, reference, duration | Is camera motion causing drift? |
+| B | Reduce action count | Camera, reference, duration | Is action complexity too high? |
+| C | Shorten clip | Prompt structure, reference | Does drift accumulate over time? |
+| D | Add reference angle | Prompt and settings | Is hidden geometry underdetermined? |
+| E | Composite exact text | Background and timing | Is text rendering the only failure? |
+
+Do not compare outputs from different models and settings as if they isolate one variable.
+
+## 15. When to stop prompt iteration
+
+Stop prompt iteration when:
+- The same failure persists after targeted revisions.
+- The model lacks the required control.
+- The required accuracy is deterministic.
+- Further prompt length adds no new decision.
+- A different tool or production method is clearly more appropriate.
+
+Record the limitation and recommend the smallest reliable alternative. This is more useful than promising that one more negative prompt will fix everything.
+
+## 16. Revision log template
+
+**Project and shot:** Identify the clip or shot being revised.
+
+**Source and settings:** Record the reference, model, task mode, duration, aspect ratio, and any relevant controls.
+
+**Intended behavior:** State what should happen.
+
+**Observed defect:** Describe only what is visible or audible.
+
+**Impact level:** Critical, major, moderate, or minor.
+
+**Root-cause hypothesis:** Prompt, reference, model, parameter, workflow, or evaluation.
+
+**Single change:** Record the main variable changed.
+
+**Result:** Improved, unchanged, regressed, or inconclusive.
+
+**Decision:** Keep, revert, test another variable, or change production method.
+
+## 17. Example: wrong screen direction
+
+**Observed result:** The subject travels left to right in the opening but appears to reverse direction after the camera move.
+
+**Likely cause:** The prompt does not preserve the action axis or describes an orbit that crosses the subject's path.
+
+**Targeted revision:** "Keep the camera on the same side of the action axis throughout the shot. The subject continues traveling from left to right. Do not cross behind the subject or reverse screen direction."
+
+**Fallback:** Split the sequence at a deliberate cut and establish the new direction in the following shot.
+
+## 18. Example: effects obscure the hero subject
+
+**Observed result:** A particle field becomes so dense that the product is difficult to see.
+
+**Likely cause:** No density limit or protected silhouette zone.
+
+**Targeted revision:** "Keep particles sparse and outside the product's central silhouette. Allow only a few particles to cross the far background. Preserve a clear outline around the product throughout the reveal."
+
+**Fallback:** Generate the particle field separately and composite it behind the product.
+
+## 19. Example: wrong material response
+
+**Observed result:** A matte black object becomes glossy and reflective halfway through the clip.
+
+**Likely cause:** The prompt uses inconsistent material adjectives or changes lighting without defining a stable surface.
+
+**Targeted revision:** "Keep the surface matte black with broad low-intensity highlights and no mirror-like reflections. The light source may move, but the material roughness and base color remain constant."
+
+**Fallback:** Use a deterministic material render or composite the original product asset.
+
+## 20. Final debugging principles
+
+- Fix the highest-impact defect first.
+- Describe observable symptoms rather than emotional judgments.
+- Change one major variable at a time.
+- Preserve comparable settings between tests.
+- Do not confuse model limitations with prompt defects.
+- Stop when further wording does not improve control.
+- Use deterministic tools for exact data, typography, logos, and geometry.
+- Record the result so future revisions do not repeat failed experiments.
