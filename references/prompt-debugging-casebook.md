@@ -2,6 +2,29 @@
 
 This casebook turns common AI video generation failures into a practical diagnostic workflow. It helps an agent improve a prompt based on evidence rather than rewriting everything after every disappointing result.
 
+## Table of contents
+
+1. How to use this casebook
+2. Subject identity failures
+3. Motion failures
+4. Camera failures
+5. Composition and continuity failures
+6. Text and information failures
+7. Lighting and material failures
+8. Effects and particle failures
+9. Style consistency failures
+10. Model and workflow failures
+11. Revision record template
+12. Prioritize the failure by impact
+13. Separate prompt defects from model limits
+14. Controlled revision matrix
+15. When to stop prompt iteration
+16. Revision log template
+17. Example: wrong screen direction
+18. Example: effects obscure the hero subject
+19. Example: wrong material response
+20. Final debugging principles
+
 ## How to use this casebook
 
 1. Describe the visible failure without interpretation.
