@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://github.com/levinn68/motionforge-prompts/blob/main/evals/trigger-observation.schema.json",
+  "title":"MOTIONFORGE Trigger Observation",
+  "description":"One manually recorded trigger decision for one host configuration and skill commit. This is evidence input, not an agent execution request.",
+  "type":"object",
+  "required":["case_id","actual_triggered","host","host_version","model","skill_commit","tested_at","run_id","evidence"],
+  "properties":{
+    "case_id":{"type":"string","minLength":1},
+    "actual_triggered":{"type":"boolean"},
+    "host":{"type":"string","minLength":1},
+    "host_version":{"type":"string","minLength":1},
+    "model":{"type":"string","minLength":1},
+    "skill_commit":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "tested_at":{"type":"string","format":"date-time"},
+    "run_id":{"type":"string","minLength":1},
+    "evidence":{"type":"string","minLength":1},
+    "session_id":{"type":"string"},
+    "notes":{"type":"string"}
+  },
+  "additionalProperties":false
+}
