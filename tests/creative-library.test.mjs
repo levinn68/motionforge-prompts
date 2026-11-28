@@ -17,7 +17,12 @@ const references=[
  "library/character-performance.md",
  "library/environment-worldbuilding.md",
  "library/architecture-spatial.md",
- "library/particles-dynamics.md"
+ "library/particles-dynamics.md",
+ "library/mechanical-industrial-motion.md",
+ "library/automotive-vehicle-cinematography.md",
+ "library/nature-wildlife-motion.md",
+ "library/ui-interface-and-hud-motion.md",
+ "library/handcrafted-stopmotion-motion.md"
 ];
 test("all expanded creative handbooks exist and contain substantive sections",()=>{
  for(const file of references){
@@ -33,7 +38,7 @@ test("skill entrypoint links all expanded handbooks",()=>{
 });
 test("library index exposes the new domain disciplines",()=>{
  const body=fs.readFileSync("library/README.md","utf8");
- for(const name of ["motion-brand-systems.md","scientific-and-data-explainer.md","story-structure-and-visual-narrative.md","shot-grammar-and-screen-direction.md","lighting-and-material-response.md","compositing-and-vfx-language.md","prompt-production-workflow.md","character-performance.md","environment-worldbuilding.md","architecture-spatial.md","particles-dynamics.md"]) assert.ok(body.includes(name),name+" missing from index");
+ for(const name of ["motion-brand-systems.md","scientific-and-data-explainer.md","story-structure-and-visual-narrative.md","shot-grammar-and-screen-direction.md","lighting-and-material-response.md","compositing-and-vfx-language.md","prompt-production-workflow.md","character-performance.md","environment-worldbuilding.md","architecture-spatial.md","particles-dynamics.md","mechanical-industrial-motion.md","automotive-vehicle-cinematography.md","nature-wildlife-motion.md","ui-interface-and-hud-motion.md","handcrafted-stopmotion-motion.md"]) assert.ok(body.includes(name),name+" missing from index");
 });
 
 test("structured prompt pattern catalog has complete reusable entries",()=>{
@@ -41,7 +46,7 @@ test("structured prompt pattern catalog has complete reusable entries",()=>{
  const schema=JSON.parse(fs.readFileSync("patterns/catalog.schema.json","utf8"));
  assert.equal(catalog.skill_name,"motionforge-prompts");
  assert.equal(schema.$schema,"https://json-schema.org/draft/2020-12/schema");
- assert.ok(catalog.patterns.length>=16);
+ assert.ok(catalog.patterns.length>=26);
  const ids=new Set();
  for(const pattern of catalog.patterns){
   assert.ok(!ids.has(pattern.id),"duplicate pattern id "+pattern.id); ids.add(pattern.id);
