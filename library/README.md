@@ -51,6 +51,14 @@ The library is organized by creative discipline. Each handbook is intended to te
 - [Motion design system brief](../templates/motion-design-system-brief.md): repeatable motion identity across logo, typography, transitions, formats, and accessibility.
 - [Creative decision matrix](../references/creative-decision-matrix.md): select a camera, effect, and visual mechanism that fits the communication goal.
 
+## Advanced references and pattern system
+
+- [Advanced motion systems](../references/advanced-motion-systems.md): procedural fields, morphing, fluid-like behavior, deformation, and layered motion.
+- [Advanced kinetic typography](../references/kinetic-typography-systems.md): reading contract, phrase choreography, exact glyph fidelity, and multilingual layout.
+- [Motion style taxonomy](../references/motion-style-taxonomy.md): art direction through representation, geometry, surface, lighting, palette, composition, and motion.
+- [Prompt pattern system](../references/prompt-pattern-system.md): pattern anatomy, selection, quality tiers, versioning, and review.
+- [Structured pattern catalog](../patterns/README.md): ten reusable patterns with filled examples and failure diagnosis.
+
 ## How to select a handbook
 
 1. Identify the dominant problem, not just the visual style.
