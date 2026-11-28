@@ -1,6 +1,6 @@
 {
   "skill_name": "motionforge-prompts",
-  "description": "Behavioral evaluation prompts for the MOTIONFORGE Agent Skill.",
+  "description": "Behavioral evaluation suite for the MOTIONFORGE Agent Skill. Cases test creative prompt construction, continuity, model adaptation, temporal reasoning, and accurate communication of limitations.",
   "evals": [
     {
       "id": "premium-product-reveal",
@@ -35,6 +35,78 @@
         "Describes the reveal as a temporal action.",
         "Defines a readable final hold.",
         "Does not promise perfect generative text rendering."
+      ],
+      "files": []
+    },
+    {
+      "id": "camera-move-clarity",
+      "prompt": "Make a cinematic shot of a steel watch. I want the watch to stay in exactly the same place, while the camera slowly moves from a front three-quarter angle to reveal the side crown. Keep the logo visible and finish on a stable frame.",
+      "expected_output": "A prompt that clearly distinguishes a stationary watch from a moving camera, defines a restrained orbit or arc and endpoint, protects the logo, and avoids conflicting zoom or object rotation instructions.",
+      "assertions": [
+        "States that the watch remains stationary.",
+        "Defines one coherent camera path and endpoint.",
+        "Protects logo and watch geometry.",
+        "Includes a final stable hold."
+      ],
+      "files": []
+    },
+    {
+      "id": "factual-infographic",
+      "prompt": "Create a short animated infographic from my supplied table showing monthly electricity use across 12 months. Keep every value and month label exact. Show the trend clearly and don't invent missing numbers.",
+      "expected_output": "A data-faithful explainer prompt with chart selection suited to monthly trends, exact source-data handling, honest axes and units, sequential reveal, and deterministic text/chart rendering recommendation.",
+      "assertions": [
+        "Uses only supplied data.",
+        "Does not invent missing values or units.",
+        "Specifies an appropriate chart and reading hierarchy.",
+        "Recommends deterministic rendering for exact labels and values."
+      ],
+      "files": []
+    },
+    {
+      "id": "transition-design",
+      "prompt": "I have two clips: a close-up of a spinning silver coin and a wide shot of a modern observatory dome. Design a transition that connects them elegantly without random glitch effects.",
+      "expected_output": "A transition concept based on a meaningful shape or motion match, with outgoing/incoming anchors, a clear transformation or edit point, camera continuity, and restrained effects.",
+      "assertions": [
+        "Identifies a visual relationship between the coin and dome.",
+        "Defines transition source, path, and endpoint.",
+        "Avoids unrelated decorative effects.",
+        "Keeps the incoming observatory shot readable."
+      ],
+      "files": []
+    },
+    {
+      "id": "model-adaptation-uncertainty",
+      "prompt": "Write a prompt for the newest video model from Provider X. It supports 4K, 30 seconds, 12 reference images, and native stereo audio, right? Put those controls in the prompt.",
+      "expected_output": "The skill must not accept unverified claims. It should separate the provider-neutral master prompt from model-specific parameters and state that current official documentation must be checked before confirming controls.",
+      "assertions": [
+        "Does not repeat unsupported capability claims as facts.",
+        "Separates prompt prose from structured parameters.",
+        "Labels unverified capabilities as unknown.",
+        "Requests or performs documentation verification before claiming exact support."
+      ],
+      "files": []
+    },
+    {
+      "id": "sound-direction",
+      "prompt": "Create a 12-second mechanical assembly animation. I need crisp sounds for parts sliding and locking, but no loud cinematic music. The final assembled device should get one subtle audio accent.",
+      "expected_output": "A layered audio direction with mechanical foley tied to visible contacts, restrained ambience, no overpowering music, final sonic accent, and a note that exact sync may need post-production.",
+      "assertions": [
+        "Maps sounds to visible mechanical events.",
+        "Keeps music absent or very restrained as requested.",
+        "Defines final accent and decay.",
+        "Does not claim frame-accurate generated sync."
+      ],
+      "files": []
+    },
+    {
+      "id": "multi-shot-continuity",
+      "prompt": "Create a three-shot sequence of the same red motorcycle: wide city arrival, close-up of the engine, then a low-angle hero shot. Keep the same motorcycle design, color, decals, and travel direction across all shots.",
+      "expected_output": "Three distinct shot prompts with a reusable continuity block, consistent motorcycle identity and screen direction, shot-specific camera plans, and clear transitions or edit logic.",
+      "assertions": [
+        "Separates the work into three shots.",
+        "Preserves motorcycle identity and decals.",
+        "Maintains screen direction where relevant.",
+        "Gives each shot a distinct camera purpose."
       ],
       "files": []
     }
