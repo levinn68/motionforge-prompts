@@ -53,7 +53,7 @@ function parseJson(relativePath) {
 console.log("\nMOTIONFORGE PROMPTS · repository validation\n");
 
 // Required files and skill metadata
-for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json"]) {
+for (const file of ["SKILL.md", "README.md", "LICENSE", "CONTRIBUTING.md", "evals/evals.json", "evals/trigger-evals.json", "evals/runtime-compatibility-matrix.md", "evals/blind-benchmark-protocol.md", "evals/runtime-result.schema.json", "golden/README.md", "golden/golden-cases.json", "scripts/evaluate-trigger-results.mjs", "scripts/validate-runtime-result.mjs", "tests/runtime-harness.test.mjs", "evals/runtime-harness.md", "evals/trigger-observation.schema.json", "evals/trigger-report.schema.json", "evals/runtime-result.example.json"]) {
   if (exists(file)) pass(`Required file exists: ${file}`);
   else fail(`Missing required file: ${file}`);
 }
